@@ -1,10 +1,10 @@
 # Blue Collar Rankings: podcast episodes to publish
 
-Nine episodes, oldest first. Already on Spotify (skip): Iowa City Water Heater Installers, Iowa City Storm & Water Damage.
+Ten episodes, oldest first. Already on Spotify (skip): Iowa City Water Heater Installers, Iowa City Storm & Water Damage.
 
 For each one, in Spotify for Creators: **Create → New episode**, upload the audio, paste the **Title** and **Description** below, then publish. Spotify turns the timestamps into chapters.
 
-Audio: every episode's MP3 is in this folder, numbered to match the list below (`01-…mp3` to `09-…mp3`). Click a file, then the download icon. All are 128 kbps, loudness-matched to the episodes already on Spotify (about -14.5 LUFS), and tagged Blue Collar Rankings.
+Audio: every episode's MP3 is in this folder, numbered to match the list below (`01-…mp3` to `10-…mp3`). Click a file, then the download icon. All are 128 kbps, loudness-matched to the episodes already on Spotify (about -14.5 LUFS), and tagged Blue Collar Rankings.
 
 ---
 
@@ -372,4 +372,41 @@ Information as listed on each agency's website, November 2026.
 Watch the video: https://youtu.be/0mo-np873Mc
 
 Follow Blue Collar Rankings for more rankings and trade business breakdowns.
+```
+
+---
+
+## 10. Iowa City 24/7 Plumbers (audio: `10-iowa-city-24-7-plumbers.mp3`)
+
+Post the YouTube Short first (see `youtube-shorts/10-iowa-city-24-7-plumbers/POST.md`), then put its link in the last line of the description below.
+
+**Title**
+```
+Top 3 24/7 Plumbers in Iowa City, IA 🔧
+```
+
+**Description**
+```
+A pipe bursts at 2 a.m. Who do you call in Iowa City?
+
+In this Blue Collar Rankings episode, we walk through three plumbers serving Iowa City you can call day or night, and what each one offers. Every company is described from its own website or Google listing. The two contenders are listed in alphabetical order, and our top-rated pick is revealed at the end.
+
+Our top-rated pick is A1 Sewer Service. They're open 24/7, charge no after-hours fees until 8 PM, weekends included, and give free upfront estimates. They handle drains, sewer lines, sump pumps, water heaters and camera inspections, and they're rated a perfect 5.0 from 45 Google reviews. Call (319) 600-4224 or visit https://a1seweriowacity.com/
+
+Every company here has real strengths, so listen to the full breakdown and make your own decision.
+
+Before you call anyone, ask about after-hours fees, and get the price before the work starts.
+
+00:00 Pipe burst at 2 a.m.?
+00:07 1-Tom-Plumber Iowa City
+00:16 Rose Water Plumbers
+00:24 #1 Top-rated pick, A1 Sewer Service: https://a1seweriowacity.com/
+00:43 Before you call
+00:48 Where to start
+
+Information as listed on each company's website or Google listing, December 2026.
+
+Watch the video: YOUTUBE_LINK
+
+Follow Blue Collar Rankings for more local rankings and home service breakdowns.
 ```
