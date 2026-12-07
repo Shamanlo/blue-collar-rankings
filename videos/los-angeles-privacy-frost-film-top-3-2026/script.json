@@ -1,0 +1,385 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+6%",
+ "header": "Los Angeles · Privacy Frost Window Film · 2026",
+ "source": "Details from each company's website. MD Window Films reviews from mdwindowfilms.com.",
+ "sourceKinds": [
+  "reviews"
+ ],
+ "landscape": [
+  {
+   "id": "hook",
+   "kind": "title",
+   "label": "Top 3 · Los Angeles",
+   "kicker": "Local Vibe Check · Top 3",
+   "title": [
+    "Top 3 Privacy",
+    "Frost Film Pros"
+   ],
+   "year": "Los Angeles",
+   "chips": [
+    "Offices",
+    "Conference rooms",
+    "Clinics",
+    "Storefronts"
+   ],
+   "image": "md-pasadena-after-4.jpg",
+   "imgPos": "50% 55%",
+   "say": "Glass offices look sleek, until everyone can see right in. Here are the top 3 privacy frost window film companies in Los Angeles, counting down to our number one pick."
+  },
+  {
+   "id": "what",
+   "kind": "factors",
+   "label": "Privacy frost film",
+   "title": "What privacy frost film does",
+   "cards": [
+    {
+     "name": "Blocks eye-level views",
+     "desc": "No more fishbowl offices",
+     "image": "md-pasadena-after-7.jpg",
+     "imgPos": "50% 55%",
+     "cue": "blocks"
+    },
+    {
+     "name": "Keeps the daylight",
+     "desc": "Light still fills the room",
+     "image": "md-privacy-frost-band.jpg",
+     "imgPos": "50% 60%",
+     "cue": "daylight"
+    },
+    {
+     "name": "Etched-glass look",
+     "desc": "For less than new glass",
+     "image": "md-frosted-french-doors.jpg",
+     "imgPos": "50% 50%",
+     "cue": "etched"
+    },
+    {
+     "name": "Removable",
+     "desc": "Update it as your space changes",
+     "image": "md-conference-room-frost.jpg",
+     "imgPos": "50% 50%",
+     "cue": "comes"
+    }
+   ],
+   "say": "Privacy frost film blocks eye-level views but keeps the daylight. It gives you the look of etched glass for less than replacing it, installs in hours, and comes off cleanly when your space changes.",
+   "cols": 4
+  },
+  {
+   "id": "n3",
+   "label": "#3 · Gardena",
+   "points": [
+    "White Frost privacy film",
+    "98% UV rejection, 42% light through",
+    "20+ years of manufacturing experience",
+    "Safety & anti-graffiti films too"
+   ],
+   "say": "Number three: SolarFree Window Film in Gardena. They manufacture their own films, including White Frost, a privacy film that rejects 98 percent of UV, backed by more than 20 years of manufacturing experience.",
+   "kind": "winner",
+   "image": "solarfree-white-frost.jpg",
+   "imgPos": "30% 50%",
+   "stamp": "#3 pick",
+   "name": "SolarFree Window Film",
+   "nameCue": "SolarFree",
+   "where": "Gardena · Window film manufacturer",
+   "logo": "solarfree-logo.png",
+   "logoBg": "#0b2545"
+  },
+  {
+   "id": "n2",
+   "label": "#2 · Northridge",
+   "points": [
+    "Frosted, gradient & striped films",
+    "Printed logo & decorative films",
+    "Itemized proposal in 24–48 hours",
+    "Most installs done in one day"
+   ],
+   "say": "Number two: Clarity Signworks in Northridge. This sign shop installs frosted, gradient, striped and custom logo films for offices, clinics and storefronts across the Valley, with an itemized proposal in 24 to 48 hours.",
+   "kind": "winner",
+   "image": "clarity-conference-frost-band.jpg",
+   "imgPos": "45% 50%",
+   "stamp": "#2 pick",
+   "name": "Clarity Signworks",
+   "nameCue": "Clarity",
+   "where": "Northridge · Serving the San Fernando Valley",
+   "logo": "clarity-logo.svg",
+   "logoBg": "#0b2545"
+  },
+  {
+   "id": "n1",
+   "label": "#1 · Our top pick",
+   "points": [
+    "Privacy frost that keeps natural light",
+    "Custom-cut logos, borders & stripes",
+    "Offices, clinics, salons & storefronts",
+    "Licensed, insured & bonded"
+   ],
+   "say": "And our number one pick: MD Window Films in Santa Monica. They install privacy frost all over Los Angeles, from conference rooms and private offices to clinics, salons and storefronts, with custom cut logos, borders and stripes.",
+   "kind": "winner",
+   "image": "md-pasadena-after-4.jpg",
+   "imgPos": "50% 55%",
+   "stamp": "#1 top pick",
+   "name": "MD Window Films",
+   "nameCue": "MD",
+   "where": "Santa Monica · Serving all of Los Angeles",
+   "logo": "md-logo.png",
+   "logoBg": "#000"
+  },
+  {
+   "id": "pasadena",
+   "kind": "beforeafter",
+   "label": "Pasadena project",
+   "title": "MD in Pasadena: before & after",
+   "pairs": [
+    {
+     "before": "md-pasadena-before-5.jpg",
+     "after": "md-pasadena-after-5.jpg",
+     "pos": "50% 62%",
+     "label": "Executive office",
+     "cue": "frosted"
+    },
+    {
+     "before": "md-pasadena-before-1.jpg",
+     "after": "md-pasadena-after-1.jpg",
+     "pos": "50% 50%",
+     "label": "Main hallway",
+     "cue": "hallway"
+    },
+    {
+     "before": "md-pasadena-before-2.jpg",
+     "after": "md-pasadena-after-2.jpg",
+     "pos": "50% 55%",
+     "label": "Glass partitions",
+     "cue": "partitions"
+    }
+   ],
+   "say": "In Pasadena, every private office and the main hallway were clear glass, so anyone walking by could see in. MD frosted the office fronts, the hallway and the partitions, so staff get privacy without losing daylight."
+  },
+  {
+   "id": "why",
+   "kind": "stats",
+   "label": "Why MD is #1",
+   "title": "Why MD is our #1",
+   "tiles": [
+    {
+     "v": "1 day",
+     "n": "Most jobs",
+     "s": "Done in a single day",
+     "cue": "single"
+    },
+    {
+     "v": "Same day",
+     "n": "Quotes",
+     "s": "Usually back the same day",
+     "cue": "quotes"
+    },
+    {
+     "v": "27",
+     "n": "Five-star reviews",
+     "s": "On Google",
+     "cue": "27"
+    }
+   ],
+   "note": "Licensed, insured & bonded · CA Lic #1047382",
+   "noteCue": "licensed",
+   "say": "Most jobs are done in a single day, quotes usually come back the same day, and they're licensed, insured and bonded, with 27 five-star Google reviews."
+  },
+  {
+   "id": "reviews",
+   "kind": "reviews",
+   "label": "What customers say",
+   "title": "What customers say",
+   "sub": "MD Window Films · 27 five-star Google reviews",
+   "cards": [
+    {
+     "text": "Mike quoted me a more than fair price, and made sure everything came out properly installed.",
+     "name": "Dan O.",
+     "meta": "Customer review",
+     "cue": "fair"
+    },
+    {
+     "text": "He was very knowledgeable about the different films to use!",
+     "name": "Kristi P.",
+     "meta": "Customer review",
+     "cue": "knew"
+    },
+    {
+     "text": "We found Mike to be professional and he takes pride in his work.",
+     "name": "Theresa S.",
+     "meta": "Customer review",
+     "cue": "pride"
+    }
+   ],
+   "say": "Customers say Mike quoted a more than fair price, knew exactly which films to use, and takes pride in his work."
+  },
+  {
+   "id": "cta",
+   "hours": "Mon–Fri 7:30am–5pm · Serving all of LA",
+   "tip": "Custom quotes, usually the same day.",
+   "hold": 1.0,
+   "say": "Need privacy frost film in L.A.? Call MD Window Films at (310) 699-9691, or visit mdwindowfilms.com. MD Window Films? Vibe check: passed.",
+   "kind": "cta",
+   "label": "Visit MD Window Films",
+   "image": "md-pasadena-hallway-frost.jpg",
+   "imgPos": "40% 50%",
+   "logo": "md-logo.png",
+   "name": "MD Window Films",
+   "phone": "(310) 699-9691",
+   "address": "730 Arizona Ave, Santa Monica, CA 90401",
+   "url": "mdwindowfilms.com",
+   "urlCue": "visit",
+   "verdict": [
+    "Vibe check",
+    "Passed"
+   ],
+   "verdictCue": "pas"
+  }
+ ],
+ "reel": [
+  {
+   "id": "r-hook",
+   "kind": "title",
+   "label": "Top 3 · Los Angeles",
+   "kicker": "Local Vibe Check · Top 3",
+   "title": [
+    "Top 3 Privacy",
+    "Frost Film Pros"
+   ],
+   "year": "Los Angeles",
+   "chips": [
+    "Offices",
+    "Clinics",
+    "Storefronts"
+   ],
+   "image": "md-pasadena-after-4.jpg",
+   "imgPos": "50% 55%",
+   "say": "The top 3 privacy frost window film companies in L.A., counting down.",
+   "titlePx": 116
+  },
+  {
+   "id": "r-n3",
+   "label": "#3 · Gardena",
+   "points": [
+    "White Frost privacy film",
+    "98% UV rejection",
+    "20+ years making film"
+   ],
+   "say": "Number three: SolarFree Window Film in Gardena, maker of a White Frost privacy film.",
+   "kind": "winner",
+   "image": "solarfree-white-frost.jpg",
+   "imgPos": "30% 50%",
+   "stamp": "#3 pick",
+   "name": "SolarFree Window Film",
+   "nameCue": "SolarFree",
+   "where": "Gardena · Window film manufacturer",
+   "logo": "solarfree-logo.png",
+   "logoBg": "#0b2545"
+  },
+  {
+   "id": "r-n2",
+   "label": "#2 · Northridge",
+   "points": [
+    "Frosted & gradient films",
+    "Custom logo films",
+    "Proposal in 24–48 hours"
+   ],
+   "say": "Number two: Clarity Signworks in Northridge, for frosted, gradient and custom logo films.",
+   "kind": "winner",
+   "image": "clarity-conference-frost-band.jpg",
+   "imgPos": "45% 50%",
+   "stamp": "#2 pick",
+   "name": "Clarity Signworks",
+   "nameCue": "Clarity",
+   "where": "Northridge · Serving the San Fernando Valley",
+   "logo": "clarity-logo.svg",
+   "logoBg": "#0b2545"
+  },
+  {
+   "id": "r-n1",
+   "label": "#1 · Our top pick",
+   "points": [
+    "Keeps your natural light",
+    "Custom logos & stripes",
+    "Most jobs done in a day"
+   ],
+   "say": "And number one: MD Window Films in Santa Monica. Privacy frost that keeps your daylight, with custom logos and stripes.",
+   "kind": "winner",
+   "image": "md-pasadena-after-4.jpg",
+   "imgPos": "50% 55%",
+   "stamp": "#1 top pick",
+   "name": "MD Window Films",
+   "nameCue": "MD",
+   "where": "Santa Monica · Serving all of Los Angeles",
+   "logo": "md-logo.png",
+   "logoBg": "#000"
+  },
+  {
+   "id": "r-ba",
+   "kind": "beforeafter",
+   "label": "Pasadena project",
+   "title": "Before & after",
+   "pairs": [
+    {
+     "before": "md-pasadena-before-5.jpg",
+     "after": "md-pasadena-after-5.jpg",
+     "pos": "50% 55%",
+     "cue": "after"
+    }
+   ],
+   "say": "Like this Pasadena office. Before, and after: private, and still full of daylight."
+  },
+  {
+   "id": "r-cta",
+   "hours": "Mon–Fri 7:30–5 · All of LA",
+   "tip": "Follow Local Vibe Check for more.",
+   "hold": 0.8,
+   "say": "Call MD Window Films at (310) 699-9691. Vibe check: passed.",
+   "kind": "cta",
+   "label": "Visit MD Window Films",
+   "image": "md-pasadena-hallway-frost.jpg",
+   "imgPos": "40% 50%",
+   "logo": "md-logo.png",
+   "name": "MD Window Films",
+   "phone": "(310) 699-9691",
+   "address": "730 Arizona Ave, Santa Monica, CA 90401",
+   "url": "mdwindowfilms.com",
+   "urlCue": "visit",
+   "verdict": [
+    "Vibe check",
+    "Passed"
+   ],
+   "verdictCue": "pas"
+  }
+ ],
+ "thumbs": {
+  "image": "md-pasadena-hallway-frost.jpg",
+  "landscapePos": "50% 50%",
+  "reelPos": "40% 50%",
+  "lines": [
+   "Top 3 Privacy",
+   "Frost Film Pros"
+  ],
+  "sub": "Los Angeles, CA",
+  "tag": "Vibe Check Passed",
+  "tagPx": 60,
+  "year": "2026",
+  "bigPx": 92,
+  "reelBigPx": 140,
+  "subPx": 50,
+  "reelSubPx": 66,
+  "stamp": [
+   "#1",
+   [
+    "MD WINDOW",
+    "FILMS"
+   ]
+  ],
+  "reelStamp": [
+   "#1",
+   [
+    "MD WINDOW",
+    "FILMS"
+   ]
+  ]
+ }
+}

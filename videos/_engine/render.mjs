@@ -308,6 +308,23 @@ const build = {
         <div class="cp">${esc(c.price)}</div>
       </div>`).join("")}</div>`,
 
+  // Before / after photo pairs: the "after" wipes across the "before" on its cue word.
+  beforeafter: (s) => `
+    ${s.title ? `<div ${a("up h2", 0.1)}>${esc(s.title)}</div>` : ""}
+    <div class="bawrap${s.pairs.length === 1 ? " one" : ""}">${s.pairs.map((p, i) => {
+      const at = p.at ?? 1.2 + i * 0.8, pos = `object-position:${p.pos || "50% 50%"}`;
+      return `<div class="a pop bacard" style="--d:${0.3 + i * 0.2}">
+        <div class="ba"${p.cue ? ` data-cue="${esc(p.cue)}" data-cuegroup` : ""}>
+          <img src="${img(p.before)}" style="${pos}">
+          <div class="a reveal aa" style="--d:${at}"><img src="${img(p.after)}" style="${pos}"></div>
+          <div class="a sweep bline" style="--d:${at}"></div>
+          <span class="a fadeout tg tgb" style="--d:${at}">Before</span>
+          <span class="a pop tg tga" style="--d:${at}">After</span>
+        </div>
+        ${p.label ? `<div class="bl">${esc(p.label)}</div>` : ""}
+      </div>`;
+    }).join("")}</div>`,
+
   // Real job footage in a big rounded panel, with a lower-third title. "side": a vertical
   // clip next to a title and cue-timed bullets (landscape only; the reel shows just the clip).
   footage: (s) => {

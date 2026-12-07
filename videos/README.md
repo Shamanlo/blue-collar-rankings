@@ -35,7 +35,7 @@ python3 _engine/srt.py $P                  # YouTube captions -> out/$P.srt, out
 ## Scene kinds
 
 `title`, `define`, `list`, `bars`, `ranges`, `price`, `mini`, `stats`, `deposit`, `table`, `reviews`,
-`factors`, `steps`, `quote`, `winner`, `hunts`, `chat`, `versus`, `cta`. See the two existing `script.json`
+`factors`, `steps`, `quote`, `winner`, `hunts`, `chat`, `versus`, `footage`, `beforeafter`, `cta`. See the two existing `script.json`
 files for the fields each one takes. `data-cue`-style fields (`cue`, `priceCue`, `urlCue`,
 `nameCue`) time an element to the first spoken word that starts with that text.
 
@@ -56,6 +56,11 @@ clip's own audio instead of a voiceover (Whisper times its captions). Start the 
 0.35 s before the soundbite so lips stay in sync. `"captions": false` hides the burned-in caption
 strip for a scene (the source footage often has its own) and gives a `footage` side panel more room
 (see `deery-brothers-ford-spotlight-2026/script.json`).
+
+Before/after: the `beforeafter` kind takes a `title` and `pairs` of `{"before", "after", "label", "cue", "pos"}`.
+Each "after" photo wipes across its "before" on its cue word (or at `at` seconds), with a light sweep
+line and Before/After tags. One pair fills the frame; up to three sit side by side in landscape and
+stack in the reel (see `los-angeles-privacy-frost-film-top-3-2026/script.json`).
 
 Business spotlights end on the series sign-off: give the `cta` scene `"verdict": ["Vibe check", "Passed"]`
 and `"verdictCue": "pas"` and end the narration with "Vibe check: passed." A stamp in Local Vibe
