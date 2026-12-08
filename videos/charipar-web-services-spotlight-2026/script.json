@@ -1,0 +1,568 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+6%",
+ "theme": "theme.css",
+ "header": "North Liberty, IA · Local Business Spotlight · 2026",
+ "source": "Details & pricing from chariparwebservices.com; reviews via Google. Testimonial: Andy, A1 Sewer Service. Websites shown are Charipar Web Services client sites.",
+ "sourceKinds": [
+  "reviews"
+ ],
+ "landscape": [
+  {
+   "id": "hook",
+   "kind": "title",
+   "label": "Local Business Spotlight",
+   "image": "logan-charipar.jpg",
+   "imgPos": "50% 30%",
+   "kicker": "Local business spotlight · North Liberty, IA",
+   "titlePx": 132,
+   "title": [
+    "Charipar",
+    "Web Services"
+   ],
+   "year": "North Liberty",
+   "chips": [
+    "Web design",
+    "Local SEO",
+    "AI search",
+    "Lead systems"
+   ],
+   "say": "Local business spotlight: Charipar Web Services in North Liberty, Iowa. Founder Logan Charipar has built over 100 websites, many for blue collar businesses. Here's one of his clients.",
+   "speak": "Local business spotlight: Charipar Web Services in North Liberty, Iowa. Founder Logan Charipar has built over a hundred websites, many for blue collar businesses. Here's one of his clients."
+  },
+  {
+   "id": "sb-intro",
+   "kind": "footage",
+   "label": "Client Testimonial",
+   "side": true,
+   "captions": false,
+   "soundbite": {
+    "file": "a1-andy-testimonial.mp4",
+    "from": 0.0,
+    "to": 11.15
+   },
+   "clip": {
+    "file": "a1-andy-testimonial.mp4",
+    "from": 0,
+    "to": 11.7,
+    "hold": true,
+    "sync": [
+     [
+      0,
+      0
+     ],
+     [
+      0.35,
+      0
+     ],
+     [
+      60,
+      59.65
+     ]
+    ]
+   },
+   "kicker": "Andy · Owner, A1 Sewer Service",
+   "title": "“I had zero online presence.”",
+   "bullets": [
+    {
+     "t": "A1 Sewer Service, Iowa City",
+     "cue": "owner"
+    },
+    {
+     "t": "Zero online presence",
+     "cue": "zero"
+    },
+    {
+     "t": "Leads were scarce",
+     "cue": "scarce"
+    }
+   ],
+   "say": "Hi, my name is Andy and I'm the owner of A1 Sewer Service out of Iowa City. I want to give a shout out to Logan at CWS. Before working with Logan, I had zero online presence and my leads were pretty scarce."
+  },
+  {
+   "id": "services",
+   "kind": "factors",
+   "label": "Services",
+   "cols": 3,
+   "title": "What Charipar Web Services does",
+   "cards": [
+    {
+     "name": "Web design",
+     "desc": "WordPress or fully custom-coded sites",
+     "icon": "code",
+     "cue": "custom"
+    },
+    {
+     "name": "E-commerce",
+     "desc": "Shopify & WooCommerce online stores",
+     "icon": "page",
+     "cue": "Shopify"
+    },
+    {
+     "name": "Local SEO & Maps",
+     "desc": "Rank in Google search & the Maps 3-pack",
+     "icon": "map",
+     "cue": "local"
+    },
+    {
+     "name": "AI search (AEO)",
+     "desc": "Get recommended by ChatGPT, Gemini & more",
+     "icon": "search",
+     "cue": "AI"
+    },
+    {
+     "name": "Google Business Profile",
+     "desc": "Full setup & optimization",
+     "icon": "pin",
+     "cue": "business"
+    },
+    {
+     "name": "Leads & reviews",
+     "desc": "CRM, review funnels & missed-call text back",
+     "icon": "mega",
+     "cue": "lead"
+    }
+   ],
+   "say": "They build professional websites, WordPress or fully custom-coded, plus Shopify and WooCommerce stores. They do local SEO to get you ranking on Google Maps, AI search optimization for ChatGPT and Gemini, Google Business Profile setup, and lead systems: a CRM, review funnels and missed-call text back."
+  },
+  {
+   "id": "sb-built",
+   "kind": "footage",
+   "label": "Client Testimonial",
+   "side": true,
+   "captions": false,
+   "soundbite": {
+    "file": "a1-andy-testimonial.mp4",
+    "from": 11.45,
+    "to": 22.75
+   },
+   "clip": {
+    "file": "a1-andy-testimonial.mp4",
+    "from": 11.1,
+    "to": 23.3,
+    "hold": true
+   },
+   "kicker": "Andy · Owner, A1 Sewer Service",
+   "title": "“Now my name is spreading.”",
+   "bullets": [
+    {
+     "t": "A new website",
+     "cue": "website"
+    },
+    {
+     "t": "A system to manage leads",
+     "cue": "system"
+    },
+    {
+     "t": "Name spreading through the community",
+     "cue": "spreading"
+    }
+   ],
+   "say": "Logan built me a website, set me up a system to manage my leads and really helped me get that online presence that I was seeking. Now my name is spreading through the community which has really helped build my business."
+  },
+  {
+   "id": "site-md",
+   "kind": "site",
+   "label": "Websites They've Built",
+   "kicker": "Built by Charipar Web Services",
+   "name": "MD Window Films",
+   "where": "Los Angeles, California",
+   "url": "mdwindowfilms.com",
+   "desktop": "sites/md-desktop.jpg",
+   "mobile": "sites/md-mobile.jpg",
+   "points": [
+    "LA window film experts",
+    "Estimate form front and center",
+    "Service-area & product pages"
+   ],
+   "say": "Here's some of their work. For MD Window Films in Los Angeles, Logan built a site with the estimate form front and center."
+  },
+  {
+   "id": "site-aep",
+   "kind": "site",
+   "label": "Websites They've Built",
+   "kicker": "Built by Charipar Web Services",
+   "name": "All Exclusive Construction",
+   "where": "Southern California",
+   "url": "allexclusivepro.com",
+   "desktop": "sites/aep-desktop.jpg",
+   "mobile": "sites/aep-mobile.jpg",
+   "points": [
+    "Kitchen, bath & ADU remodels",
+    "Before & after gallery",
+    "Step-by-step estimate form"
+   ],
+   "say": "All Exclusive Construction in Southern California got a remodeling site with a before and after gallery and a step-by-step estimate form."
+  },
+  {
+   "id": "site-a1",
+   "kind": "site",
+   "label": "Websites They've Built",
+   "kicker": "Built by Charipar Web Services",
+   "name": "A1 Sewer Service",
+   "where": "Iowa City, Iowa",
+   "url": "a1seweriowacity.com",
+   "desktop": "sites/a1-desktop.jpg",
+   "mobile": "sites/a1-mobile.jpg",
+   "points": [
+    "24/7 sewer & drain service",
+    "Residential & commercial pages",
+    "Real local job write-ups"
+   ],
+   "speak": "A1 Sewer Service in Iowa City got the site Andy talked about, with twenty-four seven service pages and write-ups of real local jobs.",
+   "say": "A1 Sewer Service in Iowa City got the site Andy talked about, with 24/7 service pages and write-ups of real local jobs."
+  },
+  {
+   "id": "site-mix",
+   "kind": "site",
+   "label": "Websites They've Built",
+   "kicker": "Built by Charipar Web Services",
+   "name": "The Mix Home",
+   "where": "Based in Iowa · Designing nationwide",
+   "url": "themixhome.com",
+   "desktop": "sites/mix-desktop.jpg",
+   "mobile": "sites/mix-mobile.jpg",
+   "points": [
+    "Furniture & interior design",
+    "Shop-ready product pages",
+    "Clean, editorial look"
+   ],
+   "say": "The Mix Home, an Iowa furniture and interior design brand, got a full online store."
+  },
+  {
+   "id": "site-paving",
+   "kind": "site",
+   "label": "Websites They've Built",
+   "kicker": "Built by Charipar Web Services",
+   "name": "Paving Pro's of Iowa City",
+   "where": "Iowa City, Iowa",
+   "url": "pavingiowacity.pro",
+   "desktop": "sites/paving-desktop.jpg",
+   "mobile": "sites/paving-mobile.jpg",
+   "points": [
+    "Driveways & parking lots",
+    "Free written quotes",
+    "Pricing & service-area pages"
+   ],
+   "speak": "And Paving Pros of Iowa City got a quote-ready site for driveways and parking lots.",
+   "say": "And Paving Pro's of Iowa City got a quote-ready site for driveways and parking lots."
+  },
+  {
+   "id": "pricing",
+   "kind": "stats",
+   "label": "Pricing",
+   "title": "Monthly website plans",
+   "tiles": [
+    {
+     "v": "$150",
+     "n": "Starter · per month",
+     "s": "Up to 5 pages · free hosting",
+     "cue": "plans"
+    },
+    {
+     "v": "$300",
+     "n": "Premium · per month",
+     "s": "5–10 pages · Google Business Profile setup · monthly reports",
+     "cue": "$300"
+    },
+    {
+     "v": "$450",
+     "n": "Enterprise · per month",
+     "s": "10–20 pages · citations · quarterly reviews",
+     "cue": "$450"
+    }
+   ],
+   "note": "No upfront costs. One-page sites from $699 one-time. Prices from chariparwebservices.com.",
+   "noteCue": "no",
+   "speak": "Plans start at a hundred fifty dollars a month for up to five pages with free hosting, three hundred for Premium with Google Business Profile setup, and four fifty for Enterprise. And there are no upfront costs.",
+   "say": "Plans start at $150 a month for up to five pages with free hosting, $300 for Premium with Google Business Profile setup, and $450 for Enterprise. And there are no upfront costs."
+  },
+  {
+   "id": "reviews",
+   "kind": "reviews",
+   "label": "What Clients Say",
+   "title": "What clients say",
+   "sub": "5.0★ · 45 Google reviews",
+   "cards": [
+    {
+     "text": "Working with Logan Charipar as a web design consultant was an outstanding experience from start to finish.",
+     "name": "Christopher Harmon",
+     "meta": "Google review",
+     "cue": "Christopher"
+    },
+    {
+     "text": "Logan has helped the business I work for grow tremendously.",
+     "name": "Danny Ganzman",
+     "meta": "Google review",
+     "cue": "Danny"
+    },
+    {
+     "text": "I contacted Logan which has turned out to be one of my best decisions! Logan took the time to meet with me in person and discuss options for my business.",
+     "name": "Andrew Irvin",
+     "meta": "Google review",
+     "cue": "Andrew"
+    }
+   ],
+   "speak": "On Google, they have a perfect five point oh from forty-five reviews. Christopher called working with Logan outstanding from start to finish, Danny says Logan helped his business grow tremendously, and Andrew calls it one of his best decisions.",
+   "say": "On Google, they have a perfect 5.0 from 45 reviews. Christopher called working with Logan outstanding from start to finish, Danny says Logan helped his business grow tremendously, and Andrew calls it one of his best decisions."
+  },
+  {
+   "id": "sb-call",
+   "kind": "footage",
+   "label": "Client Testimonial",
+   "side": true,
+   "captions": false,
+   "soundbite": {
+    "file": "a1-andy-testimonial.mp4",
+    "from": 23.15,
+    "to": 28.4
+   },
+   "clip": {
+    "file": "a1-andy-testimonial.mp4",
+    "from": 22.8,
+    "to": 28.6,
+    "hold": true
+   },
+   "kicker": "Andy · Owner, A1 Sewer Service",
+   "title": "“You won't regret it.”",
+   "bullets": [
+    {
+     "t": "For local service business owners",
+     "cue": "local"
+    },
+    {
+     "t": "Give Logan a call",
+     "cue": "call"
+    }
+   ],
+   "say": "If you're a local service business owner, give them a call. You won't regret it."
+  },
+  {
+   "id": "cta",
+   "kind": "cta",
+   "label": "Contact Charipar",
+   "image": "logan-charipar.jpg",
+   "imgPos": "50% 30%",
+   "logo": "charipar-logo.jpg",
+   "name": "Charipar Web Services",
+   "phone": "(319) 202-8277",
+   "verdict": [
+    "Vibe check",
+    "Passed"
+   ],
+   "verdictCue": "pas",
+   "address": "North Liberty, Iowa",
+   "hours": "Call or text anytime · 100% USA based",
+   "url": "chariparwebservices.com",
+   "urlCue": "visit",
+   "tip": "Free 30-minute call to talk about your business.",
+   "speak": "Need a website that brings in leads? Call Charipar Web Services at (319) 202-8277, or visit charipar web services dot com. Charipar Web Services? Vibe check... passed.",
+   "say": "Need a website that brings in leads? Call Charipar Web Services at (319) 202-8277, or visit chariparwebservices.com. Charipar Web Services? Vibe check: passed.",
+   "hold": 1.0
+  }
+ ],
+ "reel": [
+  {
+   "id": "r-hook",
+   "kind": "title",
+   "label": "Local Spotlight",
+   "image": "logan-charipar.jpg",
+   "imgPos": "50% 30%",
+   "kicker": "Local spotlight · North Liberty, IA",
+   "title": [
+    "Charipar",
+    "Web Services"
+   ],
+   "year": "100+ sites built",
+   "chips": [
+    "Web design",
+    "SEO",
+    "AI search",
+    "Leads"
+   ],
+   "say": "Meet Charipar Web Services in North Liberty, Iowa. Here's Andy from A1 Sewer."
+  },
+  {
+   "id": "r-sb1",
+   "kind": "footage",
+   "label": "Client Testimonial",
+   "side": true,
+   "captions": false,
+   "soundbite": {
+    "file": "a1-andy-testimonial.mp4",
+    "from": 3.45,
+    "to": 11.15
+   },
+   "clip": {
+    "file": "a1-andy-testimonial.mp4",
+    "from": 3.1,
+    "to": 11.7,
+    "hold": true
+   },
+   "say": "I want to give a shout out to Logan at CWS. Before working with Logan, I had zero online presence and my leads were pretty scarce."
+  },
+  {
+   "id": "r-site-a1",
+   "kind": "site",
+   "label": "Websites They've Built",
+   "kicker": "Built by Charipar",
+   "name": "A1 Sewer Service",
+   "where": "Iowa City, Iowa",
+   "url": "a1seweriowacity.com",
+   "desktop": "sites/a1-desktop.jpg",
+   "mobile": "sites/a1-mobile.jpg",
+   "say": "Logan built Andy this site."
+  },
+  {
+   "id": "r-sb2",
+   "kind": "footage",
+   "label": "Client Testimonial",
+   "side": true,
+   "captions": false,
+   "soundbite": {
+    "file": "a1-andy-testimonial.mp4",
+    "from": 18.75,
+    "to": 22.75
+   },
+   "clip": {
+    "file": "a1-andy-testimonial.mp4",
+    "from": 18.4,
+    "to": 23.3,
+    "hold": true
+   },
+   "say": "Now my name is spreading through the community which has really helped build my business."
+  },
+  {
+   "id": "r-site-md",
+   "kind": "site",
+   "label": "Websites They've Built",
+   "kicker": "Built by Charipar",
+   "name": "MD Window Films",
+   "where": "Los Angeles, California",
+   "url": "mdwindowfilms.com",
+   "desktop": "sites/md-desktop.jpg",
+   "mobile": "sites/md-mobile.jpg",
+   "say": "He builds them from Los Angeles..."
+  },
+  {
+   "id": "r-site-paving",
+   "kind": "site",
+   "label": "Websites They've Built",
+   "kicker": "Built by Charipar",
+   "name": "Paving Pro's of Iowa City",
+   "where": "Iowa City, Iowa",
+   "url": "pavingiowacity.pro",
+   "desktop": "sites/paving-desktop.jpg",
+   "mobile": "sites/paving-mobile.jpg",
+   "say": "to Iowa City."
+  },
+  {
+   "id": "r-services",
+   "kind": "factors",
+   "label": "Services",
+   "cols": 2,
+   "title": "What they do",
+   "cards": [
+    {
+     "name": "Web design",
+     "desc": "Custom sites & stores",
+     "icon": "code",
+     "cue": "websites"
+    },
+    {
+     "name": "Local SEO",
+     "desc": "Rank on Google Maps",
+     "icon": "map",
+     "cue": "local"
+    },
+    {
+     "name": "AI search",
+     "desc": "ChatGPT, Gemini & more",
+     "icon": "search",
+     "cue": "AI"
+    },
+    {
+     "name": "Lead systems",
+     "desc": "CRM & review funnels",
+     "icon": "mega",
+     "cue": "lead"
+    }
+   ],
+   "say": "Websites, local SEO, AI search, and lead systems, from $150 a month with no upfront costs.",
+   "speak": "Websites, local SEO, AI search, and lead systems, from a hundred fifty a month with no upfront costs."
+  },
+  {
+   "id": "r-sb3",
+   "kind": "footage",
+   "label": "Client Testimonial",
+   "side": true,
+   "captions": false,
+   "soundbite": {
+    "file": "a1-andy-testimonial.mp4",
+    "from": 23.15,
+    "to": 28.4
+   },
+   "clip": {
+    "file": "a1-andy-testimonial.mp4",
+    "from": 22.8,
+    "to": 28.6,
+    "hold": true
+   },
+   "say": "If you're a local service business owner, give them a call. You won't regret it."
+  },
+  {
+   "id": "r-cta",
+   "kind": "cta",
+   "label": "Contact Charipar",
+   "image": "logan-charipar.jpg",
+   "imgPos": "50% 30%",
+   "logo": "charipar-logo.jpg",
+   "name": "Charipar Web Services",
+   "phone": "(319) 202-8277",
+   "verdict": [
+    "Vibe check",
+    "Passed"
+   ],
+   "verdictCue": "pas",
+   "address": "North Liberty, Iowa",
+   "hours": "Call or text anytime",
+   "url": "chariparwebservices.com",
+   "urlCue": "vibe",
+   "tip": "Follow Local Vibe Check for more.",
+   "speak": "Call (319) 202-8277. Vibe check: passed!",
+   "say": "Call (319) 202-8277. Vibe check: passed.",
+   "hold": 0
+  }
+ ],
+ "thumbs": {
+  "image": "logan-charipar.jpg",
+  "landscapePos": "50% 30%",
+  "reelPos": "50% 30%",
+  "lines": [
+   "Charipar",
+   "Web Services"
+  ],
+  "sub": "North Liberty, IA",
+  "tag": "Vibe Check Passed",
+  "year": "2026",
+  "bigPx": 104,
+  "reelBigPx": 140,
+  "subPx": 50,
+  "reelSubPx": 66,
+  "stamp": [
+   "5.0",
+   [
+    "GOOGLE",
+    "STARS"
+   ]
+  ],
+  "reelStamp": [
+   "100+",
+   [
+    "SITES",
+    "BUILT"
+   ]
+  ],
+  "tagPx": 60
+ }
+}

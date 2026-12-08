@@ -308,6 +308,28 @@ const build = {
         <div class="cp">${esc(c.price)}</div>
       </div>`).join("")}</div>`,
 
+  // A website showcase: a desktop browser window and a phone, both scrolling the real page
+  // (tall full-page screenshots; "desktop", "mobile", "url", "name", "where", "points").
+  site: (s) => {
+    const dur = Math.max(2.5, s.dur - (s.scrollAt ?? 0.7) - 0.4).toFixed(2);
+    const page = (src, d) => `<img class="a pscroll" src="${img(src)}" style="--d:${d};animation-duration:${dur}s">`;
+    return `
+    <div class="col">
+      ${s.kicker ? `<div ${a("up kicker", 0.1)}>${esc(s.kicker)}</div>` : ""}
+      <div ${a("up h2 sname", 0.2)}>${esc(s.name)}</div>
+      ${s.where ? `<div ${a("up where", 0.35)}>${esc(s.where)}</div>` : ""}
+      <div ${a("wipe bar-accent", 0.5, "width:360px")}></div>
+      ${s.points ? `<ul class="points">${s.points.map((p, i) => `<li class="a left" data-at="${0.25 + (i * 0.5) / s.points.length}" style="--d:2"><i></i>${esc(p)}</li>`).join("")}</ul>` : ""}
+    </div>
+    <div class="devices">
+      <div class="a up browser" style="--d:.1">
+        <div class="bbar"><i></i><i></i><i></i><span class="burl"><b>https://</b>${esc(s.url)}</span></div>
+        <div class="bview">${page(s.desktop, s.scrollAt ?? 0.7)}</div>
+      </div>
+      ${s.mobile ? `<div class="a pop phonemock" style="--d:.45"><div class="pview">${page(s.mobile, (s.scrollAt ?? 0.7) + 0.2)}</div></div>` : ""}
+    </div>`;
+  },
+
   // Before / after photo pairs: the "after" wipes across the "before" on its cue word.
   beforeafter: (s) => `
     ${s.title ? `<div ${a("up h2", 0.1)}>${esc(s.title)}</div>` : ""}

@@ -1,0 +1,50 @@
+/* Charipar Web Services brand theme (from chariparwebservices.com): blue #0071BC / #005A96,
+   navy #1A2535, light blue #E8F4FD, star orange #F5A623, Barlow Condensed headlines, Barlow body. */
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("fonts/barlow-condensed-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("fonts/barlow-condensed-700.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url("fonts/barlow-condensed-800.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url("fonts/barlow-500.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url("fonts/barlow-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url("fonts/barlow-700.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 800; src: url("fonts/barlow-800.woff2") format("woff2"); }
+:root {
+  --navy: #1A2535; --navy-2: #005A96; --ink-2: #374151;
+  --teal: #0071BC; --teal-2: #3a9be0; --blue: #005A96;
+  --orange: #0071BC; --orange-2: #005A96;
+  --cream: #F5F8FC; --peach: #E8F4FD;
+  --grad: linear-gradient(90deg, #0071BC 0%, #005A96 100%);
+  --pin: linear-gradient(160deg, #3a9be0, #0071BC 55%, #005A96);
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", system-ui, sans-serif;
+}
+.stage { background: radial-gradient(60% 55% at 92% 6%, #d6e9f8 0%, rgba(214, 233, 248, 0) 70%),
+                     radial-gradient(50% 50% at 0% 0%, #eef5fc 0%, rgba(238, 245, 252, 0) 70%), #F5F8FC; }
+.wave path:nth-child(1) { fill: #E8F4FD; opacity: 1; }
+.wave path:nth-child(2) { fill: #cfe5f6; opacity: .8; }
+.wave path:nth-child(3) { fill: #0071BC; opacity: .2; }
+.wave path:nth-child(4) { fill: #1A2535; opacity: .14; }
+.dots.tr, .dots.tl { color: #0071BC; opacity: .35; }
+
+/* Headlines: Barlow Condensed 800, uppercase like the site's section titles */
+.h1, .h2, .year, .item .n, .tile .tv, .callout, .stamp, .wname, .contact .cname, .phone, .fn, .ft, .fkick, .ftitle,
+.step .sn, blockquote, .rname2, .pick .pn, .sideitem, .vhead span, .brand b, .sname {
+  font-weight: 800; letter-spacing: .005em; }
+.h1 { line-height: .92; }
+.year { background: #0071BC; color: #fff; }
+.chip::before, .chip:nth-child(even)::before { color: #0071BC; }
+.bar-accent { background: #0071BC; }
+.bar-accent::after { background: #F5A623; }
+.caption span.box { background: #1A2535; font-weight: 700; }
+.caption em { color: #F5A623; }
+.rstars { color: #F5A623; }
+.points li:first-child { color: #005A96; }
+.points li:first-child i, .item:nth-child(even) .n { background: linear-gradient(160deg, #0071BC, #005A96); }
+.tile { border-top-color: #0071BC; }
+.tile.best { border-top-color: #F5A623; }
+.tile.best .tv { color: #0071BC; }
+.phone { color: #0071BC; }
+.clogo { height: 110px; border-radius: 12px; }
+.reel .clogo { height: 130px; }
+.ivologo { background: #0071BC !important; padding: 0 !important; overflow: hidden; }
+.ivologo img { height: 70px; }
+.reel .title .h1 { font-size: 150px; }

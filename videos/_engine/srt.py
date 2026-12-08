@@ -19,11 +19,13 @@ def punctuate(words, say):
     """Swap each timed word for the matching token from the script, which keeps its punctuation."""
     toks, j, out = say.split(), 0, []
     for t, w in words:
-        for k in range(j, min(j + 4, len(toks))):
-            if norm(toks[k]) == norm(w):
-                out.append((t, toks[k].strip('"“”')))
-                j = k + 1
-                break
+        # A timed word can span several script tokens ("North Liberty, Iowa" for "North Liberty, Iowa.").
+        hit = next(((k, n) for k in range(j, min(j + 4, len(toks))) for n in (1, 2, 3, 4)
+                    if k + n <= len(toks) and norm("".join(toks[k:k + n])) == norm(w)), None)
+        if hit:
+            k, n = hit
+            out.append((t, " ".join(toks[k:k + n]).strip('"“”')))
+            j = k + n
         else:
             out.append((t, w))
     return out

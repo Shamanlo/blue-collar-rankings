@@ -506,3 +506,35 @@ img.seq { width: 100%; height: 100%; object-fit: cover; display: block; }
 .reel .tgb { left: 26px; }
 .reel .tga { right: 26px; }
 .reel .bl { font-size: 36px; }
+
+/* Website showcase: browser window + phone, both scrolling the real page */
+.scene.site { gap: 70px; }
+.site .col { flex: 0 0 600px; }
+.sname { font-size: 88px; line-height: .95; }
+.site .where { margin-top: 14px; }
+.devices { position: relative; flex: 1; height: 720px; }
+.browser { position: absolute; left: 0; top: 0; width: 1010px; height: 650px; border-radius: 18px; overflow: hidden; background: #fff;
+  box-shadow: 0 34px 80px rgba(10, 20, 40, .28), 0 0 0 1px rgba(10, 20, 40, .08); }
+.bbar { position: relative; z-index: 2; height: 48px; display: flex; align-items: center; gap: 9px; padding: 0 18px; background: #eef1f5; border-bottom: 1px solid #dde3ea; }
+.bbar i { width: 13px; height: 13px; border-radius: 50%; background: #ff5f57; flex: none; }
+.bbar i:nth-child(2) { background: #febc2e; }
+.bbar i:nth-child(3) { background: #28c840; }
+.burl { margin-left: 16px; width: 560px; background: #fff; border-radius: 10px; padding: 8px 16px; font: 600 18px/1 var(--body); color: #1f2a3a; white-space: nowrap; overflow: hidden; }
+.burl b { font-weight: 600; color: #8a94a6; }
+.bview { position: absolute; top: 48px; left: 0; right: 0; bottom: 0; overflow: hidden; }
+.pscroll { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block;
+  animation-name: pscroll; animation-timing-function: cubic-bezier(.5, 0, .35, 1); }
+@keyframes pscroll { from { object-position: 50% 0%; } to { object-position: 50% 100%; } }
+.phonemock { position: absolute; right: -6px; bottom: 0; width: 280px; height: 580px; border-radius: 46px; background: #0d1117; padding: 11px;
+  box-shadow: 0 30px 70px rgba(10, 20, 40, .45); z-index: 3; }
+.phonemock::before { content: ""; position: absolute; z-index: 2; top: 20px; left: 50%; width: 84px; height: 24px; margin-left: -42px; background: #0d1117; border-radius: 14px; }
+.pview { width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: #fff; }
+.reel .scene.site { gap: 36px; }
+.reel .site .col { flex: none; width: 100%; text-align: center; order: 2; }
+.reel .devices { order: 1; flex: none; width: 960px; height: 880px; }
+.reel .browser { width: 960px; height: 600px; }
+.reel .burl { width: 520px; font-size: 22px; }
+.reel .phonemock { width: 280px; height: 580px; right: 14px; bottom: 0; }
+.reel .sname { font-size: 104px; }
+.reel .site .bar-accent { margin: 16px auto 0; }
+.reel .site .points { display: inline-block; text-align: left; }

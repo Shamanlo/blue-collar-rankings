@@ -172,14 +172,21 @@ def speak_gemini(say, text, cfg, wav):
     return words
 
 
-def soundbite(sb, spec, wav):
+def soundbite(sb, spec, wav, say=""):
     """A scene that plays a clip's own audio (someone on camera) instead of the narrator.
     "soundbite": {"file": "clip.mp4", "from": 2.0, "to": 12.9} (file in the assets folder)."""
     src = (HERE / spec.get("assetsDir", "assets") / sb["file"]).resolve()
     dur = sb["to"] - sb["from"]
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(sb["from"]), "-i", str(src), "-t", str(dur), "-vn",
                     "-af", f"afade=t=in:d=0.08,afade=t=out:st={max(0, dur - 0.12):.3f}:d=0.12", "-ar", "48000", "-ac", "1", str(wav)], check=True)
-    return [(round(t, 3), w) for t, w in whisper_words(wav)]
+    heard = [(round(t, 3), w) for t, w in whisper_words(wav)]
+    if not say:
+        return heard
+    # Caption with the script's wording ("A1 Sewer Service", not Whisper's "A1 Superservice"), on Whisper's timing.
+    words, ratio, _ = align(say, heard)
+    if ratio < 0.85:
+        print(f"  soundbite text differs from what Whisper heard ({ratio:.0%} match): {' '.join(w for _, w in heard)}")
+    return words
 
 
 def duration(path):
@@ -199,7 +206,7 @@ async def main(formats):
             mp3 = OUT / "vo" / f"{s['id']}.mp3"
             wav = OUT / "vo" / f"{s['id']}.wav"
             if s.get("soundbite"):
-                words = soundbite(s["soundbite"], spec, wav)
+                words = soundbite(s["soundbite"], spec, wav, s.get("say", ""))
             elif spec.get("tts") == "gemini":
                 words = speak_gemini(s["say"], s.get("speak", s["say"]), spec["gemini"], wav)
             else:

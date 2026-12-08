@@ -35,7 +35,7 @@ python3 _engine/srt.py $P                  # YouTube captions -> out/$P.srt, out
 ## Scene kinds
 
 `title`, `define`, `list`, `bars`, `ranges`, `price`, `mini`, `stats`, `deposit`, `table`, `reviews`,
-`factors`, `steps`, `quote`, `winner`, `hunts`, `chat`, `versus`, `footage`, `beforeafter`, `cta`. See the two existing `script.json`
+`factors`, `steps`, `quote`, `winner`, `hunts`, `chat`, `versus`, `footage`, `beforeafter`, `site`, `cta`. See the two existing `script.json`
 files for the fields each one takes. `data-cue`-style fields (`cue`, `priceCue`, `urlCue`,
 `nameCue`) time an element to the first spoken word that starts with that text.
 
@@ -52,7 +52,7 @@ lower third; with `"side": true` it shows a vertical clip beside a title and cue
 `steps` takes `"tall": true` for three large portrait photos.
 
 On-camera soundbites: a scene with `"soundbite": {"file", "from", "to"}` plays that stretch of the
-clip's own audio instead of a voiceover (Whisper times its captions). Start the scene's `clip` about
+clip's own audio instead of a voiceover (Whisper times its captions; the scene's `say` gives their wording). Start the scene's `clip` about
 0.35 s before the soundbite so lips stay in sync. `"captions": false` hides the burned-in caption
 strip for a scene (the source footage often has its own) and gives a `footage` side panel more room
 (see `deery-brothers-ford-spotlight-2026/script.json`).
@@ -61,6 +61,12 @@ Before/after: the `beforeafter` kind takes a `title` and `pairs` of `{"before", 
 Each "after" photo wipes across its "before" on its cue word (or at `at` seconds), with a light sweep
 line and Before/After tags. One pair fills the frame; up to three sit side by side in landscape and
 stack in the reel (see `los-angeles-privacy-frost-film-top-3-2026/script.json`).
+
+Website showcase: the `site` kind shows a browser window and a phone, each scrolling a full-page
+screenshot top to bottom over the scene, beside `kicker`, `name`, `where` and optional `points`. Fields:
+`url` (shown in the address bar), `desktop` and `mobile` (screenshots in the assets folder, about 1100 px
+and 600 px wide; tall is fine) and `scrollAt` (when the scroll starts, default 0.7 s). In the reel the
+devices sit above the name (see `charipar-web-services-spotlight-2026/script.json`).
 
 Business spotlights end on the series sign-off: give the `cta` scene `"verdict": ["Vibe check", "Passed"]`
 and `"verdictCue": "pas"` and end the narration with "Vibe check: passed." A stamp in Local Vibe
