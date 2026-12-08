@@ -7,16 +7,16 @@ Local business spotlight:
 Charipar Web Services in
 
 3
-00:00:03,351 --> 00:00:06,166
-North Liberty, Iowa Founder Logan Charipar
+00:00:03,351 --> 00:00:04,905
+North Liberty, Iowa.
 
 4
-00:00:06,166 --> 00:00:07,935
-has built over 100 websites,
+00:00:04,905 --> 00:00:07,299
+Founder Logan Charipar has built over 100
 
 5
-00:00:07,935 --> 00:00:09,975
-many for blue collar businesses.
+00:00:07,299 --> 00:00:09,975
+websites, many for blue collar businesses.
 
 6
 00:00:09,975 --> 00:00:11,712
@@ -28,7 +28,7 @@ Hi, my name is Andy and I'm the owner of
 
 8
 00:00:13,942 --> 00:00:15,982
-A1 Superservice out of Iowa City.
+A1 Sewer Service out of Iowa City.
 
 9
 00:00:15,982 --> 00:00:17,322
@@ -252,7 +252,7 @@ Call Charipar Web Services at
 
 64
 00:02:10,121 --> 00:02:13,777
-(319) 202-8277
+(319) 202-8277,
 
 65
 00:02:13,777 --> 00:02:16,194
