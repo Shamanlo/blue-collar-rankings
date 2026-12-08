@@ -4,7 +4,7 @@ Files in this folder:
 - `reel.mp4`: the Short (1080x1920, about 55 s, loudness -14 LUFS)
 - `cover.jpg`: the cover image (1080x1920)
 
-The podcast MP3 is `podcast-episodes/10-iowa-city-24-7-plumbers.mp3`.
+The video podcast is in `video-podcast/10-iowa-city-24-7-plumbers/` (audio-only MP3: `podcast-episodes/10-iowa-city-24-7-plumbers.mp3`).
 
 Do the steps in this order: YouTube first, then Spotify, because the Spotify description links to the video.
 
@@ -50,13 +50,14 @@ Information as listed on each company's website or Google listing, December 2026
 Iowa City plumber, 24/7 plumber Iowa City, emergency plumber Iowa City, 24 hour plumber Iowa City, A1 Sewer Service, sewer service Iowa City, drain cleaning Iowa City, Iowa City IA, Blue Collar Rankings
 ```
 
-## 2. Spotify for Creators episode
+## 2. Spotify for Creators episode (video)
 
-1. Download `podcast-episodes/10-iowa-city-24-7-plumbers.mp3`.
-2. In Spotify for Creators, click **Create**, then **New episode**, and upload the MP3.
-3. Paste the Title and Description from section 10 of `podcast-episodes/README.md`.
-4. In the description's last lines, replace `YOUTUBE_LINK` with the video link from step 1.8.
-5. Publish.
+1. Download `video-podcast/10-iowa-city-24-7-plumbers/episode.mp4` (the 16:9 video version) and its `cover.jpg`.
+2. In Spotify for Creators, click **Create**, then **New episode**, and upload the MP4. If this episode is already on Spotify as audio only, edit it and swap in the MP4 if Spotify offers that, rather than posting a duplicate.
+3. Paste the Title and Description from section 10 of `video-podcast/README.md`, replacing `YOUTUBE_LINK` with the video link. Use `cover.jpg` as the thumbnail if asked.
+4. Publish.
+
+Audio-only fallback: `podcast-episodes/10-iowa-city-24-7-plumbers.mp3` with section 10 of `podcast-episodes/README.md`.
 
 ## 3. Tell Claude the YouTube link
 

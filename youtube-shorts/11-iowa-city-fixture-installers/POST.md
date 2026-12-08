@@ -4,7 +4,7 @@ Files in this folder:
 - `reel.mp4`: the Short (1080x1920, loudness -14 LUFS)
 - `cover.jpg`: the cover image (1080x1920)
 
-The podcast MP3 is `podcast-episodes/11-iowa-city-fixture-installers.mp3`. Do YouTube first, then Spotify, because the Spotify description links to the video.
+The video podcast is in `video-podcast/11-iowa-city-fixture-installers/` (audio-only MP3: `podcast-episodes/11-iowa-city-fixture-installers.mp3`). Do YouTube first, then Spotify, because the Spotify description links to the video.
 
 ## 1. YouTube Short (Blue Collar Rankings channel)
 
@@ -47,12 +47,14 @@ Information as listed on each company's website or Google listing, December 2026
 fixture installation Iowa City, toilet installation Iowa City, garbage disposal installation Iowa City, sink installation Iowa City, plumber Iowa City, Iowa City IA, A1 Sewer Service, Iowa City plumber, Blue Collar Rankings
 ```
 
-## 2. Spotify for Creators episode
+## 2. Spotify for Creators episode (video)
 
-1. Download `podcast-episodes/11-iowa-city-fixture-installers.mp3`.
-2. In Spotify for Creators, click **Create**, then **New episode**, and upload the MP3.
-3. Paste the Title and Description from section 11 of `podcast-episodes/README.md`, replacing `YOUTUBE_LINK` with the video link.
+1. Download `video-podcast/11-iowa-city-fixture-installers/episode.mp4` (the 16:9 video version) and its `cover.jpg`.
+2. In Spotify for Creators, click **Create**, then **New episode**, and upload the MP4. If this episode is already on Spotify as audio only, edit it and swap in the MP4 if Spotify offers that, rather than posting a duplicate.
+3. Paste the Title and Description from section 11 of `video-podcast/README.md`, replacing `YOUTUBE_LINK` with the video link. Use `cover.jpg` as the thumbnail if asked.
 4. Publish.
+
+Audio-only fallback: `podcast-episodes/11-iowa-city-fixture-installers.mp3` with section 11 of `podcast-episodes/README.md`.
 
 ## 3. Tell Claude the YouTube link
 
