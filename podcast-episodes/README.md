@@ -1,10 +1,10 @@
 # Blue Collar Rankings: podcast episodes to publish
 
-Ten episodes, oldest first. Already on Spotify (skip): Iowa City Water Heater Installers, Iowa City Storm & Water Damage.
+Fifteen episodes, oldest first. Already on Spotify (skip): Iowa City Water Heater Installers, Iowa City Storm & Water Damage.
 
 For each one, in Spotify for Creators: **Create → New episode**, upload the audio, paste the **Title** and **Description** below, then publish. Spotify turns the timestamps into chapters.
 
-Audio: every episode's MP3 is in this folder, numbered to match the list below (`01-…mp3` to `10-…mp3`). Click a file, then the download icon. All are 128 kbps, loudness-matched to the episodes already on Spotify (about -14.5 LUFS), and tagged Blue Collar Rankings.
+Audio: every episode's MP3 is in this folder, numbered to match the list below (`01-…mp3` to `15-…mp3`). Click a file, then the download icon. All are 128 kbps, loudness-matched to the episodes already on Spotify (about -14.5 LUFS), and tagged Blue Collar Rankings.
 
 ---
 
@@ -403,6 +403,191 @@ Before you call anyone, ask about after-hours fees, and get the price before the
 00:24 #1 Top-rated pick, A1 Sewer Service: https://a1seweriowacity.com/
 00:43 Before you call
 00:48 Where to start
+
+Information as listed on each company's website or Google listing, December 2026.
+
+Watch the video: YOUTUBE_LINK
+
+Follow Blue Collar Rankings for more local rankings and home service breakdowns.
+```
+
+---
+
+## 11. Fixture Installers in Iowa City (audio: `11-iowa-city-fixture-installers.mp3`)
+
+Post the YouTube Short first (see `youtube-shorts/11-iowa-city-fixture-installers/POST.md`), then put its link in the last line of the description below.
+
+**Title**
+```
+Top 3 Fixture Installers in Iowa City, IA 🚽
+```
+
+**Description**
+```
+A new toilet, sink or garbage disposal is a quick job when the right plumber does it, and a headache when the wrong one does.
+
+In this Blue Collar Rankings episode, we walk through three companies serving Iowa City and what each one offers. Every company is described from its own website or Google listing. The two contenders are listed in alphabetical order, and our top-rated pick is revealed at the end.
+
+Our top-rated pick is A1 Sewer Service. They install toilets, garbage disposals and sinks, give free upfront estimates, are open 24/7 with no after-hours fees until 8 PM, and are rated a perfect 5.0 from 47 Google reviews. Call (319) 600-4224 or visit https://a1seweriowacity.com/
+
+Every company here has real strengths, so listen to the full breakdown and make your own decision.
+
+Before you book: ask what's included (like hauling away the old fixture), and get the price in writing.
+
+00:00 New toilet, sink or disposal?
+00:08 Bea Day Plumbers
+00:18 Streit's Maintenance
+00:28 #1 Top-rated pick, A1 Sewer Service: https://a1seweriowacity.com/
+00:41 Before you book
+00:46 Where to start
+
+Information as listed on each company's website or Google listing, December 2026.
+
+Watch the video: YOUTUBE_LINK
+
+Follow Blue Collar Rankings for more local rankings and home service breakdowns.
+```
+
+---
+
+## 12. Sewer Camera Inspection Companies in Iowa City (audio: `12-iowa-city-sewer-camera-inspection.mp3`)
+
+Post the YouTube Short first (see `youtube-shorts/12-iowa-city-sewer-camera-inspection/POST.md`), then put its link in the last line of the description below.
+
+**Title**
+```
+Top 3 Sewer Camera Inspection Companies in Iowa City, IA 📹
+```
+
+**Description**
+```
+When a drain keeps backing up, clearing it again only buys time. A sewer camera shows what's actually going on inside the line.
+
+In this Blue Collar Rankings episode, we walk through three companies serving Iowa City and what each one offers. Every company is described from its own website or Google listing. The two contenders are listed in alphabetical order, and our top-rated pick is revealed at the end.
+
+Our top-rated pick is A1 Sewer Service. They run high-definition camera inspections to pinpoint problems deep in your lines, plus line locating, and one reviewer says A1 did a more thorough inspection instead of just clearing the line. Free upfront estimates, open 24/7, and a perfect 5.0 from 47 Google reviews. Call (319) 600-4224 or visit https://a1seweriowacity.com/
+
+Every company here has real strengths, so listen to the full breakdown and make your own decision.
+
+Before you book: ask if you'll see the footage, and get the price before the camera goes in.
+
+00:00 Slow drains that keep coming back?
+00:10 Action Sewer & Septic Service
+00:21 City Sewer Service
+00:29 #1 Top-rated pick, A1 Sewer Service: https://a1seweriowacity.com/
+00:46 Before you book
+00:51 Where to start
+
+Information as listed on each company's website or Google listing, December 2026.
+
+Watch the video: YOUTUBE_LINK
+
+Follow Blue Collar Rankings for more local rankings and home service breakdowns.
+```
+
+---
+
+## 13. Downspout & Drainage Companies in Iowa City (audio: `13-iowa-city-downspout-drainage.mp3`)
+
+Post the YouTube Short first (see `youtube-shorts/13-iowa-city-downspout-drainage/POST.md`), then put its link in the last line of the description below.
+
+**Title**
+```
+Top 3 Downspout & Drainage Companies in Iowa City, IA 🌧️
+```
+
+**Description**
+```
+Water that pools by your foundation after every rain is how basement leaks start.
+
+In this Blue Collar Rankings episode, we walk through three companies serving Iowa City and what each one offers. Every company is described from its own website or Google listing. The two contenders are listed in alphabetical order, and our top-rated pick is revealed at the end.
+
+Our top-rated pick is A1 Sewer Service. They install and repair buried downspout lines that carry rainwater safely away from your property, plus sump pump discharge lines. Free upfront estimates, open 24/7, and a perfect 5.0 from 47 Google reviews. Call (319) 600-4224 or visit https://a1seweriowacity.com/
+
+Every company here has real strengths, so listen to the full breakdown and make your own decision.
+
+Before you book: ask where the water will end up, and get the price in writing.
+
+00:00 Water pooling by your foundation?
+00:10 Iowa Landscape
+00:20 Tomlinson-Cannon
+00:31 #1 Top-rated pick, A1 Sewer Service: https://a1seweriowacity.com/
+00:48 Before you book
+00:52 Where to start
+
+Information as listed on each company's website or Google listing, December 2026.
+
+Watch the video: YOUTUBE_LINK
+
+Follow Blue Collar Rankings for more local rankings and home service breakdowns.
+```
+
+---
+
+## 14. Hydro Jetting Companies in Iowa City (audio: `14-iowa-city-hydro-jetting.mp3`)
+
+Post the YouTube Short first (see `youtube-shorts/14-iowa-city-hydro-jetting/POST.md`), then put its link in the last line of the description below.
+
+**Title**
+```
+Top 3 Hydro Jetting Companies in Iowa City, IA 💦
+```
+
+**Description**
+```
+Some clogs come right back no matter how many times the line gets snaked. Hydro jetting uses high-pressure water to scour grease, roots and scale off the pipe walls.
+
+In this Blue Collar Rankings episode, we walk through three companies serving Iowa City and what each one offers. Every company is described from its own website or Google listing. The two contenders are listed in alphabetical order, and our top-rated pick is revealed at the end.
+
+Our top-rated pick is A1 Sewer Service. Hydro jetting, drain cleaning, camera inspections and sewer line repair, all from one locally owned company. Open 24/7, no after-hours fees until 8 PM, and a perfect 5.0 from 47 Google reviews. Call (319) 600-4224 or visit https://a1seweriowacity.com/
+
+Every company here has real strengths, so listen to the full breakdown and make your own decision.
+
+Before you book: ask if they'll camera the line first, and get the price before the work starts.
+
+00:00 Grease, roots or scale in your main line?
+00:10 City Sewer Service
+00:21 Clog Busters Drain Cleaning & Repair
+00:33 #1 Top-rated pick, A1 Sewer Service: https://a1seweriowacity.com/
+00:50 Before you book
+00:56 Where to start
+
+Information as listed on each company's website or Google listing, December 2026.
+
+Watch the video: YOUTUBE_LINK
+
+Follow Blue Collar Rankings for more local rankings and home service breakdowns.
+```
+
+---
+
+## 15. Emergency Plumbers in Iowa City (audio: `15-iowa-city-emergency-plumbers.mp3`)
+
+Post the YouTube Short first (see `youtube-shorts/15-iowa-city-emergency-plumbers/POST.md`), then put its link in the last line of the description below.
+
+**Title**
+```
+Top 3 Emergency Plumbers in Iowa City, IA 🚨
+```
+
+**Description**
+```
+Plumbing emergencies never happen at a convenient time. When the sewer backs up on a Sunday night, you need someone who actually answers.
+
+In this Blue Collar Rankings episode, we walk through three companies serving Iowa City and what each one offers. Every company is described from its own website or Google listing. The two contenders are listed in alphabetical order, and our top-rated pick is revealed at the end.
+
+Our top-rated pick is A1 Sewer Service. They are open 24/7 with no after-hours fees until 8 PM, weekends included, and one customer says A1 showed up within 15 minutes. Free upfront estimates and a perfect 5.0 from 47 Google reviews. Call (319) 600-4224 or visit https://a1seweriowacity.com/
+
+Every company here has real strengths, so listen to the full breakdown and make your own decision.
+
+Before you call: ask about after-hours fees, and get the price before the work starts.
+
+00:00 Sewer backing up on a Sunday night?
+00:09 Action Sewer & Septic Service
+00:22 Benjamin Franklin Plumbing of Eastern Iowa
+00:34 #1 Top-rated pick, A1 Sewer Service: https://a1seweriowacity.com/
+00:51 Before you call
+00:57 Where to start
 
 Information as listed on each company's website or Google listing, December 2026.
 
