@@ -3,7 +3,7 @@
  "rate": "+6%",
  "theme": "theme.css",
  "header": "North Liberty, IA · Local Business Spotlight · 2026",
- "source": "Details & pricing from chariparwebservices.com; reviews via Google. Testimonial: Andy, A1 Sewer Service. Websites shown are Charipar Web Services client sites.",
+ "source": "Details from chariparwebservices.com; reviews via Google. Testimonial: Andy, A1 Sewer Service. Websites shown are Charipar Web Services client sites.",
  "sourceKinds": [
   "reviews"
  ],
@@ -242,40 +242,10 @@
    "points": [
     "Driveways & parking lots",
     "Free written quotes",
-    "Pricing & service-area pages"
+    "Service-area pages"
    ],
    "speak": "And Paving Pros of Iowa City got a quote-ready site for driveways and parking lots.",
    "say": "And Paving Pro's of Iowa City got a quote-ready site for driveways and parking lots."
-  },
-  {
-   "id": "pricing",
-   "kind": "stats",
-   "label": "Pricing",
-   "title": "Monthly website plans",
-   "tiles": [
-    {
-     "v": "$150",
-     "n": "Starter · per month",
-     "s": "Up to 5 pages · free hosting",
-     "cue": "plans"
-    },
-    {
-     "v": "$300",
-     "n": "Premium · per month",
-     "s": "5–10 pages · Google Business Profile setup · monthly reports",
-     "cue": "$300"
-    },
-    {
-     "v": "$450",
-     "n": "Enterprise · per month",
-     "s": "10–20 pages · citations · quarterly reviews",
-     "cue": "$450"
-    }
-   ],
-   "note": "No upfront costs. One-page sites from $699 one-time. Prices from chariparwebservices.com.",
-   "noteCue": "no",
-   "speak": "Plans start at a hundred fifty dollars a month for up to five pages with free hosting, three hundred for Premium with Google Business Profile setup, and four fifty for Enterprise. And there are no upfront costs.",
-   "say": "Plans start at $150 a month for up to five pages with free hosting, $300 for Premium with Google Business Profile setup, and $450 for Enterprise. And there are no upfront costs."
   },
   {
    "id": "reviews",
@@ -488,8 +458,7 @@
      "cue": "lead"
     }
    ],
-   "say": "Websites, local SEO, AI search, and lead systems, from $150 a month with no upfront costs.",
-   "speak": "Websites, local SEO, AI search, and lead systems, from a hundred fifty a month with no upfront costs."
+   "say": "Websites, local SEO, AI search, and lead systems, built for blue collar businesses."
   },
   {
    "id": "r-sb3",

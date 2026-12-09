@@ -2,7 +2,7 @@
 
 ## Main video (16:9)
 
-File: `out/charipar-web-services-spotlight-2026.mp4` (2:21, 1920x1080)
+File: `out/charipar-web-services-spotlight-2026.mp4` (2:08, 1920x1080)
 Thumbnail: `out/thumbnail-youtube.jpg` (1280x720)
 Captions: `out/charipar-web-services-spotlight-2026.srt` (YouTube Studio → Subtitles → English → Upload file → With timing)
 
@@ -16,7 +16,7 @@ Shorter alternatives:
 
 ### Description
 
-Local business spotlight: Charipar Web Services in North Liberty, Iowa. Founder Logan Charipar has built 100+ websites, many for blue collar and local service businesses. Andy, owner of A1 Sewer Service in Iowa City, tells how he went from zero online presence and scarce leads to a website, a lead system, and a name that's spreading through the community. Plus a look at five websites Charipar has built, pricing, and Google reviews.
+Local business spotlight: Charipar Web Services in North Liberty, Iowa. Founder Logan Charipar has built 100+ websites, many for blue collar and local service businesses. Andy, owner of A1 Sewer Service in Iowa City, tells how he went from zero online presence and scarce leads to a website, a lead system, and a name that's spreading through the community. Plus a look at five websites Charipar has built, and Google reviews.
 
 🔗 Charipar Web Services: https://chariparwebservices.com/
 📍 North Liberty, Iowa · 100% USA based
@@ -38,13 +38,6 @@ Websites they've built (shown in the video):
 • The Mix Home, furniture & interior design: https://www.themixhome.com/
 • Paving Pro's of Iowa City: https://pavingiowacity.pro/
 
-Pricing (monthly plans, no upfront costs):
-• Starter: $150/mo, up to 5 pages, free hosting
-• Premium: $300/mo, 5–10 pages, Google Business Profile setup, monthly reports
-• Enterprise: $450/mo, 10–20 pages, citations, quarterly reviews
-• One-page site: $699 one-time
-Prices from chariparwebservices.com; check the site for current pricing.
-
 "If you're a local service business owner, give them a call. You won't regret it." – Andy, owner, A1 Sewer Service
 
 ✅ Charipar Web Services: vibe check passed.
@@ -60,11 +53,10 @@ Chapters:
 0:24 Services: web design, SEO, AI search & leads
 0:43 "Now my name is spreading"
 0:55 Websites they've built
-1:32 Pricing: plans from $150/month
-1:45 Google reviews
-2:00 Contact Charipar: vibe check passed
+1:32 Google reviews
+1:46 Contact Charipar: vibe check passed
 
-Details and pricing from chariparwebservices.com. Reviews via Google. Testimonial: Andy, owner of A1 Sewer Service (Iowa City).
+Details from chariparwebservices.com. Reviews via Google. Testimonial: Andy, owner of A1 Sewer Service (Iowa City).
 
 Local Vibe Check: price guides, places and trusted local businesses. Subscribe for more local spotlights.
 
@@ -83,7 +75,7 @@ charipar web services, charipar, logan charipar, web design north liberty, web d
 
 ## Reel / YouTube Short (9:16)
 
-File: `out/charipar-web-services-spotlight-2026-reel.mp4` (0:49, 1080x1920)
+File: `out/charipar-web-services-spotlight-2026-reel.mp4` (0:48, 1080x1920)
 Cover: `out/thumbnail-reel.jpg` (1080x1920)
 Captions: burned in. `out/charipar-web-services-spotlight-2026-reel.srt` is optional.
 
@@ -95,7 +87,6 @@ Vibe Check Passed ✅ Charipar Web Services, North Liberty, Iowa #shorts
 
 "I had zero online presence." 👇 Andy from A1 Sewer Service on what Logan at Charipar Web Services did for his business.
 💻 Websites · 📍 local SEO · 🤖 AI search · 📲 lead systems
-💲 From $150/month, no upfront costs
 ⭐ 5.0 stars from 45 Google reviews
 ✅ Vibe check: passed.
 
