@@ -8,11 +8,7 @@ Captions: `out/deery-brothers-ford-spotlight-2026.srt` (YouTube Studio → Subti
 
 ### Title
 
-Vibe Check Passed ✅ Deery Brothers Ford, Iowa City (No Haggling, In & Out in 90 Minutes)
-
-Shorter alternatives:
-- Deery Brothers Ford, Iowa City: Vibe Check Passed ✅ | Local Vibe Check
-- Vibe Check Passed: Iowa City's Hometown Ford Dealer, Deery Brothers Ford
+Business Spotlight: Deery Brothers Ford | Local Vibe Check #iowacity
 
 ### Description
 
@@ -78,7 +74,7 @@ Captions: burned in. `out/deery-brothers-ford-spotlight-2026-reel.srt` is option
 
 ### Title
 
-Vibe Check Passed ✅ Deery Brothers Ford, Iowa City #shorts
+Business Spotlight: Deery Brothers Ford | Local Vibe Check #iowacity #shorts
 
 ### Caption
 

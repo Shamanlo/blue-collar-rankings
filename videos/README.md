@@ -72,6 +72,8 @@ Business spotlights end on the series sign-off: give the `cta` scene `"verdict":
 and `"verdictCue": "pas"` and end the narration with "Vibe check: passed." A stamp in Local Vibe
 Check colors (whatever the business theme) slams onto the photo on that word. Set the thumbnail
 `tag` to "Vibe Check Passed" too (`tagPx` shrinks the landscape tag if it pushes the year onto its own line).
+YouTube titles follow the channel format "Business Spotlight: <Business> | Local Vibe Check #<city>"
+(add " #shorts" for the reel).
 
 Brand themes: `"theme": "theme.css"` in script.json loads that file from the assets folder after
 the engine's styles, so a business spotlight can use the business's own colors, fonts and accents

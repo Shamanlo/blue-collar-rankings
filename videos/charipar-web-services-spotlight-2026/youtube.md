@@ -8,11 +8,10 @@ Captions: `out/charipar-web-services-spotlight-2026.srt` (YouTube Studio → Sub
 
 ### Title
 
-Vibe Check Passed ✅ Charipar Web Services, North Liberty, IA (Websites That Bring In Leads)
+Business Spotlight: Charipar Web Services | Local Vibe Check #northliberty
 
-Shorter alternatives:
-- Charipar Web Services, North Liberty IA: Vibe Check Passed ✅ | Local Vibe Check
-- "I Had Zero Online Presence": A1 Sewer on Charipar Web Services | Vibe Check Passed
+Alternatives:
+- Business Spotlight: Charipar Web Services | Local Vibe Check #iowacity
 
 ### Description
 
@@ -81,7 +80,7 @@ Captions: burned in. `out/charipar-web-services-spotlight-2026-reel.srt` is opti
 
 ### Title
 
-Vibe Check Passed ✅ Charipar Web Services, North Liberty, Iowa #shorts
+Business Spotlight: Charipar Web Services | Local Vibe Check #northliberty #shorts
 
 ### Caption
 
