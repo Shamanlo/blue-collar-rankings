@@ -1,0 +1,18 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Kore",
+  "style": "[confident and punchy]",
+  "outroSeconds": 6.5,
+  "lines": [
+    { "id": "l1", "scene": "market", "text": "Los Angeles. One of the toughest markets in the country for window film." },
+    { "id": "l2", "scene": "demand", "text": "With all the break-ins, everyone wants security film, and every installer is fighting for those calls." },
+    { "id": "l3", "scene": "grid-a", "text": "So we tracked our client on Google Maps from thirty-five spots across the Westside." },
+    { "id": "l4", "scene": "grid-a", "text": "For this search, they rank number one or two from every single spot." },
+    { "id": "l5", "scene": "grid-b", "text": "For this one? Number one. All thirty-five." },
+    { "id": "l6", "scene": "ai", "text": "Then we asked Google's AI who to hire for security window film in Santa Monica." },
+    { "id": "l7", "scene": "ai", "text": "It named our client first. The strongest overall choice." },
+    { "id": "l8", "scene": "everywhere", "text": "That's S.E.O., G.E.O., and A.E.O. Not one place. Everywhere your customer looks." },
+    { "id": "l9", "scene": "growth", "text": "Since we started working together, business is booming. They've hired multiple people to keep up." },
+    { "id": "l10", "scene": "cta", "text": "Want to show up everywhere? Schedule a free call." }
+  ]
+}
