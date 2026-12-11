@@ -112,6 +112,17 @@ body { font-family: "Barlow", sans-serif; color: var(--navy); }
 .found .big span { color: var(--blue); }
 .found .ok { margin-left: auto; display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 24px; color: var(--muted); }
 
+/* bids: deal size of the leads the client landed (bids, not closed jobs) */
+.bids { display: grid; gap: 34px; justify-items: center; }
+.bid { width: 880px; padding: 28px 40px 34px; text-align: center; }
+.bid-top { display: flex; align-items: center; justify-content: center; gap: 14px; font: 700 27px "Barlow"; color: var(--muted);
+  letter-spacing: .1em; text-transform: uppercase; }
+.bid-ic { width: 50px; height: 50px; border-radius: 50%; background: #e6f6e8; color: #16a34a; display: grid; place-items: center;
+  font: 800 32px "BC"; letter-spacing: 0; }
+.bid-num { position: relative; display: inline-block; text-align: left; margin-top: 8px; font: 800 168px/1 "BC"; color: var(--navy); white-space: nowrap; }
+.bid-num span { position: relative; }
+.bid-num .bar { position: absolute; left: 0; right: 0; bottom: 6px; height: 32px; background: rgba(249,166,42,.55); transform-origin: left; transform: scaleX(0); }
+
 /* growth */
 .calls { width: 900px; display: grid; gap: 16px; }
 .call { display: flex; align-items: center; gap: 22px; background: #fff; border-radius: 22px; padding: 20px 26px; box-shadow: 0 14px 34px rgba(20,45,80,.14); }
@@ -300,6 +311,14 @@ body { font-family: "Barlow", sans-serif; color: var(--navy); }
       </div>
     </div>
 
+    <!-- bids: the leads the client landed -->
+    <div class="scene" id="sc-bids">
+      <div class="bids">
+        <div class="card bid" id="bid1"><div class="bid-top"><span class="bid-ic">$</span>New lead · bid</div><div class="bid-num" id="bid1box"><i class="bar" id="bid1b"></i><span id="bid1n">$75,000</span></div></div>
+        <div class="card bid" id="bid2"><div class="bid-top"><span class="bid-ic">$</span>New lead · bid</div><div class="bid-num" id="bid2box"><i class="bar" id="bid2b"></i><span id="bid2n">$20,000</span></div></div>
+      </div>
+    </div>
+
     <!-- l9: growth -->
     <div class="scene" id="sc-growth">
       <div class="calls">
@@ -359,6 +378,7 @@ const HEAD = {
   l6: ["Then we asked", "Google's AI"],
   l7: ["Recommended", "first by AI"],
   l8: ["Not one place.", "Everywhere."],
+  bids: ["The result:", "Big-ticket leads"],
   l9: ["Business is booming.", "Now hiring."],
   l10: ["We can do it", "for you."],
 };
@@ -371,6 +391,7 @@ const PILL = {
   l6: "Google AI Mode · <b>“security window film, Santa Monica”</b>",
   l7: "Also ranking high in AI for <b>their other services</b>",
   l8: "<b>SEO + GEO + AEO</b> = Maps, search &amp; AI answers",
+  bids: "Leads with bids worth <b>$75,000</b> &amp; <b>$20,000</b>",
   l9: "Growing so fast they're <b>hiring to keep up</b>",
   l10: "Built for <b>trades, contractors</b> &amp; home services",
 };
@@ -565,6 +586,24 @@ S.everywhere = (t, b) => {
   pop($("found"), t, wt("l8", "^every") - .15, .4, 30);
 };
 
+const money = v => "$" + (Math.round(v / 250) * 250).toLocaleString("en-US");
+S.bids = (t, b) => {
+  const s1 = b.start + .3, t1 = wt("bids", "^(seventy|\\$?75)"), t2 = wt("bids", "^(twenty|\\$?20)");
+  const land1 = Math.max(s1 + .6, t1 + .35), land2 = t2 + .35;
+  // card 1 starts centred on its own, then slides up as card 2 arrives below it
+  const p1 = easeBack(prog(t, s1 - .1, .4)), slide = easeOut(prog(t, t2 - .45, .45));
+  const half = ($("bid1").offsetHeight + 34) / 2;
+  $("bid1").style.opacity = prog(t, s1 - .1, .24);
+  $("bid1").style.transform = `translateY(${(1 - p1) * 30 + (1 - slide) * half}px) scale(${.9 + .1 * p1})`;
+  pop($("bid2"), t, t2 - .45, .4, 30);
+  $("bid1b").style.transform = `scaleX(${easeOut(prog(t, land1, .35))})`;
+  $("bid2b").style.transform = `scaleX(${easeOut(prog(t, land2, .35))})`;
+  $("bid1n").textContent = money(75000 * easeOut(prog(t, s1, land1 - s1)));
+  $("bid2n").textContent = money(20000 * easeOut(prog(t, t2 - .3, land2 - (t2 - .3))));
+  $("bid1box").style.transform = `scale(${1 + .06 * Math.sin(Math.PI * prog(t, land1, .3))})`;
+  $("bid2box").style.transform = `scale(${1 + .06 * Math.sin(Math.PI * prog(t, land2, .3))})`;
+};
+
 S.growth = (t, b) => {
   const s = b.start, tb = wt("l9", "^booming") - .35;
   pop($("c1"), t, Math.min(s + .3, tb), .35, 24); pop($("c2"), t, tb + .25, .35, 24); pop($("c3"), t, tb + .5, .35, 24);
@@ -628,6 +667,8 @@ window.init = function (tl, data) {
       $(host).appendChild(el); p.el = el;
     });
   }
+  // fix each number's box to its final width so the count-up doesn't shift the card's centring
+  for (const k of ["1", "2"]) $("bid" + k + "box").style.width = $("bid" + k + "n").offsetWidth + 4 + "px";
   // competitor pins on the demand map (fixed positions on land)
   const spots = [[560,120],[640,90],[700,170],[780,140],[860,110],[520,210],[610,260],[720,250],[820,240],[900,210],
                  [580,330],[680,320],[780,330],[880,320],[640,400],[740,410],[850,400],[700,90]];

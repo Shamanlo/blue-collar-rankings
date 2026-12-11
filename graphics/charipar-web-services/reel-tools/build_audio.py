@@ -29,7 +29,10 @@ def speech_bounds(path, dur):
     starts = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", log)]
     ends = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", log)]
     onset = ends[0] if starts and starts[0] < 0.01 and ends else 0.0
-    tail = starts[-1] if starts and starts[-1] > dur - 0.6 else dur
+    # trailing silence only if the last silence runs to the end of the clip (a short pause before the
+    # final word must not be mistaken for it)
+    runs_to_end = starts and (len(ends) < len(starts) or ends[-1] >= dur - 0.05)
+    tail = starts[-1] if runs_to_end and starts[-1] > onset else dur
     return onset, tail
 
 
