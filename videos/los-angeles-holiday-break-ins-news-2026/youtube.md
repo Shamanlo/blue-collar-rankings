@@ -8,13 +8,15 @@ Captions: `out/los-angeles-holiday-break-ins-news-2026.srt` (YouTube Studio → 
 
 ### Title
 
-Local News: LA Holiday Break-Ins & How Security Film Buys Time | Local Vibe Check #losangeles
+Local News: LA Break-Ins: Prevent Your Home From Being Next | Local Vibe Check #losangeles
 
 Alternatives:
-- Local News: Brentwood & Los Feliz Break-Ins | Local Vibe Check #losangeles
-- Local News: Mom Jumps From Window to Escape Armed Robbers | Local Vibe Check #losangeles
+- Local News: Security Film Can Prevent Your Home From Being Next | Local Vibe Check #losangeles
+- Local News: LA Holiday Break-Ins & How Security Film Buys Time | Local Vibe Check #losangeles
 
 ### Description
+
+Prevent your home from being next: security film can buy your family extra time when burglars try to get in.
 
 A string of break-ins is hitting Los Angeles homes this holiday season. In Brentwood, four armed men broke into the home of The Killers guitarist Dave Keuning, and his wife Emilie jumped from a second-floor window with their baby daughter to escape. In Los Feliz, burglars made off with about $500,000 in jewelry. Here's what happened, and how security film on your windows and glass doors can buy your family extra time.
 
@@ -79,11 +81,11 @@ Captions: burned in. `out/los-angeles-holiday-break-ins-news-2026-reel.srt` is o
 
 ### Title
 
-Local News: LA Holiday Break-Ins | Local Vibe Check #losangeles #shorts
+Local News: LA Break-Ins: Prevent Your Home From Being Next | Local Vibe Check #losangeles #shorts
 
 ### Caption
 
-🚨 Holiday break-ins are hitting L.A. homes.
+🚨 Holiday break-ins are hitting L.A. homes. Prevent your home from being next with security film.
 In Brentwood, four armed men broke in and a mom jumped from a second-floor window with her baby to escape (the baby wasn't hurt). In Los Feliz, burglars took about $500,000 in jewelry.
 🛡️ Security film holds broken glass together, so getting in takes longer and makes more noise. That buys you time.
 Don't risk your family's safety.
