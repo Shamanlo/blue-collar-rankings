@@ -19,6 +19,8 @@ const lines = T.lines.join("<br>");
 const stamp = ([big, small], bigPx, smallPx) =>
   `<div style="font:400 ${bigPx}px/1 Anton">${big}</div><div style="font:800 ${smallPx}px/1.1 Poppins;letter-spacing:.06em">${small.join("<br>")}</div>`;
 
+const ptag = (px) => (T.photoTag ? `<span class="ptag" style="font-size:${px}px">${T.photoTag}</span>` : "");
+
 const css = `
 @font-face { font-family: "Anton"; src: url("${A("anton.woff2")}"); }
 @font-face { font-family: "Poppins"; font-weight: 800; src: url("${A("poppins-800.woff2")}"); }
@@ -39,6 +41,8 @@ body { width: var(--w); height: var(--h); overflow: hidden; font-family: "Poppin
 .big { font: 400 1px/0.92 "Anton"; text-transform: uppercase; }
 .tag { display: inline-block; font: 400 1px/1 "Anton"; text-transform: uppercase; color: #fff; border-radius: 18px; }
 .grad { height: 12px; border-radius: 12px; background: linear-gradient(90deg, #19b3b8, #7fc9b0 45%, #ff8e0a); }
+.ptag { position: absolute; right: 18px; bottom: 18px; background: rgba(11,37,69,.85); color: #fff; font: 700 1px/1 "Poppins";
+  letter-spacing: .04em; padding: .5em .8em; border-radius: 999px; }
 .pin { position: absolute; filter: drop-shadow(0 16px 22px rgba(11,37,69,.35)); }
 .stamp { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%;
   background: #0b2545; color: #fff; text-align: center; box-shadow: 0 16px 40px rgba(11,37,69,.35); border: 6px solid #fff; }
@@ -53,7 +57,7 @@ const wave = `<div class="wave"><svg viewBox="0 0 1200 300" preserveAspectRatio=
 const landscape = `
 <div class="dots" style="color:#ff8e0a;right:24px;top:24px;width:130px;height:90px"></div>
 ${wave}
-<div class="photo" style="right:44px;top:70px;width:560px;height:590px;transform:rotate(2.5deg)"><img src="${P(T.image)}" style="object-position:${T.landscapePos || "50% 50%"}"></div>
+<div class="photo" style="right:44px;top:70px;width:560px;height:590px;transform:rotate(2.5deg)"><img src="${P(T.image)}" style="object-position:${T.landscapePos || "50% 50%"}">${ptag(22)}</div>
 <div class="stamp" style="right:470px;top:40px;width:190px;height:190px;transform:rotate(-8deg)">
   ${stamp(T.stamp, 64, 21)}</div>
 <img class="pin" src="${A("pin.svg")}" style="right:540px;bottom:40px;height:150px">
@@ -63,7 +67,7 @@ ${wave}
   <div class="big" style="font-size:${T.subPx || 66}px;color:#19b3b8;margin-top:10px">${T.sub}</div>
   <div class="grad" style="width:600px;margin:20px 0 22px"></div>
   <span class="tag" style="font-size:${T.tagPx || 66}px;background:#ff8e0a;padding:12px 24px 16px;box-shadow:0 12px 30px rgba(247,123,0,.4)">${T.tag}</span>
-  <span class="tag" style="font-size:${T.tagPx || 66}px;background:#0b2545;padding:12px 22px 16px;margin-left:10px">${T.year}</span>
+  <span class="tag" style="font-size:${T.tagPx || 66}px;background:#0b2545;padding:12px 22px 16px;margin-left:10px">${T.tag2 ?? T.year}</span>
 </div>`;
 
 const reel = `
@@ -75,9 +79,10 @@ ${wave}
   <div class="big" style="font-size:${T.reelBigPx || 250}px">${lines}</div>
   <div class="big" style="font-size:${T.reelSubPx || 86}px;color:#19b3b8;margin-top:18px">${T.sub}</div>
   <div class="grad" style="width:760px;margin:30px auto"></div>
-  <span class="tag" style="font-size:104px;background:#ff8e0a;padding:16px 36px 22px;box-shadow:0 14px 34px rgba(247,123,0,.4)">${T.tag}</span>
+  <span class="tag" style="font-size:${T.reelTagPx || 104}px;background:#ff8e0a;padding:16px 36px 22px;box-shadow:0 14px 34px rgba(247,123,0,.4)">${T.tag}</span>
+  ${T.reelNote ? `<div style="font:800 ${T.reelNotePx || 46}px/1.25 Poppins;margin:44px 70px 0">${T.reelNote}</div>` : ""}
 </div>
-<div class="photo" style="left:110px;top:1200px;width:860px;height:560px;transform:rotate(-2deg)"><img src="${P(T.image)}" style="object-position:${T.reelPos || "50% 50%"}"></div>
+<div class="photo" style="left:110px;top:1200px;width:860px;height:560px;transform:rotate(-2deg)"><img src="${P(T.image)}" style="object-position:${T.reelPos || "50% 50%"}">${ptag(30)}</div>
 <div class="stamp" style="right:50px;top:1110px;width:230px;height:230px;transform:rotate(8deg)">
   ${stamp(T.reelStamp, 84, 24)}</div>
 <img class="pin" src="${A("pin.svg")}" style="left:50px;top:1640px;height:200px">`;

@@ -79,6 +79,8 @@ News series (Local Vibe Check News, see `los-angeles-holiday-break-ins-news-2026
 - `"music": "news"` in script.json switches the music bed to a calmer minor key.
 - Only put on screen what the cited reports say, credit them in `source` and the description, and don't use
   outlet photos or video. Titles: "🚨 Local News: <story>" (one emoji), with no hashtags and no "Local Vibe Check" (hashtags go in the description).
+- Thumbnail extras in `"thumbs"`: `tag2` replaces the year chip, `photoTag` puts a small label on the photo
+  (use "Dramatization" for staged footage), `reelNote` adds one line under the reel tag (`reelNotePx`, `reelTagPx`).
 
 Business spotlights end on the series sign-off: give the `cta` scene `"verdict": ["Vibe check", "Passed"]`
 and `"verdictCue": "pas"` and end the narration with "Vibe check: passed." A stamp in Local Vibe

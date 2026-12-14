@@ -435,16 +435,16 @@
   "landscapePos": "50% 0%",
   "reelPos": "50% 40%",
   "lines": [
-   "Holiday",
-   "Break-Ins"
+   "Don't Be",
+   "Next"
   ],
-  "sub": "Los Angeles",
-  "tag": "Local News",
+  "sub": "LA Holiday Break-Ins",
+  "tag": "Security Film",
   "year": "2026",
-  "bigPx": 120,
-  "reelBigPx": 150,
-  "subPx": 56,
-  "reelSubPx": 70,
+  "bigPx": 150,
+  "reelBigPx": 210,
+  "subPx": 54,
+  "reelSubPx": 76,
   "stamp": [
    "$500K",
    [
@@ -458,6 +458,11 @@
     "ARMED",
     "MEN"
    ]
-  ]
+  ],
+  "tag2": "Local News",
+  "tagPx": 46,
+  "photoTag": "Dramatization",
+  "reelNote": "Buys your family extra time.",
+  "reelNotePx": 50
  }
 }
