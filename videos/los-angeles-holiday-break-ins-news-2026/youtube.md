@@ -8,11 +8,11 @@ Captions: `out/los-angeles-holiday-break-ins-news-2026.srt` (YouTube Studio → 
 
 ### Title
 
-Local News: LA Holiday Break-Ins: Prevent Your Home From Being Next With Security Film
+🚨 Local News: LA Holiday Break-Ins: Prevent Your Home From Being Next With Security Film
 
 Alternatives:
-- Local News: Security Film Can Prevent Your Home From Being Next
-- Local News: LA Holiday Break-Ins & How Security Film Buys Time
+- 🚨 Local News: Security Film Can Prevent Your Home From Being Next
+- 🚨 Local News: LA Holiday Break-Ins & How Security Film Buys Time
 
 ### Description
 
@@ -81,7 +81,7 @@ Captions: burned in. `out/los-angeles-holiday-break-ins-news-2026-reel.srt` is o
 
 ### Title
 
-Local News: LA Break-Ins: Prevent Your Home From Being Next With Security Film
+🚨 Local News: LA Break-Ins: Prevent Your Home From Being Next With Security Film
 
 (No #shorts needed: YouTube files a vertical video under 3 minutes as a Short on its own.)
 
