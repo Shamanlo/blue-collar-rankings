@@ -3,7 +3,8 @@
     python3 _engine/audio.py <project> [landscape] [reel]
 
 The music is generated here (no licensed tracks): soft keys, bass, light kick and shaker,
-ducked under the voice.
+ducked under the voice. "music": "news" in script.json switches to a calmer minor-key bed
+(D minor, i-VI-iv-V, pulsing keys, no shaker) for news stories.
 """
 import json
 import subprocess
@@ -52,15 +53,21 @@ def add(buf, o, x):
         buf[o:e] += x[:e - o]
 
 
-def music(total, rng):
+def music(total, rng, mood="bright"):
     n = int(total * SR) + SR
     left = np.zeros(n)
     right = np.zeros(n)
-    beat = 60 / BPM
+    news = mood == "news"
+    beat = 60 / (84 if news else BPM)
     bar = beat * 4
-    # D major: I - vi - IV - V  (D, Bm, G, A)
-    chords = [[62, 66, 69, 74], [59, 62, 66, 71], [55, 59, 62, 67], [57, 61, 64, 69]]
-    roots = [38, 35, 43, 45]
+    if news:
+        # D minor: i - VI - iv - V  (Dm, Bb, Gm, A)
+        chords = [[62, 65, 69, 74], [58, 62, 65, 70], [55, 58, 62, 67], [57, 61, 64, 69]]
+        roots = [38, 34, 43, 45]
+    else:
+        # D major: I - vi - IV - V  (D, Bm, G, A)
+        chords = [[62, 66, 69, 74], [59, 62, 66, 71], [55, 59, 62, 67], [57, 61, 64, 69]]
+        roots = [38, 35, 43, 45]
     t = 0.0
     i = 0
     while t < total:
@@ -68,14 +75,18 @@ def music(total, rng):
         s = int(t * SR)
         # keys: arpeggiated eighths, panned gently
         for k in range(8):
-            note = ch[[0, 1, 2, 3, 2, 1, 2, 3][k]] + (12 if k == 4 else 0)
-            x = tone(hz(note), beat * 1.5, decay=3.2) * 0.07
+            if news:  # steady low pulse on the root and fifth
+                note = ch[[0, 2, 0, 2, 0, 2, 1, 2][k]] - 12
+                x = tone(hz(note), beat * 0.9, decay=5.5, harmonics=(1, .25, .08)) * 0.08
+            else:
+                note = ch[[0, 1, 2, 3, 2, 1, 2, 3][k]] + (12 if k == 4 else 0)
+                x = tone(hz(note), beat * 1.5, decay=3.2) * 0.07
             o = s + int(k * beat / 2 * SR)
             pan = 0.5 + 0.3 * np.sin(k)
             add(left, o, x * (1 - pan) * 2)
             add(right, o, x * pan * 2)
         # pad
-        pad = sum(tone(hz(m), bar, decay=0.6, harmonics=(1, .2)) for m in ch[:3]) * 0.025
+        pad = sum(tone(hz(m), bar, decay=0.6, harmonics=(1, .2)) for m in ch[:3]) * (0.035 if news else 0.025)
         add(left, s, pad)
         add(right, s, pad)
         # bass on beats 1 and 3
@@ -87,12 +98,14 @@ def music(total, rng):
         # kick on 1 and 3, shaker on eighths
         for b in range(8):
             o = s + int(b * beat / 2 * SR)
-            if b in (0, 4):
+            if b == 0 or (b == 4 and not news):
                 kt = np.arange(int(0.25 * SR)) / SR
                 kick = np.sin(2 * np.pi * (50 + 90 * np.exp(-kt * 30)) * kt) * np.exp(-kt * 14) * 0.22
                 add(left, o, kick)
                 add(right, o, kick)
             sh = rng.standard_normal(int(0.06 * SR))
+            if news and b % 2 == 0:
+                continue
             sh = np.diff(sh, prepend=0) * np.exp(-np.arange(len(sh)) / SR * 60) * (0.018 if b % 2 else 0.028)
             add(left, o, sh * 0.8)
             add(right, o, sh)
@@ -124,7 +137,8 @@ def main(fmt):
             add(fx, o, w)
     vo = vo[: int(total * SR)]
     fx = fx[: int(total * SR)]
-    m = music(total, rng)
+    mood = json.loads((HERE / "script.json").read_text()).get("music", "bright")
+    m = music(total, rng, mood)
     # duck the music under the voice (smoothed envelope)
     env = np.abs(vo)
     k = int(0.25 * SR)

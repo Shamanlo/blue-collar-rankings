@@ -35,7 +35,7 @@ python3 _engine/srt.py $P                  # YouTube captions -> out/$P.srt, out
 ## Scene kinds
 
 `title`, `define`, `list`, `bars`, `ranges`, `price`, `mini`, `stats`, `deposit`, `table`, `reviews`,
-`factors`, `steps`, `quote`, `winner`, `hunts`, `chat`, `versus`, `footage`, `beforeafter`, `site`, `cta`. See the two existing `script.json`
+`factors`, `steps`, `quote`, `winner`, `hunts`, `chat`, `versus`, `footage`, `beforeafter`, `site`, `story`, `map`, `cta`. See the two existing `script.json`
 files for the fields each one takes. `data-cue`-style fields (`cue`, `priceCue`, `urlCue`,
 `nameCue`) time an element to the first spoken word that starts with that text.
 
@@ -67,6 +67,18 @@ screenshot top to bottom over the scene, beside `kicker`, `name`, `where` and op
 `url` (shown in the address bar), `desktop` and `mobile` (screenshots in the assets folder, about 1100 px
 and 600 px wide; tall is fine) and `scrollAt` (when the scroll starts, default 0.7 s). In the reel the
 devices sit above the name (see `charipar-web-services-spotlight-2026/script.json`).
+
+News series (Local Vibe Check News, see `los-angeles-holiday-break-ins-news-2026/`):
+- `story`: a news story with `tag` (red pill, e.g. "Brentwood · Dec. 11"), `headline` and cue-timed `facts`
+  beside a card with `place`, `where`, `when`, a big `stat` (`["4", "armed men"]`, `statCue`), an optional
+  `status` line (`statusAt`) and `reported` ("ABC7 Los Angeles · KTLA").
+- `map`: pins on a simple map. `bounds` [[latMin, lonMin], [latMax, lonMax]] (keep the panel's ~1.5:1 shape),
+  optional `coast` points with the ocean on the lower left and `oceanLabel`, and `pins` of
+  `{"name", "note", "lat", "lon", "cue", "side": "left"|"right"|"up"|"below", "kind": "ref"}`.
+- `"photoTag": "Dramatization · …"` on any photo or clip scene labels staged footage.
+- `"music": "news"` in script.json switches the music bed to a calmer minor key.
+- Only put on screen what the cited reports say, credit them in `source` and the description, and don't use
+  outlet photos or video. Titles: "Local News: <story> | Local Vibe Check #<city>".
 
 Business spotlights end on the series sign-off: give the `cta` scene `"verdict": ["Vibe check", "Passed"]`
 and `"verdictCue": "pas"` and end the narration with "Vibe check: passed." A stamp in Local Vibe

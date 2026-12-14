@@ -1,0 +1,8 @@
+# Keep only the deliverables and timings from out/
+out/*
+!out/timings.json
+!out/los-angeles-holiday-break-ins-news-2026.mp4
+!out/los-angeles-holiday-break-ins-news-2026-reel.mp4
+!out/thumbnail-youtube.jpg
+!out/thumbnail-reel.jpg
+!out/*.srt

@@ -63,7 +63,7 @@ function chunks(words) {
 }
 
 const pinSvg = engineAsset("pin.svg");
-const photo = (s, dir = "left", d = 0.1, extra = "") => s.clip ? `<div ${a(`${dir} photo`, d)}>${clipEl(s.clip, ` style="object-position:${s.imgPos || "50% 50%"}"`)}${extra}</div>` :
+const photo = (s, dir = "left", d = 0.1, extra = "") => (extra += s.photoTag ? `<span class="phototag">${esc(s.photoTag)}</span>` : "", s.clip) ? `<div ${a(`${dir} photo`, d)}>${clipEl(s.clip, ` style="object-position:${s.imgPos || "50% 50%"}"`)}${extra}</div>` :
   `<div ${a(`${dir} photo`, d)}><img class="kb" src="${img(s.image)}" style="object-position:${s.imgPos || "50% 50%"}${s.zoomFrom ? `;transform-origin:${s.zoomFrom}` : ""}${s.fit ? `;object-fit:contain;background:${s.fit}` : ""}">${extra}</div>`;
 
 // Video clips: "clip": "file.mp4" or {"file", "from", "to", "rate", "hold"} (file in the assets folder).
@@ -310,6 +310,41 @@ const build = {
 
   // A website showcase: a desktop browser window and a phone, both scrolling the real page
   // (tall full-page screenshots; "desktop", "mobile", "url", "name", "where", "points").
+  // News story: tag, headline and cue-timed facts, beside a "where & when" card with one big number.
+  story: (s) => `
+    <div class="col">
+      <div class="a pop newstag" style="--d:.1"><i></i>${esc(s.tag || "Local news")}</div>
+      <div ${a("up h2 headline", 0.3)}>${esc(s.headline)}</div>
+      <div ${a("wipe bar-accent", 0.6, "width:420px")}></div>
+      <ul class="points">${s.facts.map((f, i) => `<li class="a left"${cueAttr(f.cue)} data-at="${f.cue ? "" : 0.2 + (i * 0.6) / s.facts.length}" style="--d:2"><i></i>${esc(f.t || f)}</li>`).join("")}</ul>
+    </div>
+    <div class="a up newscard" style="--d:.2">
+      <div class="ncplace"><img src="${pinSvg}"><span>${esc(s.place)}</span></div>
+      ${s.where ? `<div class="ncline">${esc(s.where)}</div>` : ""}
+      <div class="ncwhen">${esc(s.when)}</div>
+      ${s.stat ? `<div class="a pop ncstat"${cueAttr(s.statCue)} style="--d:${s.statAt ?? 1.2}"><b>${esc(s.stat[0])}</b><span>${esc(s.stat[1])}</span></div>` : ""}
+      ${s.status ? `<div class="a up ncstatus"${cueAttr(s.statusCue)} style="--d:${s.statusAt ?? 2.4}">${esc(s.status)}</div>` : ""}
+      <div class="ncsrc">Reported by ${esc(s.reported)}</div>
+    </div>`,
+
+  // Pins on a simple map: "bounds": [[latMin, lonMin], [latMax, lonMax]], optional "coast" ([lat, lon] points,
+  // ocean on the lower left), "pins": [{"name", "note", "lat", "lon", "cue", "side": "left"|"right", "kind": "home"}].
+  map: (s) => {
+    const [[la0, lo0], [la1, lo1]] = s.bounds;
+    const X = (lo) => ((lo - lo0) / (lo1 - lo0)) * 100, Y = (la) => ((la1 - la) / (la1 - la0)) * 100;
+    const ocean = s.coast ? `<svg class="ocean" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 ${Y(s.coast[0][0]).toFixed(2)} ${s.coast.map(([la, lo]) => `L${X(lo).toFixed(2)} ${Y(la).toFixed(2)}`).join(" ")} L${X(s.coast.at(-1)[1]).toFixed(2)} 100 L0 100Z"/></svg>${s.oceanLabel ? `<span class="oceanlbl">${esc(s.oceanLabel)}</span>` : ""}` : "";
+    const pins = s.pins.map((p, i) => `<div class="a pop mpin ${p.side || "right"}${p.kind ? " " + p.kind : ""}"${cueAttr(p.cue)} style="left:${X(p.lon).toFixed(2)}%;top:${Y(p.lat).toFixed(2)}%;--d:${p.at ?? 0.8 + i * 0.35}">
+        ${p.kind === "ref" ? "<i></i>" : `<img src="${pinSvg}">`}<div class="mlbl"><b>${esc(p.name)}</b>${p.note ? `<span>${esc(p.note)}</span>` : ""}</div></div>`).join("");
+    return `
+    <div class="col">
+      ${s.kicker ? `<div ${a("up kicker", 0.1)}>${esc(s.kicker)}</div>` : ""}
+      <div ${a("up h2", 0.2)}>${esc(s.title)}</div>
+      <div ${a("wipe bar-accent", 0.5, "width:360px")}></div>
+      ${s.note ? `<div class="a fade note"${cueAttr(s.noteCue)} style="--d:3">${esc(s.note)}</div>` : ""}
+    </div>
+    <div class="a up mapbox" style="--d:.15">${ocean}<div class="mgrid"></div>${pins}</div>`;
+  },
+
   site: (s) => {
     const dur = Math.max(2.5, s.dur - (s.scrollAt ?? 0.7) - 0.4).toFixed(2);
     const page = (src, d) => `<img class="a pscroll" src="${img(src)}" style="--d:${d};animation-duration:${dur}s">`;

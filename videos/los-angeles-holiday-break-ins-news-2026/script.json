@@ -1,0 +1,463 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+4%",
+ "music": "news",
+ "header": "Los Angeles · Local News · December 2026",
+ "source": "Sources: ABC7 Los Angeles, KTLA. Dramatized clip: MD Window Films.",
+ "sourceKinds": [
+  "story",
+  "map"
+ ],
+ "landscape": [
+  {
+   "id": "hook",
+   "kind": "title",
+   "label": "Local News",
+   "clip": {
+    "file": "burglar-dramatization.mp4",
+    "from": 0,
+    "to": 12,
+    "hold": true
+   },
+   "imgPos": "50% 45%",
+   "photoTag": "Dramatization · MD Window Films",
+   "kicker": "Local Vibe Check News · Los Angeles",
+   "titlePx": 140,
+   "title": [
+    "Holiday",
+    "Break-Ins"
+   ],
+   "year": "Dec 2026",
+   "chips": [
+    "Brentwood",
+    "Los Feliz",
+    "Bel Air",
+    "Studio City"
+   ],
+   "say": "A string of break-ins is hitting Los Angeles homes this holiday season. Here's what happened, and one way to buy your family time."
+  },
+  {
+   "id": "brentwood",
+   "kind": "story",
+   "label": "Brentwood",
+   "tag": "Brentwood · Dec. 11",
+   "place": "Brentwood",
+   "where": "600 block of N. Tigertail Rd.",
+   "when": "Fri., Dec. 11 · about 9:30 p.m.",
+   "stat": [
+    "4",
+    "armed men"
+   ],
+   "statCue": "four",
+   "reported": "ABC7 Los Angeles · KTLA",
+   "headline": "Mom jumps from window with baby to escape armed robbers",
+   "facts": [
+    {
+     "t": "Four armed men broke into the home",
+     "cue": "four"
+    },
+    {
+     "t": "They kicked in the bedroom door",
+     "cue": "kicked"
+    },
+    {
+     "t": "She jumped from a 2nd-floor window with her baby",
+     "cue": "jumped"
+    },
+    {
+     "t": "Baby unharmed · mom injured both ankles",
+     "cue": "hurt"
+    }
+   ],
+   "status": "Suspects still at large as of Dec. 12",
+   "statusAt": 12,
+   "say": "Friday night in Brentwood, four armed men broke into the home of The Killers guitarist Dave Keuning. When they kicked in the bedroom door, his wife Emilie jumped from a second-floor window, holding their baby daughter. The baby wasn't hurt. Emilie injured both ankles."
+  },
+  {
+   "id": "losfeliz",
+   "kind": "story",
+   "label": "Los Feliz",
+   "tag": "Los Feliz · Dec. 9",
+   "place": "Los Feliz",
+   "where": "4200 block of Parva Ave.",
+   "when": "Wed., Dec. 9 · about 8:30 p.m.",
+   "stat": [
+    "$500K",
+    "in jewelry"
+   ],
+   "statCue": "$500",
+   "reported": "ABC7 Los Angeles",
+   "headline": "Burglars take $500,000 in jewelry from Los Feliz home",
+   "facts": [
+    {
+     "t": "About $500,000 in jewelry taken",
+     "cue": "$500"
+    },
+    {
+     "t": "Homeowner saw them on live security video",
+     "cue": "homeowner"
+    },
+    {
+     "t": "Called 911 around 8:30 p.m.",
+     "cue": "called"
+    },
+    {
+     "t": "Gone before police arrived",
+     "cue": "gone"
+    }
+   ],
+   "status": "Suspects fled before officers got there",
+   "statusAt": 9,
+   "speak": "Two nights earlier in Los Feliz, burglars made off with about five hundred thousand dollars in jewelry. The homeowner saw them on live security camera video and called nine one one, but they were gone before police arrived.",
+   "say": "Two nights earlier in Los Feliz, burglars made off with about $500,000 in jewelry. The homeowner saw them on live security camera video and called 911, but they were gone before police arrived."
+  },
+  {
+   "id": "map",
+   "kind": "map",
+   "label": "Break-Ins This Week",
+   "kicker": "Same week · Dec. 2026",
+   "title": "Not just two homes",
+   "note": "Separate cases reported by ABC7 Los Angeles, Dec. 7–11, 2026.",
+   "noteCue": "Studio",
+   "bounds": [
+    [
+     33.985,
+     -118.56
+    ],
+    [
+     34.19,
+     -118.18
+    ]
+   ],
+   "oceanLabel": "Pacific Ocean",
+   "coast": [
+    [
+     34.04,
+     -118.56
+    ],
+    [
+     34.036,
+     -118.535
+    ],
+    [
+     34.026,
+     -118.517
+    ],
+    [
+     34.01,
+     -118.498
+    ],
+    [
+     33.997,
+     -118.484
+    ],
+    [
+     33.99,
+     -118.476
+    ],
+    [
+     33.985,
+     -118.472
+    ]
+   ],
+   "pins": [
+    {
+     "name": "Downtown LA",
+     "lat": 34.05,
+     "lon": -118.25,
+     "kind": "ref",
+     "side": "left",
+     "at": 0.5
+    },
+    {
+     "name": "Brentwood",
+     "note": "Dec. 11 · armed robbers",
+     "lat": 34.077,
+     "lon": -118.488,
+     "side": "below",
+     "at": 0.8
+    },
+    {
+     "name": "Los Feliz",
+     "note": "Dec. 9 · $500K in jewelry",
+     "lat": 34.115,
+     "lon": -118.29,
+     "side": "right",
+     "at": 1.1
+    },
+    {
+     "name": "Bel Air",
+     "note": "2 break-ins this week",
+     "lat": 34.09,
+     "lon": -118.455,
+     "side": "right",
+     "cue": "Bel"
+    },
+    {
+     "name": "Hollywood Hills",
+     "note": "Same week",
+     "lat": 34.125,
+     "lon": -118.345,
+     "side": "left",
+     "cue": "Hollywood"
+    },
+    {
+     "name": "Studio City",
+     "note": "Same week",
+     "lat": 34.143,
+     "lon": -118.395,
+     "side": "up",
+     "cue": "Studio"
+    }
+   ],
+   "say": "And they weren't the only ones. The same week, there were break-ins in Bel Air, the Hollywood Hills and Studio City."
+  },
+  {
+   "id": "film",
+   "kind": "steps",
+   "label": "Security Film",
+   "title": "How security film buys time",
+   "sub": "It won't make glass unbreakable. It makes breaking in slower and louder.",
+   "steps": [
+    {
+     "name": "A clear film bonds to the glass",
+     "image": "md-security-film-storefront.jpg",
+     "cue": "bonds"
+    },
+    {
+     "name": "Broken glass holds together",
+     "image": "md-patio-glass-doors.jpg",
+     "imgPos": "50% 60%",
+     "cue": "holds"
+    },
+    {
+     "name": "Extra minutes to call 911",
+     "image": "md-home-windows.jpg",
+     "cue": "extra"
+    }
+   ],
+   "speak": "Ground-floor windows and sliding glass doors are common ways in. Security film is a clear layer that bonds to the glass, so even when it breaks, it holds together. That makes getting in slower and louder, and can buy you extra minutes to call nine one one and get your family to safety.",
+   "say": "Ground-floor windows and sliding glass doors are common ways in. Security film is a clear layer that bonds to the glass, so even when it breaks, it holds together. That makes getting in slower and louder, and can buy you extra minutes to call 911 and get your family to safety.",
+   "tall": true
+  },
+  {
+   "id": "md",
+   "kind": "footage",
+   "label": "MD Window Films",
+   "side": true,
+   "clip": {
+    "file": "md-owner-glass-door.mp4",
+    "from": 0,
+    "to": 12,
+    "hold": true
+   },
+   "imgPos": "100% 30%",
+   "kicker": "Security film across Los Angeles",
+   "title": "MD Window Films",
+   "bullets": [
+    {
+     "t": "Based in Santa Monica",
+     "cue": "Santa"
+    },
+    {
+     "t": "Installs across the Greater LA area",
+     "cue": "across"
+    },
+    {
+     "t": "Armorcoat® Certified Partner",
+     "cue": "Armorcoat"
+    },
+    {
+     "t": "Licensed & insured",
+     "cue": "licensed"
+    }
+   ],
+   "say": "MD Window Films in Santa Monica installs security film on homes and businesses across the Los Angeles area. They're an Armorcoat certified partner, licensed and insured."
+  },
+  {
+   "id": "cta",
+   "kind": "cta",
+   "label": "MD Window Films",
+   "image": "md-home-windows.jpg",
+   "imgPos": "50% 50%",
+   "logo": "md-logo.png",
+   "name": "MD Window Films",
+   "phone": "(310) 699-9691",
+   "address": "730 Arizona Ave, Santa Monica, CA 90401",
+   "hours": "Mon–Fri 7:30 AM – 5 PM",
+   "url": "mdwindowfilms.com",
+   "urlCue": "visit",
+   "tip": "Free quotes · Serving the Greater LA area",
+   "speak": "Don't risk your family's safety or your valuables this holiday season. Security film can buy you the extra time. Call MD Window Films at (310) 699-9691, or visit M D window films dot com for a free quote. Stay safe, L.A.",
+   "say": "Don't risk your family's safety or your valuables this holiday season. Security film can buy you the extra time. Call MD Window Films at (310) 699-9691, or visit mdwindowfilms.com for a free quote. Stay safe, L.A.",
+   "hold": 1.0
+  }
+ ],
+ "reel": [
+  {
+   "id": "r-hook",
+   "kind": "title",
+   "label": "Local News",
+   "clip": {
+    "file": "burglar-dramatization.mp4",
+    "from": 0,
+    "to": 12,
+    "hold": true
+   },
+   "imgPos": "50% 45%",
+   "photoTag": "Dramatization · MD Window Films",
+   "kicker": "Local Vibe Check News",
+   "title": [
+    "Holiday",
+    "Break-Ins"
+   ],
+   "year": "Los Angeles",
+   "chips": [
+    "Brentwood",
+    "Los Feliz",
+    "Bel Air"
+   ],
+   "say": "Holiday break-ins are hitting L.A. homes. Here's what happened."
+  },
+  {
+   "id": "r-brentwood",
+   "kind": "story",
+   "label": "Brentwood",
+   "tag": "Brentwood · Dec. 11",
+   "place": "Brentwood",
+   "where": "600 block of N. Tigertail Rd.",
+   "when": "Fri., Dec. 11 · about 9:30 p.m.",
+   "stat": [
+    "4",
+    "armed men"
+   ],
+   "statCue": "four",
+   "reported": "ABC7 Los Angeles · KTLA",
+   "headline": "Mom jumps from window with baby to escape armed robbers",
+   "facts": [
+    {
+     "t": "4 armed men broke in",
+     "cue": "four"
+    },
+    {
+     "t": "Baby unharmed",
+     "cue": "hurt"
+    }
+   ],
+   "say": "In Brentwood, four armed men broke in, and a mom jumped from a second-floor window with her baby to escape. The baby wasn't hurt."
+  },
+  {
+   "id": "r-losfeliz",
+   "kind": "story",
+   "label": "Los Feliz",
+   "tag": "Los Feliz · Dec. 9",
+   "place": "Los Feliz",
+   "where": "4200 block of Parva Ave.",
+   "when": "Wed., Dec. 9 · about 8:30 p.m.",
+   "stat": [
+    "$500K",
+    "in jewelry"
+   ],
+   "statCue": "$500",
+   "reported": "ABC7 Los Angeles",
+   "headline": "$500,000 in jewelry taken",
+   "facts": [
+    {
+     "t": "Seen on live security video",
+     "cue": "seen"
+    }
+   ],
+   "speak": "In Los Feliz, burglars took about five hundred thousand dollars in jewelry, seen on live security video.",
+   "say": "In Los Feliz, burglars took about $500,000 in jewelry, seen on live security video."
+  },
+  {
+   "id": "r-film",
+   "kind": "steps",
+   "label": "Security Film",
+   "title": "Security film buys time",
+   "steps": [
+    {
+     "name": "Bonds to the glass",
+     "image": "md-security-film-storefront.jpg",
+     "cue": "holds"
+    },
+    {
+     "name": "Broken glass holds",
+     "image": "md-patio-glass-doors.jpg",
+     "imgPos": "50% 60%",
+     "cue": "longer"
+    },
+    {
+     "name": "Time to call 911",
+     "image": "md-home-windows.jpg",
+     "cue": "time"
+    }
+   ],
+   "say": "Security film holds broken glass together, so getting in takes longer and makes more noise. That buys you time."
+  },
+  {
+   "id": "r-md",
+   "kind": "footage",
+   "label": "MD Window Films",
+   "side": true,
+   "clip": {
+    "file": "md-owner-glass-door.mp4",
+    "from": 0,
+    "to": 12,
+    "hold": true
+   },
+   "imgPos": "100% 30%",
+   "kicker": "Santa Monica · All of L.A.",
+   "title": "MD Window Films",
+   "say": "MD Window Films in Santa Monica installs it across L.A."
+  },
+  {
+   "id": "r-cta",
+   "kind": "cta",
+   "label": "MD Window Films",
+   "image": "md-home-windows.jpg",
+   "imgPos": "50% 50%",
+   "logo": "md-logo.png",
+   "name": "MD Window Films",
+   "phone": "(310) 699-9691",
+   "address": "730 Arizona Ave, Santa Monica, CA 90401",
+   "hours": "Mon–Fri 7:30 AM – 5 PM",
+   "url": "mdwindowfilms.com",
+   "urlCue": "stay",
+   "tip": "Follow Local Vibe Check for more.",
+   "speak": "Don't risk your family's safety. Call (310) 699-9691. Stay safe, L.A.",
+   "say": "Don't risk your family's safety. Call (310) 699-9691. Stay safe, L.A.",
+   "hold": 0.5
+  }
+ ],
+ "thumbs": {
+  "image": "burglar-dramatization.jpg",
+  "landscapePos": "50% 0%",
+  "reelPos": "50% 40%",
+  "lines": [
+   "Holiday",
+   "Break-Ins"
+  ],
+  "sub": "Los Angeles",
+  "tag": "Local News",
+  "year": "2026",
+  "bigPx": 120,
+  "reelBigPx": 150,
+  "subPx": 56,
+  "reelSubPx": 70,
+  "stamp": [
+   "$500K",
+   [
+    "JEWELRY",
+    "TAKEN"
+   ]
+  ],
+  "reelStamp": [
+   "4",
+   [
+    "ARMED",
+    "MEN"
+   ]
+  ]
+ }
+}
