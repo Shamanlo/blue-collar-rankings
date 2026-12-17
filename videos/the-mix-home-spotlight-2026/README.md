@@ -1,6 +1,6 @@
 # Local Vibe Check: Business Spotlight, The Mix Home, North Liberty, Iowa (2026)
 
-A 2:12 spotlight and a 37-second reel: owners Emily Hughes and Scott Marks, the North Liberty showroom,
+A 2:13 spotlight and a 37-second reel: owners Emily Hughes and Scott Marks, the North Liberty showroom,
 services, a home tour, a before & after, a Sarasota, Florida project (they also serve Arizona and Florida),
 Best of the Corridor awards, client stories and the "vibe check passed" call to action.
 
@@ -18,7 +18,8 @@ Best of the Corridor awards, client stories and the "vibe check passed" call to 
 - Facts (themixhome.com): opened 2019 by Emily Hughes (principal designer, NCIDQ certified, 24 years of design
   experience) and Scott Marks (30+ years in furnishings); 565 Cameron Way, Suite 106, North Liberty;
   (319) 626-2160; Mon–Fri 10–5, Sat 10–4; Best of the Corridor, Best Residential Interior Designer 2024 and 2025.
-  Arizona and Florida service area per the request (the site says "designing nationwide").
+  Service area per the request: all of Iowa (Iowa City, Cedar Rapids, Des Moines, the Quad Cities) plus Arizona and
+  Florida (the site says "designing nationwide").
 - Branding: charcoal #444342 / #171717, taupe gold #C2AF92, greige #DBD8CD, cream #FCFBF6, Noto Serif Display
   headlines + Montserrat body (`assets/theme.css`, fonts in `assets/fonts/`).
 - Voice: Microsoft edge-tts en-US-AndrewNeural, +6%. The CTA says "TheMixHome.com" because the voice reads
@@ -26,7 +27,7 @@ Best of the Corridor awards, client stories and the "vibe check passed" call to 
 
 Outputs:
 - `youtube.md`: titles, description, chapters, tags, Short caption
-- `out/the-mix-home-spotlight-2026.mp4` (2:12) and `out/the-mix-home-spotlight-2026-reel.mp4` (0:37)
+- `out/the-mix-home-spotlight-2026.mp4` (2:13) and `out/the-mix-home-spotlight-2026-reel.mp4` (0:37)
 - `out/thumbnail-youtube.jpg`, `out/thumbnail-reel.jpg`
 - `out/the-mix-home-spotlight-2026.srt`, `out/the-mix-home-spotlight-2026-reel.srt`
 

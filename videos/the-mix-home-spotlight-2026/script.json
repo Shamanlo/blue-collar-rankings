@@ -145,13 +145,13 @@
    "kicker": "Their work",
    "title": "From one room to the whole home",
    "chips": [
-    "North Liberty",
-    "Solon",
-    "Coralville",
+    "Iowa City",
     "Cedar Rapids",
-    "Iowa City"
+    "Des Moines",
+    "Quad Cities",
+    "All of Iowa"
    ],
-   "say": "From a single room to an entire home, their designers handle every detail, from the layout to the final accessory, for clients in North Liberty, Solon, Coralville, Cedar Rapids and Iowa City."
+   "say": "From a single room to an entire home, their designers handle every detail, from the layout to the final accessory, for clients all across Iowa: Iowa City, Cedar Rapids, Des Moines, the Quad Cities and beyond."
   },
   {
    "id": "beforeafter",

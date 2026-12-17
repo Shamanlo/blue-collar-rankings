@@ -2,7 +2,7 @@
 
 ## Main video (16:9)
 
-File: `out/the-mix-home-spotlight-2026.mp4` (2:12, 1920x1080)
+File: `out/the-mix-home-spotlight-2026.mp4` (2:13, 1920x1080)
 Thumbnail: `out/thumbnail-youtube.jpg` (1280x720)
 Captions: `out/the-mix-home-spotlight-2026.srt` (YouTube Studio → Subtitles → English → Upload file → With timing)
 
@@ -16,7 +16,7 @@ Alternatives:
 
 ### Description
 
-Local business spotlight: The Mix Home in North Liberty, Iowa, a furniture showroom and full-service interior design studio under one roof. Meet owners Emily Hughes and Scott Marks, step inside their showroom, see a before & after, and tour a waterfront home they furnished in Sarasota, Florida. Based in Iowa, also serving clients in Arizona and Florida.
+Local business spotlight: The Mix Home in North Liberty, Iowa, a furniture showroom and full-service interior design studio under one roof. Meet owners Emily Hughes and Scott Marks, step inside their showroom, see a before & after, and tour a waterfront home they furnished in Sarasota, Florida. Based in North Liberty and serving clients all across Iowa, from Iowa City and Cedar Rapids to Des Moines and the Quad Cities, plus Arizona and Florida.
 
 🔗 The Mix Home: https://www.themixhome.com/
 📍 Showroom: 565 Cameron Way, Suite 106, North Liberty, IA 52317
@@ -35,7 +35,7 @@ What The Mix Home offers:
 • Décor design consultation: art, rugs, lighting and accessories
 • Custom upholstery: many sofas and chairs in your choice of fabric and finish
 • A showroom of furniture, lighting, rugs and décor, styled room by room (shop in store or online)
-• White-glove delivery, installation and styling, locally and out of state
+• White-glove delivery, installation and styling, across Iowa and out of state
 
 🏆 Voted Best Residential Interior Designer, Best of the Corridor (Corridor Business Journal), 2024 and 2025
 
@@ -53,21 +53,21 @@ Chapters:
 0:10 Owners Emily Hughes & Scott Marks
 0:25 The showroom
 0:37 Services: interior design, consultations & custom furniture
-0:54 Their work + a before & after
-1:14 Beyond Iowa: Arizona & Florida
-1:32 Best of the Corridor 2024 & 2025
-1:43 What clients say
-1:58 Visit The Mix Home: vibe check passed
+0:54 Their work across Iowa + a before & after
+1:15 Beyond Iowa: Arizona & Florida
+1:33 Best of the Corridor 2024 & 2025
+1:44 What clients say
+1:59 Visit The Mix Home: vibe check passed
 
 Details, photos and client stories from themixhome.com. Showroom clip from The Mix Home on Facebook. Sarasota photos: The Mix Home's Sarasota Waterfront Residence project.
 
 Local Vibe Check: price guides, places and trusted local businesses. Subscribe for more local spotlights.
 
-#VibeCheckPassed #TheMixHome #NorthLiberty #IowaCity #InteriorDesign #HomeFurnishings #LocalVibeCheck
+#VibeCheckPassed #TheMixHome #NorthLiberty #IowaCity #DesMoines #QuadCities #InteriorDesign #HomeFurnishings #LocalVibeCheck
 
 ### Tags
 
-the mix home, the mix home north liberty, mix home furniture, emily hughes interior designer, interior designer north liberty, interior design iowa city, interior designer cedar rapids, furniture store north liberty, home decor north liberty, custom sofas iowa, full service interior design, sarasota interior design, best of the corridor, north liberty iowa, coralville, solon iowa, local business spotlight, local vibe check, vibe check passed
+the mix home, the mix home north liberty, emily hughes interior designer, interior designer north liberty, interior design iowa city, interior designer cedar rapids, interior designer des moines, interior designer quad cities, furniture store north liberty, home decor north liberty, custom sofas iowa, full service interior design, sarasota interior design, best of the corridor, north liberty iowa, local business spotlight, local vibe check, vibe check passed
 
 ### Settings
 
