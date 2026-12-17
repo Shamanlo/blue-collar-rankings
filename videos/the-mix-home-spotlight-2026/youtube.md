@@ -3,7 +3,7 @@
 ## Main video (16:9)
 
 File: `out/the-mix-home-spotlight-2026.mp4` (2:13, 1920x1080)
-Thumbnail: `out/thumbnail-youtube.jpg` (1280x720)
+Thumbnail: `out/thumbnail-youtube.jpg` (1280x720, the showroom storefront). Alternate: `out/thumbnail-youtube-alt-project.jpg` (a North Liberty project living room)
 Captions: `out/the-mix-home-spotlight-2026.srt` (YouTube Studio → Subtitles → English → Upload file → With timing)
 
 ### Title

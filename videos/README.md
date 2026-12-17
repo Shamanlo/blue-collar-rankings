@@ -81,6 +81,7 @@ News series (Local Vibe Check News, see `los-angeles-holiday-break-ins-news-2026
   outlet photos or video. Titles: "🚨 Local News: <story>" (one emoji), with no hashtags and no "Local Vibe Check" (hashtags go in the description).
 - Thumbnail extras in `"thumbs"`: `tag2` replaces the year chip, `photoTag` puts a small label on the photo
   (use "Dramatization" for staged footage), `reelNote` adds one line under the reel tag (`reelNotePx`, `reelTagPx`).
+  `landscapeImage` gives the YouTube thumbnail its own photo (the reel cover keeps `image`).
 
 Business spotlights end on the series sign-off: give the `cta` scene `"verdict": ["Vibe check", "Passed"]`
 and `"verdictCue": "pas"` and end the narration with "Vibe check: passed." A stamp in Local Vibe

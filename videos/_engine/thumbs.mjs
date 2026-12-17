@@ -57,7 +57,7 @@ const wave = `<div class="wave"><svg viewBox="0 0 1200 300" preserveAspectRatio=
 const landscape = `
 <div class="dots" style="color:#ff8e0a;right:24px;top:24px;width:130px;height:90px"></div>
 ${wave}
-<div class="photo" style="right:44px;top:70px;width:560px;height:590px;transform:rotate(2.5deg)"><img src="${P(T.image)}" style="object-position:${T.landscapePos || "50% 50%"}">${ptag(22)}</div>
+<div class="photo" style="right:44px;top:70px;width:560px;height:590px;transform:rotate(2.5deg)"><img src="${P(T.landscapeImage || T.image)}" style="object-position:${T.landscapePos || "50% 50%"}">${ptag(22)}</div>
 <div class="stamp" style="right:470px;top:40px;width:190px;height:190px;transform:rotate(-8deg)">
   ${stamp(T.stamp, 64, 21)}</div>
 <img class="pin" src="${A("pin.svg")}" style="right:540px;bottom:40px;height:150px">

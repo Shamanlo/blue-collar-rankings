@@ -388,7 +388,7 @@
  ],
  "thumbs": {
   "image": "scott-emily.jpg",
-  "landscapePos": "50% 30%",
+  "landscapePos": "50% 50%",
   "reelPos": "50% 30%",
   "lines": [
    "The Mix",
@@ -415,6 +415,7 @@
     "BEST OF THE",
     "CORRIDOR"
    ]
-  ]
+  ],
+  "landscapeImage": "showroom-exterior.jpg"
  }
 }
