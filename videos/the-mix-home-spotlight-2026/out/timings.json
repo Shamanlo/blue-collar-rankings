@@ -599,7 +599,7 @@
   {
    "id": "portfolio",
    "start": 54.36,
-   "dur": 12.42,
+   "dur": 13.356,
    "audio": "out/vo/portfolio.wav",
    "words": [
     [
@@ -615,7 +615,7 @@
      "single"
     ],
     [
-     1.134,
+     1.146,
      "room"
     ],
     [
@@ -631,110 +631,126 @@
      "entire"
     ],
     [
-     1.995,
+     2.007,
      "home"
     ],
     [
-     2.561,
+     2.514,
      "their"
     ],
     [
-     2.679,
+     2.632,
      "designers"
     ],
     [
-     3.174,
+     3.115,
      "handle"
     ],
     [
-     3.575,
+     3.504,
      "every"
     ],
     [
-     3.799,
+     3.728,
      "detail"
     ],
     [
-     4.554,
+     4.459,
      "from"
     ],
     [
-     4.683,
+     4.589,
      "the"
     ],
     [
-     4.79,
+     4.695,
      "layout"
     ],
     [
-     5.202,
+     5.12,
      "to"
     ],
     [
-     5.285,
+     5.202,
      "the"
     ],
     [
-     5.391,
+     5.308,
      "final"
     ],
     [
-     5.78,
+     5.686,
      "accessory"
     ],
     [
-     6.676,
+     6.547,
      "for"
     ],
     [
-     6.818,
+     6.676,
      "clients"
     ],
     [
-     7.29,
-     "in"
+     7.125,
+     "all"
     ],
     [
-     7.396,
-     "North"
+     7.301,
+     "across"
     ],
     [
-     7.632,
-     "Liberty"
-    ],
-    [
-     8.386,
-     "Solon"
-    ],
-    [
-     9.07,
-     "Coralville"
-    ],
-    [
-     9.966,
-     "Cedar"
-    ],
-    [
-     10.273,
-     "Rapids"
-    ],
-    [
-     10.721,
-     "and"
-    ],
-    [
-     10.875,
+     7.714,
      "Iowa"
     ],
     [
-     11.205,
+     8.469,
+     "Iowa"
+    ],
+    [
+     8.775,
      "City"
+    ],
+    [
+     9.424,
+     "Cedar"
+    ],
+    [
+     9.742,
+     "Rapids"
+    ],
+    [
+     10.367,
+     "Des"
+    ],
+    [
+     10.462,
+     "Moines"
+    ],
+    [
+     11.028,
+     "the"
+    ],
+    [
+     11.122,
+     "Quad"
+    ],
+    [
+     11.417,
+     "Cities"
+    ],
+    [
+     11.853,
+     "and"
+    ],
+    [
+     11.948,
+     "beyond"
     ]
    ]
   },
   {
    "id": "beforeafter",
-   "start": 66.78,
+   "start": 67.716,
    "dur": 7.236,
    "audio": "out/vo/beforeafter.wav",
    "words": [
@@ -810,7 +826,7 @@
   },
   {
    "id": "beyond",
-   "start": 74.016,
+   "start": 74.952,
    "dur": 18.444,
    "audio": "out/vo/beyond.wav",
    "words": [
@@ -1002,7 +1018,7 @@
   },
   {
    "id": "awards",
-   "start": 92.46,
+   "start": 93.396,
    "dur": 10.98,
    "audio": "out/vo/awards.wav",
    "words": [
@@ -1110,7 +1126,7 @@
   },
   {
    "id": "reviews",
-   "start": 103.44,
+   "start": 104.376,
    "dur": 14.964,
    "audio": "out/vo/reviews.wav",
    "words": [
@@ -1318,7 +1334,7 @@
   },
   {
    "id": "cta",
-   "start": 118.404,
+   "start": 119.34,
    "dur": 13.812,
    "audio": "out/vo/cta.wav",
    "words": [
