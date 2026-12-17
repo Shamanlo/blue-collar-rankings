@@ -1,0 +1,76 @@
+/* The Mix Home brand theme (from themixhome.com): charcoal #444342 / #171717, taupe gold #C2AF92,
+   greige #DBD8CD / #E7DFD3, cream #FCFBF6. Noto Serif Display headlines (sentence case), Montserrat body. */
+@font-face { font-family: "Noto Serif Display"; font-weight: 400; src: url("fonts/noto-serif-display-400.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif Display"; font-weight: 400; font-style: italic; src: url("fonts/noto-serif-display-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif Display"; font-weight: 500; src: url("fonts/noto-serif-display-500.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 500; src: url("fonts/montserrat-500.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 600; src: url("fonts/montserrat-600.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 700; src: url("fonts/montserrat-700.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 800; src: url("fonts/montserrat-800.woff2") format("woff2"); }
+:root {
+  --navy: #171717; --navy-2: #444342; --ink-2: #5f5d5a;
+  --teal: #8C7656; --teal-2: #C2AF92; --blue: #444342;
+  --orange: #C2AF92; --orange-2: #A8936F;
+  --cream: #FCFBF6; --peach: #E7DFD3; --line: #DBD8CD;
+  --grad: linear-gradient(90deg, #C2AF92 0%, #8C7656 100%);
+  --pin: linear-gradient(160deg, #C2AF92, #8C7656 60%, #444342);
+  --shadow: 0 2px 4px rgba(23, 23, 23, .05), 0 18px 48px rgba(23, 23, 23, .12);
+  --display: "Noto Serif Display", Georgia, serif;
+  --body: "Montserrat", system-ui, sans-serif;
+}
+.stage { background: radial-gradient(60% 55% at 92% 6%, #efe7da 0%, rgba(239, 231, 218, 0) 70%),
+                     radial-gradient(50% 50% at 0% 100%, #f1eee6 0%, rgba(241, 238, 230, 0) 70%), #FCFBF6; }
+.wave path:nth-child(1) { fill: #E7DFD3; opacity: 1; }
+.wave path:nth-child(2) { fill: #DBD8CD; opacity: .9; }
+.wave path:nth-child(3) { fill: #C2AF92; opacity: .35; }
+.wave path:nth-child(4) { fill: #444342; opacity: .12; }
+.dots.tr, .dots.tl { color: #C2AF92; opacity: .5; }
+
+/* Headlines: serif, sentence case like the site's section titles */
+.h1, .h2, .year, .tile .tv, .callout, .stamp, .wname, .contact .cname, .ft, .ftitle, .step .st,
+blockquote, .rname2, .sideitem, .vhead span, .bl {
+  font-family: var(--display); font-weight: 500; letter-spacing: -.01em; text-transform: none; }
+.h1 { font-size: 150px; line-height: .98; }
+.title .h1 > div:last-child { font-style: italic; font-weight: 400; color: #8C7656; }
+.h2 { font-size: 74px; line-height: 1.04; }
+.reel .h2 { font-size: 92px; }
+.footage .col .h2, .footage.nocap .col .h2 { font-size: 84px; }
+.ftitle { font-size: 88px; line-height: 1; }
+.reel .ftitle { font-size: 96px; }
+.year { font-size: 52px; background: #171717; color: #FCFBF6; padding-bottom: .12em; }
+.kicker, .subline { color: #8C7656; }
+.chip { font-weight: 600; border: 1.5px solid #DBD8CD; box-shadow: none; }
+.chip::before, .chip:nth-child(even)::before { color: #C2AF92; }
+.bar-accent { background: #C2AF92; }
+.bar-accent::after { background: #171717; }
+.stamp { background: #171717; color: #FCFBF6; }
+.wname { font-size: 86px; }
+.tile { border-top-color: #C2AF92; }
+.tile.best { border-top-color: #171717; }
+.tile .tv { font-size: 96px; color: #444342; }
+.tile.best .tv { color: #8C7656; }
+.fic { background: #171717; }
+.fic svg { stroke: #C2AF92; }
+.fn { background: #C2AF92; color: #171717; }
+.ft { font-size: 36px; line-height: 1.05; }
+.points li i, .points li:first-child i { background: #C2AF92; }
+.points li:first-child { color: #444342; }
+.fkick { background: #8C7656; }
+.rcard { border-top-color: #C2AF92 !important; }
+/* Testimonials come from the business's own site, not a star-rated review platform. */
+.rstars { visibility: hidden; height: 10px; overflow: hidden; }
+.rtext { font-style: normal; }
+.rname2 { font-size: 40px; }
+
+.contact .cname { font-size: 64px; }
+.phone { color: #8C7656; }
+.url { background: #171717; }
+.clogo { height: 96px; border-radius: 10px; }
+.reel .clogo { height: 120px; }
+
+.caption span.box { font: 700 44px/1.15 var(--body); text-transform: none; letter-spacing: -.005em; background: #171717; }
+.caption em { color: #C2AF92; }
+.reel .caption span.box { font-size: 54px; }
+.label { background: #171717; }
+.reel .title .h1 { font-size: 160px; }
+.reel .phone { font-size: 104px; letter-spacing: -.02em; white-space: nowrap; }

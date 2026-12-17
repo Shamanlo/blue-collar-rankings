@@ -1,0 +1,420 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+6%",
+ "theme": "theme.css",
+ "header": "North Liberty, IA · Local Business Spotlight · 2026",
+ "source": "Details, photos & client stories: themixhome.com. Showroom clip: The Mix Home on Facebook.",
+ "sourceKinds": [
+  "reviews",
+  "stats"
+ ],
+ "landscape": [
+  {
+   "id": "hook",
+   "kind": "title",
+   "label": "Local Business Spotlight",
+   "clip": {
+    "file": "home-tour.mp4",
+    "from": 0,
+    "to": 9.5
+   },
+   "kicker": "Local business spotlight · North Liberty, IA",
+   "title": [
+    "The Mix",
+    "Home"
+   ],
+   "year": "Since 2019",
+   "chips": [
+    "Furniture",
+    "Interior design",
+    "Home décor",
+    "Iowa · Arizona · Florida"
+   ],
+   "say": "Local business spotlight: The Mix Home in North Liberty, Iowa. It's a furniture showroom and a full-service interior design studio, all under one roof."
+  },
+  {
+   "id": "owners",
+   "kind": "footage",
+   "label": "Meet the Owners",
+   "side": true,
+   "clip": {
+    "file": "owners-showroom.mp4",
+    "from": 0,
+    "to": 13,
+    "hold": true
+   },
+   "kicker": "Meet the owners",
+   "title": "Emily & Scott",
+   "bullets": [
+    {
+     "t": "Emily Hughes · Principal interior designer",
+     "cue": "principal"
+    },
+    {
+     "t": "24 years of design experience · NCIDQ certified",
+     "cue": "24"
+    },
+    {
+     "t": "Scott Marks · 30+ years in home furnishings",
+     "cue": "30"
+    },
+    {
+     "t": "Opened in North Liberty in 2019",
+     "cue": "in 2019"
+    }
+   ],
+   "say": "Meet the husband and wife team behind it, Emily Hughes and Scott Marks. Emily is the principal interior designer, with 24 years of design experience. Scott brings over 30 years in the home furnishings business. They opened The Mix Home in 2019."
+  },
+  {
+   "id": "showroom",
+   "kind": "winner",
+   "label": "The Showroom",
+   "image": "showroom-exterior.jpg",
+   "imgPos": "50% 50%",
+   "stamp": "Visit the showroom",
+   "name": "Styled like a home",
+   "where": "565 Cameron Way · North Liberty, Iowa",
+   "points": [
+    "Furniture, lighting, rugs & décor",
+    "Styled room by room by their designers",
+    "Custom fabrics & finishes on many sofas & chairs",
+    "Take home fabric & finish samples"
+   ],
+   "say": "Their showroom on Cameron Way is styled room by room, like a real home, so you can see, touch and try every piece. Many of their sofas and chairs can be customized in your choice of fabric and finish."
+  },
+  {
+   "id": "services",
+   "kind": "factors",
+   "label": "Services",
+   "cols": 3,
+   "title": "What The Mix Home offers",
+   "cards": [
+    {
+     "name": "Full-service interior design",
+     "desc": "New builds, remodels & whole homes",
+     "image": "golden-hour-living.jpg",
+     "cue": "full"
+    },
+    {
+     "name": "Furniture design consultation",
+     "desc": "The right pieces for your space",
+     "image": "accent-chairs.jpg",
+     "imgPos": "50% 60%",
+     "cue": "furniture"
+    },
+    {
+     "name": "Décor design consultation",
+     "desc": "Art, rugs, lighting & accessories",
+     "image": "decor-styling.jpg",
+     "imgPos": "50% 40%",
+     "cue": "décor"
+    },
+    {
+     "name": "Custom upholstery",
+     "desc": "Your fabric, your finish",
+     "image": "custom-sofa.jpg",
+     "imgPos": "50% 60%",
+     "cue": "custom"
+    },
+    {
+     "name": "Furniture, lighting & décor",
+     "desc": "Shop in store or online",
+     "image": "emily-styling.jpg",
+     "imgPos": "50% 40%",
+     "cue": "shop"
+    },
+    {
+     "name": "White-glove delivery",
+     "desc": "Delivery, install & styling",
+     "image": "living-room-solon.jpg",
+     "imgPos": "50% 60%",
+     "cue": "white"
+    }
+   ],
+   "say": "Here's what they offer: full-service interior design for new builds, remodels and whole homes, furniture design consultations, and décor consultations for the finishing touches. You can also get custom upholstery, shop in store or online, and get white-glove delivery and installation."
+  },
+  {
+   "id": "portfolio",
+   "kind": "footage",
+   "label": "Their Work",
+   "clip": {
+    "file": "home-tour.mp4",
+    "from": 9.5,
+    "to": 30
+   },
+   "kicker": "Their work",
+   "title": "From one room to the whole home",
+   "chips": [
+    "North Liberty",
+    "Solon",
+    "Coralville",
+    "Cedar Rapids",
+    "Iowa City"
+   ],
+   "say": "From a single room to an entire home, their designers handle every detail, from the layout to the final accessory, for clients in North Liberty, Solon, Coralville, Cedar Rapids and Iowa City."
+  },
+  {
+   "id": "beforeafter",
+   "kind": "beforeafter",
+   "label": "Before & After",
+   "title": "Before & after",
+   "pairs": [
+    {
+     "before": "before-sunroom.jpg",
+     "after": "after-sunroom.jpg",
+     "label": "Sunroom · Solon, Iowa",
+     "cue": "after",
+     "pos": "50% 55%"
+    }
+   ],
+   "say": "Like this sunroom in Solon. Before, an empty room. After, layered, warm and ready to live in."
+  },
+  {
+   "id": "beyond",
+   "kind": "footage",
+   "label": "Beyond Iowa",
+   "side": true,
+   "clip": {
+    "file": "sarasota-tour.mp4",
+    "from": 0,
+    "to": 15.5,
+    "hold": true
+   },
+   "kicker": "Beyond Iowa",
+   "title": "Arizona & Florida too",
+   "bullets": [
+    {
+     "t": "Serving clients in Arizona & Florida",
+     "cue": "Arizona"
+    },
+    {
+     "t": "Sarasota waterfront home · furnished & styled",
+     "cue": "Sarasota"
+    },
+    {
+     "t": "Virtual + in-person design",
+     "cue": "virtual"
+    },
+    {
+     "t": "Purchasing, shipping, delivery & install",
+     "cue": "purchasing"
+    }
+   ],
+   "say": "And it's not just Iowa. The Mix Home also serves clients in Arizona and Florida, like this waterfront home in Sarasota, furnished and styled top to bottom as a turnkey second home. They combine virtual and in-person design, and coordinate the purchasing, shipping, delivery and installation."
+  },
+  {
+   "id": "awards",
+   "kind": "stats",
+   "label": "Awards",
+   "title": "Award-winning design",
+   "tiles": [
+    {
+     "v": "2024",
+     "n": "Best of the Corridor",
+     "s": "Best Residential Interior Designer",
+     "cue": "in 2024"
+    },
+    {
+     "v": "2025",
+     "n": "Best of the Corridor",
+     "s": "Best Residential Interior Designer",
+     "cue": "in 2025"
+    },
+    {
+     "v": "Local",
+     "n": "Independently owned",
+     "s": "Since 2019 · North Liberty",
+     "cue": "independently"
+    }
+   ],
+   "note": "Corridor Business Journal · Best of the Corridor",
+   "noteCue": "independently",
+   "say": "They were voted Best Residential Interior Designer in the Corridor Business Journal's Best of the Corridor, in 2024 and again in 2025. And they're still independently owned."
+  },
+  {
+   "id": "reviews",
+   "kind": "reviews",
+   "label": "What Clients Say",
+   "title": "What clients say",
+   "sub": "Client stories · themixhome.com",
+   "cards": [
+    {
+     "text": "This is the only place in town where you can purchase a chair and the owners will offer to pop by your house with it later in the day.",
+     "name": "Sara",
+     "meta": "Client story",
+     "cue": "Sara"
+    },
+    {
+     "text": "I made a small purchase online today, and I immediately received a text offering to deliver right to me. They had it at my front step within an hour!",
+     "name": "Tonya",
+     "meta": "Client story",
+     "cue": "Tonya"
+    },
+    {
+     "text": "I presented Emily with my vision for my space and she was able to capture exactly the look I was going for and bring it to life.",
+     "name": "Mackenzie",
+     "meta": "Design client",
+     "cue": "Mackenzie"
+    }
+   ],
+   "say": "Clients love the personal touch. Sara says it's the only place in town where the owners will offer to drop off your chair later that day. Tonya had her online order on her front step within an hour. And Mackenzie says Emily captured exactly the look she was going for."
+  },
+  {
+   "id": "cta",
+   "kind": "cta",
+   "label": "Visit The Mix Home",
+   "image": "scott-emily.jpg",
+   "imgPos": "50% 35%",
+   "logo": "mix-home-logo.png",
+   "name": "The Mix Home",
+   "phone": "(319) 626-2160",
+   "address": "565 Cameron Way, Suite 106, North Liberty, IA",
+   "hours": "Mon–Fri 10–5 · Sat 10–4",
+   "url": "themixhome.com",
+   "urlCue": "themixhome",
+   "tip": "Book a design consultation, in person or virtual.",
+   "verdict": [
+    "Vibe check",
+    "Passed"
+   ],
+   "verdictCue": "pas",
+   "say": "Ready to find your perfect mix? Stop by the showroom in North Liberty, call (319) 626-2160, or book a consultation at TheMixHome.com. The Mix Home? Vibe check: passed."
+  }
+ ],
+ "reel": [
+  {
+   "id": "r-hook",
+   "kind": "title",
+   "label": "Local Spotlight",
+   "clip": {
+    "file": "home-tour.mp4",
+    "from": 0,
+    "to": 7
+   },
+   "kicker": "Local spotlight · North Liberty, IA",
+   "title": [
+    "The Mix",
+    "Home"
+   ],
+   "year": "Since 2019",
+   "chips": [
+    "Furniture",
+    "Interior design",
+    "Décor"
+   ],
+   "say": "Meet The Mix Home in North Liberty, Iowa: a furniture showroom and interior design studio in one."
+  },
+  {
+   "id": "r-owners",
+   "kind": "footage",
+   "label": "Meet the Owners",
+   "side": true,
+   "clip": {
+    "file": "owners-showroom.mp4",
+    "from": 0,
+    "to": 13,
+    "hold": true
+   },
+   "kicker": "Meet the owners",
+   "title": "Emily & Scott",
+   "say": "Owners Emily Hughes and Scott Marks bring more than 50 years of design and home furnishings experience between them."
+  },
+  {
+   "id": "r-portfolio",
+   "kind": "footage",
+   "label": "Their Work",
+   "clip": {
+    "file": "home-tour.mp4",
+    "from": 9.5,
+    "to": 22
+   },
+   "kicker": "Full-service design",
+   "title": "One room to the whole home",
+   "say": "They design, furnish and style everything from a single room to a whole new build."
+  },
+  {
+   "id": "r-beforeafter",
+   "kind": "beforeafter",
+   "label": "Before & After",
+   "title": "Before & after",
+   "pairs": [
+    {
+     "before": "before-sunroom.jpg",
+     "after": "after-sunroom.jpg",
+     "label": "Sunroom · Solon, Iowa",
+     "cue": "after",
+     "pos": "50% 55%"
+    }
+   ],
+   "say": "Before, and after."
+  },
+  {
+   "id": "r-beyond",
+   "kind": "footage",
+   "label": "Beyond Iowa",
+   "side": true,
+   "clip": {
+    "file": "sarasota-tour.mp4",
+    "from": 0,
+    "to": 15.5,
+    "hold": true
+   },
+   "kicker": "Sarasota, Florida",
+   "title": "Arizona & Florida too",
+   "say": "And they serve clients in Arizona and Florida too, like this waterfront home in Sarasota."
+  },
+  {
+   "id": "r-cta",
+   "kind": "cta",
+   "label": "Visit The Mix Home",
+   "image": "scott-emily.jpg",
+   "imgPos": "50% 35%",
+   "logo": "mix-home-logo.png",
+   "name": "The Mix Home",
+   "phone": "(319) 626-2160",
+   "address": "565 Cameron Way, North Liberty, IA",
+   "hours": "Mon–Fri 10–5 · Sat 10–4",
+   "url": "themixhome.com",
+   "urlCue": "vibe",
+   "tip": "Follow Local Vibe Check for more.",
+   "verdict": [
+    "Vibe check",
+    "Passed"
+   ],
+   "verdictCue": "pas",
+   "say": "Visit the showroom or call (319) 626-2160. The Mix Home? Vibe check: passed.",
+   "hold": 0
+  }
+ ],
+ "thumbs": {
+  "image": "scott-emily.jpg",
+  "landscapePos": "50% 30%",
+  "reelPos": "50% 30%",
+  "lines": [
+   "The Mix",
+   "Home"
+  ],
+  "sub": "North Liberty, IA",
+  "tag": "Vibe Check Passed",
+  "year": "2026",
+  "bigPx": 128,
+  "reelBigPx": 170,
+  "subPx": 54,
+  "reelSubPx": 70,
+  "tagPx": 60,
+  "stamp": [
+   "2×",
+   [
+    "BEST OF THE",
+    "CORRIDOR"
+   ]
+  ],
+  "reelStamp": [
+   "2×",
+   [
+    "BEST OF THE",
+    "CORRIDOR"
+   ]
+  ]
+ }
+}
