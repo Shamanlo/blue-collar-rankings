@@ -1,6 +1,6 @@
 # Local Vibe Check: Business Spotlight, Epic Auto Creations, Marion, Iowa (2026)
 
-A 2:28 spotlight and a 48-second reel: owner Craig Johnson and the crew, their three services (full restoration,
+A 2:30 spotlight and a 50-second reel: owner Craig Johnson and the crew, their three services (full restoration,
 custom body & paint, classic & custom service), a 1958 El Camino from bare shell to custom blue, laser rust removal,
 AC Cobra and Trans Am before & afters, a Lamborghini, a wall of ten projects and the "vibe check passed" call to action.
 Per the request, no star ratings, reviews or testimonials appear anywhere (video, thumbnails or copy).
@@ -35,7 +35,7 @@ Voice: Microsoft edge-tts en-US-AndrewNeural, +6%.
 
 Outputs:
 - `youtube.md`: titles, description, chapters, tags, Short caption
-- `out/epic-auto-creations-spotlight-2026.mp4` (2:28) and `out/epic-auto-creations-spotlight-2026-reel.mp4` (0:48)
+- `out/epic-auto-creations-spotlight-2026.mp4` (2:30) and `out/epic-auto-creations-spotlight-2026-reel.mp4` (0:50)
 - `out/thumbnail-youtube.jpg`, `out/thumbnail-youtube-alt-lamborghini.jpg`, `out/thumbnail-reel.jpg`
 - `out/epic-auto-creations-spotlight-2026.srt`, `out/epic-auto-creations-spotlight-2026-reel.srt`
 

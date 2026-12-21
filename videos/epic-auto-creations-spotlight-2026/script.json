@@ -386,7 +386,8 @@
     "Passed"
    ],
    "verdictCue": "pas",
-   "say": "Got a dream build in mind? Call (319) 360-2861, or visit EpicAutoCreations.com. Epic Auto Creations? Vibe check: passed."
+   "say": "Got a dream build in mind? Call (319) 360-2861, or visit EpicAutoCreations.com. Epic Auto Creations? Vibe check: passed.",
+   "hold": 2
   }
  ],
  "reel": [
@@ -548,7 +549,8 @@
     "Passed"
    ],
    "verdictCue": "pas",
-   "say": "Got a dream build? Call (319) 360-2861. Epic Auto Creations? Vibe check: passed."
+   "say": "Got a dream build? Call (319) 360-2861. Epic Auto Creations? Vibe check: passed.",
+   "hold": 1.8
   }
  ],
  "thumbs": {

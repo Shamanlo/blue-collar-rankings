@@ -1391,7 +1391,7 @@
   {
    "id": "cta",
    "start": 136.224,
-   "dur": 11.916,
+   "dur": 13.916,
    "audio": "out/vo/cta.wav",
    "words": [
     [
@@ -1861,7 +1861,7 @@
   {
    "id": "r-cta",
    "start": 39.312,
-   "dur": 9.204,
+   "dur": 11.004,
    "audio": "out/vo/r-cta.wav",
    "words": [
     [

@@ -2,7 +2,7 @@
 
 ## Main video (16:9)
 
-File: `out/epic-auto-creations-spotlight-2026.mp4` (2:28, 1920x1080)
+File: `out/epic-auto-creations-spotlight-2026.mp4` (2:30, 1920x1080)
 Thumbnail: `out/thumbnail-youtube.jpg` (1280x720, owner Craig Johnson with the Epic sign). Alternate: `out/thumbnail-youtube-alt-lamborghini.jpg` (the finished Lamborghini)
 Captions: `out/epic-auto-creations-spotlight-2026.srt` (YouTube Studio → Subtitles → English → Upload file → With timing)
 
@@ -94,7 +94,7 @@ epic auto creations, epic auto creations marion iowa, craig johnson epic auto cr
 
 ## Reel / YouTube Short (9:16)
 
-File: `out/epic-auto-creations-spotlight-2026-reel.mp4` (0:48, 1080x1920)
+File: `out/epic-auto-creations-spotlight-2026-reel.mp4` (0:50, 1080x1920)
 Cover: `out/thumbnail-reel.jpg` (1080x1920)
 Captions: burned in. `out/epic-auto-creations-spotlight-2026-reel.srt` is optional.
 

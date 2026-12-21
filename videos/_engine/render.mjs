@@ -1,5 +1,5 @@
 // Render a Local Vibe Check video from {project}/script.json + {project}/out/timings.json.
-//   node _engine/render.mjs <project> landscape|reel [--still t1,t2] [--workers n]
+//   node _engine/render.mjs <project> landscape|reel [--still t1,t2] [--workers n] [--from t]
 // Builds out/{format}.html, captures every frame with Playwright, encodes with ffmpeg,
 // then muxes out/{format}-mix.wav (from audio.py) into out/{name}[-reel].mp4 if it exists.
 import { createRequire } from "node:module";
@@ -20,6 +20,7 @@ const OUT = path.join(PROJECT, "out");
 const format = args[1] || "landscape";
 const still = args.includes("--still") ? args[args.indexOf("--still") + 1] : null;
 const workers = args.includes("--workers") ? +args[args.indexOf("--workers") + 1] : 4;
+const from = args.includes("--from") ? +args[args.indexOf("--from") + 1] : 0;
 const [W, H] = SIZES[format];
 
 const spec = JSON.parse(readFileSync(path.join(PROJECT, "script.json"), "utf8"));
@@ -60,6 +61,14 @@ function chunks(words) {
   }
   if (cur.length) out.push(cur);
   return out;
+}
+
+// A spotlight's closing line ("Vibe check: passed") stays together as one caption until the video ends.
+function sceneCaptions(s) {
+  const words = punctuate(s.words, s.say), n = s.verdict ? s.verdict.join(" ").split(" ").length : 0;
+  const closing = n && words.slice(-n).map((w) => w.w).join(" ").toLowerCase() === s.verdict.join(" ").toLowerCase();
+  const list = closing ? [...chunks(words.slice(0, -n)), words.slice(-n)] : chunks(words);
+  return list.map((c, i) => ({ t0: s.start + c[0].t - 0.05, words: c.map((w) => [s.start + w.t, w.w]), sceneEnd: s.start + s.dur, stay: closing && i === list.length - 1 }));
 }
 
 const pinSvg = engineAsset("pin.svg");
@@ -431,7 +440,7 @@ function html() {
     const src = s.source ?? sourceKinds.has(s.kind);
     return `<section class="scene ${s.kind}${s.captions === false ? " nocap" : ""}" data-start="${s.start}" data-dur="${s.dur}" data-words="${esc(JSON.stringify(words))}" data-label="${esc(s.label)}" data-source="${src ? 1 : 0}">${build[s.kind](s)}</section>`;
   }).join("\n");
-  const caps = scenes.filter((s) => s.captions !== false).flatMap((s) => chunks(punctuate(s.words, s.say)).map((c) => ({ t0: s.start + c[0].t - 0.05, words: c.map((w) => [s.start + w.t, w.w]), sceneEnd: s.start + s.dur })));
+  const caps = scenes.filter((s) => s.captions !== false).flatMap(sceneCaptions);
   const wave = `<svg viewBox="0 0 1200 300" preserveAspectRatio="none">
     <path d="M0 120 C 200 60, 380 200, 640 170 S 1000 90, 1200 150 L1200 300 L0 300Z" fill="#ffd3a1" opacity=".55"/>
     <path d="M0 170 C 160 120, 330 250, 560 240 S 760 260, 820 300 L0 300Z" fill="#7fd6cc" opacity=".55"/>
@@ -516,7 +525,7 @@ function html() {
     for (let i = 0; i < CAPS.length; i++) {
       const k = CAPS[i], next = CAPS[i + 1];
       const last = k.words[k.words.length - 1][0];
-      const end = Math.min(next ? next.t0 : 1e9, last + 0.9, k.sceneEnd);
+      const end = Math.min(next ? next.t0 : 1e9, k.stay ? 1e9 : last + 0.9, k.sceneEnd);
       if (t >= k.t0 && t < end) { c = k; break; }
     }
     if (!c) { cap.style.visibility = 'hidden'; return Promise.all(waits); }
@@ -568,15 +577,19 @@ if (still) {
   }
 } else {
   const frames = Math.ceil(total * FPS);
-  const seg = path.join(OUT, `seg-${format}`);
-  rmSync(seg, { recursive: true, force: true });
+  const seg = path.join(OUT, `seg-${format}`), plan = path.join(seg, "parts.json");
+  // "--from 110": only the ending changed, so keep the last render's finished parts before that second.
+  const kept = from && existsSync(plan) ? JSON.parse(readFileSync(plan, "utf8")).filter((p) => p[1] <= from * FPS) : [];
+  if (!kept.length) rmSync(seg, { recursive: true, force: true });
   mkdirSync(seg, { recursive: true });
-  const per = Math.ceil(frames / workers);
+  const first = kept.length ? kept[kept.length - 1][1] : 0;
+  const per = Math.ceil((frames - first) / workers);
   const parts = [];
-  for (let i = 0; i < workers; i++) parts.push([i * per, Math.min(frames, (i + 1) * per), path.join(seg, `${i}.mp4`)]);
-  console.log(`${format}: ${frames} frames, ${total.toFixed(1)}s`);
+  for (let a = first; a < frames; a += per) parts.push([a, Math.min(frames, a + per), path.join(seg, `${a}.mp4`)]);
+  console.log(`${format}: ${frames - first} of ${frames} frames, ${total.toFixed(1)}s`);
   await Promise.all(parts.map(([a, b, f]) => renderRange(browser, a, b, f)));
-  writeFileSync(path.join(seg, "list.txt"), parts.map((p) => `file '${p[2]}'`).join("\n"));
+  writeFileSync(plan, JSON.stringify([...kept, ...parts]));
+  writeFileSync(path.join(seg, "list.txt"), [...kept, ...parts].map((p) => `file '${p[2]}'`).join("\n"));
   const mix = path.join(OUT, `${format}-mix.wav`);
   if (existsSync(mix)) {
     const name = path.basename(PROJECT) + (format === "reel" ? "-reel" : "") + ".mp4";

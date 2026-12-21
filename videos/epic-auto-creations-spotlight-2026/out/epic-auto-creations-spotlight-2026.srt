@@ -259,5 +259,5 @@ or visit EpicAutoCreations.com.
 Epic Auto Creations?
 
 66
-00:02:25,716 --> 00:02:27,840
+00:02:25,716 --> 00:02:29,840
 Vibe check: passed.
