@@ -1,5 +1,7 @@
 // Render YouTube (1280x720) and Reel/Shorts (1080x1920) thumbnails into {project}/out/.
 //   node _engine/thumbs.mjs <project>      (settings come from script.json "thumbs")
+// "layout": "passed" is the business spotlight style: a navy panel with the "Vibe check: PASSED" badge, logo, place
+// and name beside a full-height photo. Without it you get the price-guide style. "alts" adds more YouTube options.
 import { createRequire } from "node:module";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -15,7 +17,8 @@ const rel = (p) => path.relative(OUT, p).split(path.sep).join("/");
 const A = (f) => rel(path.join(ENGINE, "assets", f));
 const SPEC = JSON.parse(readFileSync(path.join(PROJECT, "script.json"), "utf8"));
 const P = (f) => rel(path.join(path.resolve(PROJECT, SPEC.assetsDir || "assets"), f));
-const lines = T.lines.join("<br>");
+const passed = T.layout === "passed";
+const lines = passed ? "" : T.lines.join("<br>");
 const stamp = ([big, small], bigPx, smallPx) =>
   `<div style="font:400 ${bigPx}px/1 Anton">${big}</div><div style="font:800 ${smallPx}px/1.1 Poppins;letter-spacing:.06em">${small.join("<br>")}</div>`;
 
@@ -54,7 +57,7 @@ const wave = `<div class="wave"><svg viewBox="0 0 1200 300" preserveAspectRatio=
   <path d="M520 300 C 760 230, 960 160, 1200 120 L1200 300Z" fill="#ffb562" opacity=".55"/>
   <path d="M0 230 C 150 200, 300 270, 470 300 L0 300Z" fill="#2cb6bd" opacity=".5"/></svg></div>`;
 
-const landscape = `
+const landscape = passed ? "" : `
 <div class="dots" style="color:#ff8e0a;right:24px;top:24px;width:130px;height:90px"></div>
 ${wave}
 <div class="photo" style="right:44px;top:70px;width:560px;height:590px;transform:rotate(2.5deg)"><img src="${P(T.landscapeImage || T.image)}" style="object-position:${T.landscapePos || "50% 50%"}">${ptag(22)}</div>
@@ -70,7 +73,7 @@ ${wave}
   <span class="tag" style="font-size:${T.tagPx || 66}px;background:#0b2545;padding:12px 22px 16px;margin-left:10px">${T.tag2 ?? T.year}</span>
 </div>`;
 
-const reel = `
+const reel = passed ? "" : `
 <div class="dots" style="color:#19b3b8;left:40px;top:200px;width:160px;height:110px"></div>
 <div class="dots" style="color:#ff8e0a;right:40px;top:200px;width:160px;height:110px"></div>
 ${wave}
@@ -87,10 +90,63 @@ ${wave}
   ${stamp(T.reelStamp, 84, 24)}</div>
 <img class="pin" src="${A("pin.svg")}" style="left:50px;top:1640px;height:200px">`;
 
+// ---- "passed" layout: { image, landscapeImage (or a list of two photos to stack), landscapePos, reelPos, photoX,
+//      logo, logoBg, place: [line, line], name, namePx, tagline, taglinePx, reelNamePx, reelTaglinePx }
+const passedCss = `
+@font-face { font-family: "Poppins"; font-weight: 600; src: url("${A("poppins-600.woff2")}"); }
+.pbg { position: absolute; inset: 0; background: #0a2444; }
+.pphoto { position: absolute; overflow: hidden; }
+.pphoto { display: flex; flex-direction: column; gap: 8px; background: #fff; }
+.pphoto img { width: 100%; flex: 1; min-height: 0; object-fit: cover; display: block; }
+.edge { position: absolute; inset: 0; }
+.pt { position: absolute; color: #fff; white-space: nowrap; line-height: 1; font-weight: 800; }
+.pbadge { position: absolute; display: flex; align-items: center; justify-content: center; border: solid #31d6c5; color: #31d6c5; transform: rotate(-4deg);
+  font-weight: 800; line-height: 1; box-shadow: 0 14px 34px rgba(3, 14, 30, .4); background: rgba(9, 32, 62, .55); }
+.pcheck { flex: none; border-radius: 50%; background: linear-gradient(160deg, #ffa534, #ff8208); display: flex; align-items: center; justify-content: center; }
+.plogo { position: absolute; overflow: hidden; box-shadow: 0 12px 30px rgba(3, 14, 30, .45); display: flex; align-items: center; justify-content: center; }
+.plogo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pplace { position: absolute; display: flex; align-items: center; color: #fff; font-weight: 600; white-space: nowrap; }
+`;
+const check = (px) => `<span class="pcheck" style="width:${px}px;height:${px}px"><svg viewBox="0 0 48 48" width="${px * 0.62}" height="${px * 0.62}"><path d="M10 25l10 10 19-21" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+const placePin = (h) => `<svg viewBox="0 0 24 32" height="${h}" style="flex:none"><path d="M12 0C5.4 0 0 5.3 0 11.9 0 20.5 12 32 12 32s12-11.5 12-20.1C24 5.3 18.6 0 12 0z" fill="#ff8e0a"/><circle cx="12" cy="11.8" r="4.6" fill="#0d2c54"/></svg>`;
+const badge = (x, y, w, h, px) => `<div class="pbadge" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-width:${Math.round(h * 0.066)}px;border-radius:${Math.round(h * 0.2)}px;font-size:${px}px;gap:${Math.round(px * 0.2)}px">${check(Math.round(px * 0.9))}<span style="letter-spacing:-.01em">PASSED</span></div>`;
+// The slanted panel edge: teal stripe, then orange, given the panel's two corner points.
+const panelGrad = `<linearGradient id="pg" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#143a69"/><stop offset=".55" stop-color="#0f2f59"/><stop offset="1" stop-color="#0a2444"/></linearGradient>`;
+
+const passedLandscape = (T) => {
+  const px = T.photoX ?? 520; // left edge of the photo box; the panel's slanted edge covers its first pixels
+  const photos = [T.landscapeImage || T.image].flat(), pos = [T.landscapePos || "50% 50%"].flat();
+  return `<div class="pbg"></div>
+<div class="pphoto" style="left:${px}px;top:0;width:${1280 - px}px;height:720px">${photos.map((f, i) => `<img src="${P(f)}" style="object-position:${pos[i] ?? pos[0]}">`).join("")}</div>
+<svg class="edge" viewBox="0 0 1280 720">${`<defs>${panelGrad}</defs>`}
+  <path d="M0 0H588L549 720H0z" fill="#ff8e0a"/><path d="M0 0H573L534 720H0z" fill="#17b8b8"/><path d="M0 0H558L519 720H0z" fill="url(#pg)"/></svg>
+<div class="brand" style="left:40px;top:38px;color:#fff;gap:11px"><img src="${A("pin.svg")}" style="height:46px"><b style="font-size:37px">LOCAL VIBE CHECK</b></div>
+<div class="pt" style="left:41px;top:112px;font-size:79px;letter-spacing:-.02em">Vibe check:</div>
+${badge(36, 220, 470, 128, 88)}
+<div class="plogo" style="left:40px;top:389px;width:166px;height:166px;border-radius:22px;background:${T.logoBg || "#fff"};border:4px solid #fff"><img src="${P(T.logo)}"></div>
+<div class="pplace" style="left:226px;top:${T.place.length > 1 ? 437 : 454}px;gap:13px;font-size:30px;line-height:1.22">${placePin(42)}<span>${T.place.join("<br>")}</span></div>
+<div class="pt" style="left:40px;top:578px;font-size:${T.namePx || 46}px;letter-spacing:-.015em">${T.name}</div>
+<div class="pt" style="left:40px;top:634px;font-size:${T.taglinePx || 33}px;color:#31d6c5;letter-spacing:-.01em">${T.tagline}</div>`;
+};
+
+const passedReel = (T) => `<div class="pbg"></div>
+<div class="pphoto" style="left:0;top:930px;width:1080px;height:990px"><img src="${P(T.image)}" style="object-position:${T.reelPos || "50% 50%"}"></div>
+<svg class="edge" viewBox="0 0 1080 1920">${`<defs>${panelGrad}</defs>`}
+  <path d="M0 0H1080V987L0 935z" fill="#ff8e0a"/><path d="M0 0H1080V963L0 911z" fill="#17b8b8"/><path d="M0 0H1080V939L0 887z" fill="url(#pg)"/></svg>
+<div class="brand" style="left:62px;top:72px;color:#fff;gap:18px"><img src="${A("pin.svg")}" style="height:78px"><b style="font-size:62px">LOCAL VIBE CHECK</b></div>
+<div class="pt" style="left:62px;top:190px;font-size:148px;letter-spacing:-.02em">Vibe check:</div>
+${badge(64, 376, 930, 220, 160)}
+<div class="plogo" style="left:64px;top:652px;width:212px;height:212px;border-radius:28px;background:${T.logoBg || "#fff"};border:5px solid #fff"><img src="${P(T.logo)}"></div>
+<div class="pt" style="left:308px;top:660px;font-size:${T.reelNamePx || 64}px;letter-spacing:-.015em">${T.name}</div>
+<div class="pt" style="left:308px;top:740px;font-size:${T.reelTaglinePx || 49}px;color:#31d6c5;letter-spacing:-.01em">${T.tagline}</div>
+<div class="pplace" style="left:308px;top:808px;gap:14px;font-size:40px">${placePin(48)}<span>${T.place.join(" ")}</span></div>`;
+
+const jobs = [["thumbnail-youtube", 1280, 720, passed ? passedLandscape(T) : landscape], ["thumbnail-reel", 1080, 1920, passed ? passedReel(T) : reel],
+  ...(passed ? T.alts || [] : []).map((alt) => [`thumbnail-youtube-alt-${alt.id}`, 1280, 720, passedLandscape({ ...T, ...alt })])];
 const browser = await chromium.launch();
-for (const [name, w, h, body] of [["thumbnail-youtube", 1280, 720, landscape], ["thumbnail-reel", 1080, 1920, reel]]) {
+for (const [name, w, h, body] of jobs) {
   const file = path.join(OUT, `${name}.html`);
-  writeFileSync(file, `<!doctype html><html><head><meta charset="utf-8"><style>:root{--w:${w}px;--h:${h}px}${css}</style></head><body>${body}</body></html>`);
+  writeFileSync(file, `<!doctype html><html><head><meta charset="utf-8"><style>:root{--w:${w}px;--h:${h}px}${css}${passed ? passedCss : ""}</style></head><body>${body}</body></html>`);
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   await page.goto("file://" + file);
   await page.evaluate(() => document.fonts.ready);

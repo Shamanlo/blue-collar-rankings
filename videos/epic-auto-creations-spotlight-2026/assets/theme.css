@@ -1,0 +1,140 @@
+/* Epic Auto Creations brand theme (from epicautocreations.com): near-black #0b0c0e / #141518, blue #004a91 / #1366c2,
+   light blue #6fa8e8, white. Poppins uppercase headlines with a slanted blue highlight, Figtree body, blue hatched corners.
+   --navy is the engine's text color, so on this dark theme it is white and every navy background is set below. */
+@font-face { font-family: "Figtree"; font-weight: 500; src: url("fonts/figtree-500.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 600; src: url("fonts/figtree-600.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 700; src: url("fonts/figtree-700.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 800; src: url("fonts/figtree-800.woff2") format("woff2"); }
+:root {
+  --navy: #ffffff; --navy-2: #1366c2; --ink-2: #c6c9ce;
+  --teal: #6fa8e8; --teal-2: #6fa8e8; --blue: #004a91;
+  --orange: #1366c2; --orange-2: #6fa8e8;
+  --cream: #0b0c0e; --peach: #141518; --card: #17191d; --line: rgba(255, 255, 255, .13);
+  --grad: linear-gradient(90deg, #1f7be0 0%, #004a91 100%);
+  --pin: linear-gradient(160deg, #2c86ea, #004a91);
+  --shadow: 0 2px 4px rgba(0, 0, 0, .35), 0 24px 56px rgba(0, 0, 0, .5);
+  --display: "Poppins", system-ui, sans-serif;
+  --body: "Figtree", system-ui, sans-serif;
+}
+.stage { background: radial-gradient(70% 80% at 100% 0%, #13233a 0%, rgba(19, 35, 58, 0) 60%),
+                     radial-gradient(60% 70% at 0% 100%, #101d30 0%, rgba(16, 29, 48, 0) 65%),
+                     linear-gradient(160deg, #0b0c0e 0%, #141518 100%); }
+/* Hatched blue corners, like the site's section backgrounds */
+.stage::before, .stage::after { content: ""; position: absolute; opacity: .55; pointer-events: none;
+  background: repeating-linear-gradient(118deg, #0f5aa8 0 2px, transparent 2px 11px); }
+.stage::before { left: 0; top: 0; width: 520px; height: 420px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.stage::after { right: 0; bottom: 0; width: 460px; height: 560px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.wave, .dots { display: none; }
+
+/* Header and captions */
+.brand b { font-family: "Anton", Impact, sans-serif; }
+.brand span { color: #6fa8e8; }
+.label { background: #004a91; }
+.label::before { background: #fff; }
+.source { color: #9aa0a8; }
+.caption span.box { font: 800 46px/1.15 var(--body); background: #fff; color: #0b0c0e; border-bottom-color: #1366c2; box-shadow: 0 12px 34px rgba(0, 0, 0, .55); }
+.caption em { color: #0d59b0; }
+.reel .caption span.box { font-size: 58px; }
+
+/* Headlines */
+.h1, .h2, .year, .tile .tv, .stamp, .wname, .contact .cname, .ft, .ftitle { font-family: var(--display); font-weight: 700; letter-spacing: -.015em; }
+.h1 { font-size: 134px; line-height: 1.08; font-weight: 800; }
+.title .h1 > div:last-child { position: relative; z-index: 0; display: table; margin-top: 8px; padding: 0 26px 0 18px; margin-left: -4px; }
+.title .h1 > div:last-child::before { content: ""; position: absolute; z-index: -1; inset: 4px 0 2px; background: linear-gradient(90deg, #1366c2, #004a91); transform: skewX(-12deg); border-radius: 6px; }
+.h2 { font-size: 66px; line-height: 1.08; }
+.steps, .factors { gap: 10px; }
+.steps .h2, .steps .subline, .factors .h2, .factors .subline { text-align: center; }
+.beforeafter { gap: 8px; }
+.stats { gap: 18px; }
+.footage .col .h2, .footage.nocap .col .h2 { font-size: 66px; }
+.kicker { font-size: 25px; letter-spacing: .15em; }
+.subline { font-size: 25px; margin-top: 12px; }
+.bar-accent { height: 7px; }
+.bar-accent::after { width: 13px; height: 13px; background: #fff; }
+.year { font-size: 48px; line-height: 1.1; background: #fff; color: #004a91; padding: 9px 24px; border-radius: 14px; margin-top: 6px; }
+.chip { background: rgba(255, 255, 255, .08); border: 1.5px solid rgba(255, 255, 255, .28); box-shadow: none; }
+.chip::before, .chip:nth-child(even)::before { color: #4f96e6; }
+.stamp { background: linear-gradient(90deg, #1366c2, #004a91); color: #fff; font-size: 36px; padding: 15px 26px; }
+.wname { font-size: 86px; }
+.where { font-size: 27px; }
+.points { gap: 17px; }
+.points li, .points li:first-child { color: #fff; font-size: 32px; }
+.points li:first-child i { background: var(--pin); }
+
+/* Photos, footage and cards */
+.photo, .fwrap { border: 5px solid #fff; background: #17191d; }
+.step, .ba { border: 4px solid #fff; background: #17191d; }
+.fcard { background: #17191d; border: 1.5px solid rgba(255, 255, 255, .16); }
+.fi { height: 178px; }
+.fb { padding: 18px 24px 22px; }
+.ft { font-size: 33px; line-height: 1.05; }
+.fd { font-size: 24px; }
+.fn { width: 46px; height: 46px; font: 700 26px/46px var(--display); }
+.fkick { background: #1366c2; }
+.ftitle { font-size: 92px; line-height: 1; font-weight: 800; }
+.fshade { background: linear-gradient(180deg, rgba(8, 9, 11, 0) 50%, rgba(8, 9, 11, .82) 100%); }
+.fchips .chip { background: rgba(8, 9, 11, .55); }
+
+/* Restoration stages (four tall photos) and the project wall */
+.sgrid.tall { grid-template-columns: repeat(4, 392px); gap: 26px; margin-top: 32px; }
+.sgrid.tall .step { height: 516px; }
+.step { height: 262px; }
+.step .st { padding: 44px 16px 14px; font-size: 23px; background: linear-gradient(transparent, rgba(8, 9, 11, .55) 45%, rgba(8, 9, 11, .92)); }
+.sgrid.tall .step .st { font-size: 28px; padding-bottom: 18px; }
+.step .sn { font: 700 28px/1 var(--display); padding: 9px 12px; }
+
+/* Before / after */
+.ba { height: 524px; }
+.tgb { background: rgba(8, 9, 11, .85); }
+.tga { background: #1366c2; }
+.bl { font-size: 31px; }
+
+/* Stats, over a dimmed photo of the shop floor */
+.scene.stats::before { content: ""; position: absolute; inset: 0; filter: saturate(.6);
+  background: linear-gradient(180deg, rgba(9, 11, 15, .78) 0%, rgba(9, 12, 18, .82) 32%, rgba(9, 14, 24, .6) 62%, rgba(9, 11, 15, .9) 100%), url("shop-floor.jpg") 50% 50% / cover; }
+.scene.stats > * { position: relative; }
+.tile { background: rgba(20, 22, 27, .93); border: 1.5px solid rgba(255, 255, 255, .16); border-top: 10px solid #1366c2; padding: 44px 26px; }
+.stats .tile .tv, .tile .tv { font-size: 104px; font-weight: 800; }
+.tile.best .tv { color: #fff; }
+.stats .tile .tn { font-size: 33px; }
+.stats .tile .ts { font-size: 27px; }
+.stats .note { font-size: 32px; color: #fff; margin-top: 40px; }
+
+/* Contact card: logo beside the name, address and hours; the phone number as the site's blue call button */
+.contact { background: #17191d; border: 1.5px solid rgba(255, 255, 255, .16); display: grid; grid-template-columns: auto 1fr; column-gap: 30px; align-content: center; padding: 36px 42px; }
+.clogo { grid-row: 1 / span 3; height: 196px; margin: 0; border-radius: 20px; border: 3px solid rgba(255, 255, 255, .85); }
+.contact .cname { grid-column: 2; grid-row: 1; font-size: 50px; line-height: 1.05; align-self: end; }
+.contact .cline { grid-column: 2; font-size: 29px; margin-top: 8px; line-height: 1.2; }
+.contact .phone + .cline { grid-row: 2; }
+.contact .cline + .cline { grid-row: 3; align-self: start; }
+.phone, .url { grid-column: 1 / -1; text-align: center; white-space: nowrap; }
+.phone { grid-row: 4; font: 800 86px/1.15 var(--display); letter-spacing: -.01em; color: #fff; background: linear-gradient(90deg, #1366c2, #004a91); border-radius: 26px; margin-top: 26px; padding: 12px 20px; }
+.url { grid-row: 5; font-size: 38px; color: #004a91; background: #fff; border-radius: 20px; margin-top: 16px; padding: 12px 22px; }
+.tip { font-size: 29px; }
+
+/* Reel */
+.reel .stage::before { width: 560px; height: 520px; }
+.reel .stage::after { width: 520px; height: 640px; }
+.reel .h2 { font-size: 78px; }
+.reel .stamp { font-size: 50px; padding: 18px 32px; }
+.reel .stamp img { height: 58px; }
+.reel .winner .wname { font-size: 100px; }
+.reel .where { font-size: 38px; }
+.reel .points li, .reel .points li:first-child { font-size: 44px; }
+.reel .winner .photo { height: 800px; }
+.reel .ftitle { font-size: 88px; }
+.reel .fkick { font-size: 30px; padding: 13px 22px; }
+.reel .fchips .chip { font-size: 30px; }
+.reel .ftag { bottom: 46px; }
+.reel .fgrid { gap: 22px; }
+.reel .fi { height: 232px; }
+.reel .ft { font-size: 40px; }
+.reel .fd { font-size: 30px; }
+.reel .fn { width: 56px; height: 56px; font-size: 30px; line-height: 56px; }
+.reel .contact { text-align: left; padding: 40px 38px; column-gap: 32px; }
+.reel .clogo { height: 236px; margin: 0; }
+.reel .contact .cname { font-size: 62px; }
+.reel .contact .cline { font-size: 38px; }
+.reel .phone { font-size: 102px; margin-top: 32px; }
+.reel .url { font-size: 48px; }
+.reel .tip { font-size: 38px; }

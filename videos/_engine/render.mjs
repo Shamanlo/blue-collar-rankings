@@ -66,29 +66,31 @@ const pinSvg = engineAsset("pin.svg");
 const photo = (s, dir = "left", d = 0.1, extra = "") => (extra += s.photoTag ? `<span class="phototag">${esc(s.photoTag)}</span>` : "", s.clip) ? `<div ${a(`${dir} photo`, d)}>${clipEl(s.clip, ` style="object-position:${s.imgPos || "50% 50%"}"`)}${extra}</div>` :
   `<div ${a(`${dir} photo`, d)}><img class="kb" src="${img(s.image)}" style="object-position:${s.imgPos || "50% 50%"}${s.zoomFrom ? `;transform-origin:${s.zoomFrom}` : ""}${s.fit ? `;object-fit:contain;background:${s.fit}` : ""}">${extra}</div>`;
 
-// Video clips: "clip": "file.mp4" or {"file", "from", "to", "rate", "hold"} (file in the assets folder).
+// Video clips: "clip": "file.mp4" or {"file", "from", "to", "rate", "hold", "fps"} (file in the assets folder).
 // Frames are extracted once to out/clips/ and swapped per rendered frame, so footage plays in sync.
-const CLIP_FPS = 15;
+const CLIP_FPS = 15; // "fps": 30 gives smoother motion
 const clipCache = {};
 function clipFrames(c) {
   const spec = typeof c === "string" ? { file: c } : c;
-  const key = [spec.file.replace(/\.[^.]+$/, ""), spec.from || 0, spec.to || "end", format].join("_").replace(/[^\w.-]/g, "");
+  const fps = spec.fps || CLIP_FPS;
+  const key = [spec.file.replace(/\.[^.]+$/, ""), spec.from || 0, spec.to || "end", format, ...(spec.fps ? [`${fps}fps`] : [])].join("_").replace(/[^\w.-]/g, "");
   if (clipCache[key]) return { ...spec, ...clipCache[key] };
   const dir = path.join(OUT, "clips", key);
   if (!existsSync(path.join(dir, "f00001.jpg"))) {
     mkdirSync(dir, { recursive: true });
-    const scale = format === "reel" ? "scale=-2:1440" : "scale=1920:-2";
+    // At 30 fps the clip is prepared for its panel, so keep its own size (never upscale).
+    const scale = spec.fps ? "scale='min(1920,iw)':-2" : format === "reel" ? "scale=-2:1440" : "scale=1920:-2";
     const r = spawnSync("ffmpeg", ["-loglevel", "error", "-y", ...(spec.from ? ["-ss", String(spec.from)] : []), "-i", path.join(ASSETS, spec.file),
-      ...(spec.to ? ["-t", String(spec.to - (spec.from || 0))] : []), "-an", "-vf", `fps=${CLIP_FPS},${scale}`, "-q:v", "3", path.join(dir, "f%05d.jpg")], { stdio: "inherit" });
+      ...(spec.to ? ["-t", String(spec.to - (spec.from || 0))] : []), "-an", "-vf", `fps=${fps},${scale}`, "-q:v", "3", path.join(dir, "f%05d.jpg")], { stdio: "inherit" });
     if (r.status) throw new Error("clip extract failed: " + spec.file);
   }
   const n = readdirSync(dir).filter((f) => f.endsWith(".jpg")).length;
-  clipCache[key] = { dir: rel(dir), n };
+  clipCache[key] = { dir: rel(dir), n, fps };
   return { ...spec, ...clipCache[key] };
 }
 const clipEl = (c, extra = "") => {
   const k = clipFrames(c);
-  return `<img class="seq" data-dir="${k.dir}" data-n="${k.n}" data-fps="${CLIP_FPS}" data-rate="${k.rate || 1}" data-hold="${k.hold ? 1 : 0}"${k.sync ? ` data-sync="${esc(JSON.stringify(k.sync))}"` : ""} src="${k.dir}/f00001.jpg"${extra}>`;
+  return `<img class="seq" data-dir="${k.dir}" data-n="${k.n}" data-fps="${k.fps}" data-rate="${k.rate || 1}" data-hold="${k.hold ? 1 : 0}"${k.sync ? ` data-sync="${esc(JSON.stringify(k.sync))}"` : ""} src="${k.dir}/f00001.jpg"${extra}>`;
 };
 
 const ic = (d) => `<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -235,18 +237,20 @@ const build = {
 
   factors: (s) => `
     <div ${a("up h2", 0.1)}>${esc(s.title)}</div>
+    ${s.sub ? `<div ${a("up subline", 0.3)}>${esc(s.sub)}</div>` : ""}
     <div class="fgrid"${s.cols ? ` style="grid-template-columns:repeat(${s.cols},1fr)"` : ""}>${s.cards.map((c, i) => `
-      <div class="a pop fcard"${cueAttr(c.cue)} style="--d:${0.6 + i * 0.4}">
+      <div class="a pop fcard"${cueAttr(c.cue)} style="--d:${c.focus ? 0.35 + i * 0.1 : 0.6 + i * 0.4}">
         <div class="fi">${c.image ? `<img src="${img(c.image)}" style="object-position:${c.imgPos || "50% 50%"}">` : `<div class="fic">${icons[c.icon] || ""}</div>`}<span class="fn">${i + 1}</span></div>
-        <div class="fb"><div class="ft">${esc(c.name)}</div><div class="fd">${esc(c.desc)}</div></div>
+        <div class="fb"><div class="ft">${esc(c.name)}</div><div class="fd">${esc(c.desc)}</div></div>${c.focus ? `<i class="a fadeout dim"${cueAttr(c.focus)} style="--d:2"></i>` : ""}
       </div>`).join("")}</div>`,
 
+  // Step or factors cards with "focus" (instead of "cue") all show at once, dimmed, and light up on that word.
   steps: (s) => `
     <div ${a("up h2", 0.1)}>${esc(s.title)}</div>
     ${s.sub ? `<div ${a("up subline", 0.3)}>${esc(s.sub)}</div>` : ""}
     <div class="sgrid${s.tall ? " tall" : ""}">${s.steps.map((st, i) => `
-      <div class="a pop step"${cueAttr(st.cue)} style="--d:${0.6 + i * 0.3}">
-        <img src="${img(st.image)}" style="object-position:${st.imgPos || "50% 50%"}">${s.plain ? "" : `<span class="sn">${String(i + 1).padStart(2, "0")}</span>`}${st.name ? `<span class="st">${esc(st.name)}</span>` : ""}</div>`).join("")}</div>`,
+      <div class="a pop step"${cueAttr(st.cue)} style="--d:${st.focus ? 0.35 + i * 0.07 : 0.6 + i * 0.3}">
+        <img src="${img(st.image)}" style="object-position:${st.imgPos || "50% 50%"}">${st.focus ? `<i class="a fadeout dim"${cueAttr(st.focus)} style="--d:2"></i>` : ""}${s.plain ? "" : `<span class="sn">${String(i + 1).padStart(2, "0")}</span>`}${st.name ? `<span class="st">${esc(st.name)}</span>` : ""}</div>`).join("")}</div>`,
 
   // An AI-assistant chat: the customer's question, the answer, and who it names.
   chat: (s) => `
@@ -295,7 +299,7 @@ const build = {
       <div ${a("pop stamp", 0.2)}><img src="${pinSvg}">${esc(s.stamp || "Best option")}</div>
       <div class="a up wname" data-cue="${esc(s.nameCue || firstWord(s.name))}" style="--d:1">${esc(s.name)}</div>
       <div class="a up where" data-cue="${esc(s.nameCue || firstWord(s.name))}" style="--d:1.2">${esc(s.where)}</div>
-      <ul class="points">${s.points.map((p, i) => `<li class="a left" data-at="${0.3 + (i * 0.6) / s.points.length}" style="--d:2"><i></i>${esc(p)}</li>`).join("")}</ul>
+      <ul class="points">${s.points.map((p, i) => `<li class="a left"${cueAttr(p.cue)} data-at="${p.cue ? "" : 0.3 + (i * 0.6) / s.points.length}" style="--d:2"><i></i>${esc(p.t || p)}</li>`).join("")}</ul>
     </div>
     ${photo(s, "right", 0.3, s.logo ? `<div class="a up ivologo" style="--d:1.2;background:${s.logoBg || "#111"}"><img src="${img(s.logo)}"></div>` : "")}`,
 
@@ -384,8 +388,10 @@ const build = {
 
   // Real job footage in a big rounded panel, with a lower-third title. "side": a vertical
   // clip next to a title and cue-timed bullets (landscape only; the reel shows just the clip).
+  // "panelWidth" (px) widens that side panel, e.g. for cars or rooms.
   footage: (s) => {
-    const panel = `<div class="fwrap a fade${s.side ? " vert" : ""}" style="--d:0">${clipEl(s.clip, ` style="object-position:${s.imgPos || "50% 50%"}"`)}
+    const wide = s.side && s.panelWidth && format === "landscape" ? `;width:${s.panelWidth}px` : "";
+    const panel = `<div class="fwrap a fade${s.side ? " vert" : ""}" style="--d:0${wide}">${clipEl(s.clip, ` style="object-position:${s.imgPos || "50% 50%"}"`)}
       ${s.title && !(s.side && format === "landscape") ? `<div class="fshade"></div><div class="ftag">
         ${s.kicker ? `<div class="a up fkick" style="--d:.3">${esc(s.kicker)}</div>` : ""}
         <div class="a up ftitle" style="--d:.5">${esc(s.title)}</div>

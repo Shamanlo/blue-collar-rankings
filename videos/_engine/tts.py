@@ -51,11 +51,11 @@ async def speak(text, voice, rate, mp3, tries=8):
             return saved["words"]
     for i in range(tries):
         try:
-            words = await _speak(text, voice, rate, mp3)
+            words = await asyncio.wait_for(_speak(text, voice, rate, mp3), 45)  # a stalled connection retries
             cache.write_text(json.dumps({"key": key, "words": words}))
             return words
         except Exception as e:
-            print(f"  retry {i + 1}: {e}")
+            print(f"  retry {i + 1}: {e or type(e).__name__}", flush=True)
             await asyncio.sleep(3 * (i + 1))
     raise RuntimeError(f"TTS failed: {text[:40]}")
 
@@ -199,6 +199,14 @@ async def main(formats):
     spec = json.loads((HERE / "script.json").read_text())
     (OUT / "vo").mkdir(parents=True, exist_ok=True)
     timings = json.loads((OUT / "timings.json").read_text()) if (OUT / "timings.json").exists() else {}
+    if spec.get("tts") != "gemini":  # record up to four new lines at once; the loop below reads them from the cache
+        gate = asyncio.Semaphore(4)
+
+        async def record(s):
+            async with gate:
+                await speak(s["say"], spec["voice"], spec["rate"], OUT / "vo" / f"{s['id']}.mp3")
+
+        await asyncio.gather(*(record(s) for fmt in formats for s in spec[fmt] if not s.get("soundbite")))
     for fmt in formats:
         t = 0.0
         scenes = []

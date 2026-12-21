@@ -30,7 +30,7 @@ python3 _engine/srt.py $P                  # YouTube captions -> out/$P.srt, out
 ```
 
 `node _engine/render.mjs $P landscape --still 12,40` writes preview frames at those times.
-`tts.py` caches each scene's take, so only edited lines are re-recorded.
+`tts.py` caches each scene's take, so only edited lines are re-recorded (up to four new lines at once).
 
 ## Scene kinds
 
@@ -47,9 +47,16 @@ bar when the bar is wide enough to hold it.
 Video footage: any scene with a photo can take `"clip"` instead of `"image"`: a file name in the
 assets folder, or `{"file", "from", "to", "rate", "hold"}`. Frames are extracted once to
 `out/clips/` and stepped in sync with the render; `hold` freezes the last frame instead of looping, and `"sync": [[sceneTime, clipTime], ...]` lines clip moments up with the narration.
+Clips play at 15 frames a second; `"fps": 30` is smoother (use it for camera moves) and keeps the clip at its own size, so export the file at its panel's size.
 The `footage` kind shows a clip in a big rounded panel with `kicker`, `title` and `chips` as a
-lower third; with `"side": true` it shows a vertical clip beside a title and cue-timed `bullets`.
+lower third; with `"side": true` it shows a vertical clip beside a title and cue-timed `bullets`
+(`"panelWidth": 900` makes that panel wider in landscape, e.g. for cars or rooms).
 `steps` takes `"tall": true` for three large portrait photos.
+
+Lighting up cards: `steps` or `factors` cards with `"focus": "word"` instead of `"cue"` all appear in the first second,
+dimmed, and each lights up on its word, so a long list never leaves half the frame empty. `factors` also takes a `sub` line,
+and `winner` `points` can be `{"t": "text", "cue": "word"}` to appear on a word
+(see `epic-auto-creations-spotlight-2026/script.json`).
 
 On-camera soundbites: a scene with `"soundbite": {"file", "from", "to"}` plays that stretch of the
 clip's own audio instead of a voiceover (Whisper times its captions; the scene's `say` gives their wording). Start the scene's `clip` about
@@ -89,6 +96,14 @@ Check colors (whatever the business theme) slams onto the photo on that word. Se
 `tag` to "Vibe Check Passed" too (`tagPx` shrinks the landscape tag if it pushes the year onto its own line).
 YouTube titles follow the channel format "Business Spotlight: <Business> | Local Vibe Check #<city>"
 (add " #shorts" for the reel).
+
+Business spotlight thumbnails: `"layout": "passed"` in `"thumbs"` gives the navy panel with the "Vibe check: PASSED" badge,
+teal and orange stripes, and the business's logo, place, name and one-line tagline beside a full-height photo (YouTube
+and reel cover). Fields: `image`, `logo`, `logoBg`, `place` (one or two lines), `name`, `tagline`; optional
+`landscapeImage` (or a list of two photos to stack), `landscapePos`, `reelPos`, `photoX`, and `namePx`, `taglinePx`,
+`reelNamePx`, `reelTaglinePx` when a long name needs to be smaller. `"alts": [{"id": "lamborghini", ...}]` renders extra
+YouTube options as `out/thumbnail-youtube-alt-<id>.jpg`, each overriding any of those fields
+(see `epic-auto-creations-spotlight-2026/script.json`).
 
 Brand themes: `"theme": "theme.css"` in script.json loads that file from the assets folder after
 the engine's styles, so a business spotlight can use the business's own colors, fonts and accents

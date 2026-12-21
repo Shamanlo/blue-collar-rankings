@@ -31,7 +31,10 @@ def punctuate(words, say):
     return out
 
 
-MAX_CHARS, MAX_SECS = 42, 3.2
+MAX_CHARS, MAX_SECS = 42, 4.0
+# A line shouldn't end on these words (or a number), and reads well when the next one starts with a link word.
+HANGING = set("a an the and or of in on at to for from by with his her their its is are was this these custom more".split())
+LINKS = set("and or but who that which from with in on for to like into when where while".split())
 
 
 def stamp(t):
@@ -42,28 +45,46 @@ def stamp(t):
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
+def breaks(words, end):
+    """Pick the line breaks for one scene: sentences first, then commas, then before a link word."""
+    done = lambda w: w.endswith((".", "?", "!")) and not re.fullmatch(r"([A-Za-z]\.)+", w)  # "U.S." isn't an ending
+    n = len(words)
+    best = [(0.0, 0)] + [(float("inf"), 0)] * n
+    for a in range(n):
+        for b in range(a + 1, n + 1):
+            text = " ".join(w for _, w in words[a:b])
+            if b - a > 1 and (done(words[b - 2][1]) or len(text) > MAX_CHARS):
+                break
+            last, nxt = words[b - 1][1], words[b][1] if b < n else ""
+            stop = not nxt or done(last)
+            secs = (words[b][0] if nxt else min(end, words[-1][0] + 0.6)) - words[a][0]
+            cost = 1 + 3 * max(0, secs - MAX_SECS)
+            if not stop:
+                cost += 0.2 if last.endswith((",", ":")) else 0.6 if norm(nxt) in LINKS else 1
+                cost += 0.8 * (norm(last) in HANGING or norm(last).isdigit()) + 0.3 * nxt.endswith(",")
+            if not (stop and (a == 0 or done(words[a - 1][1]))):  # part of a longer sentence: avoid very short lines
+                cost += max(0, 18 - len(text)) / 6
+            if best[a][0] + cost < best[b][0]:
+                best[b] = (best[a][0] + cost, a)
+    cuts = [n]
+    while cuts[-1] > 0:
+        cuts.append(best[cuts[-1]][1])
+    return cuts[::-1]
+
+
 def cues(scenes, fmt):
     say = {x["id"]: x["say"] for x in SPEC[fmt]}
     out = []
     for sc in scenes:
         words = [(sc["start"] + t, w) for t, w in punctuate(sc["words"], say.get(sc["id"], "")) if w.strip()]
-        end_of_scene = sc["start"] + sc["dur"]
-        line, t0 = [], None
-        for i, (t, w) in enumerate(words):
-            if t0 is None:
-                t0 = t
-            line.append(w)
-            nxt = words[i + 1][0] if i + 1 < len(words) else None
-            text = " ".join(line)
-            brk = (nxt is None or len(text) + len(words[i + 1][1]) + 1 > MAX_CHARS
-                   or nxt - t0 > MAX_SECS or w.endswith((".", "?", "!")) or (w.endswith((",", ":")) and len(text) > 24))
-            if brk:
-                end = min(nxt if nxt is not None else end_of_scene - 0.3, t0 + 4.5)
-                end = max(end, t0 + 0.6)
-                if nxt is not None:
-                    end = min(end, nxt)  # never overlap the next cue
-                out.append((t0, end, text))
-                line, t0 = [], None
+        end_of_scene = sc["start"] + sc["dur"] - 0.3
+        cuts = breaks(words, end_of_scene)
+        for a, b in zip(cuts, cuts[1:]):
+            t0, nxt = words[a][0], words[b][0] if b < len(words) else None
+            end = max(min(nxt if nxt is not None else end_of_scene, t0 + 4.5), t0 + 0.6)
+            if nxt is not None:
+                end = min(end, nxt)  # never overlap the next cue
+            out.append((t0, end, " ".join(w for _, w in words[a:b])))
     return out
 
 

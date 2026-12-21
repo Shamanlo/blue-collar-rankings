@@ -1,0 +1,581 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+6%",
+ "theme": "theme.css",
+ "header": "Marion, IA · Local Business Spotlight · 2026",
+ "source": "Details, photos & build video: epicautocreations.com. Laser clip: Epic Auto Creations on Facebook.",
+ "sourceKinds": [
+  "stats"
+ ],
+ "landscape": [
+  {
+   "id": "hook",
+   "kind": "title",
+   "label": "Local Business Spotlight",
+   "clip": {
+    "file": "hero.mp4",
+    "fps": 30
+   },
+   "kicker": "Local business spotlight · Marion, IA",
+   "title": [
+    "Epic Auto",
+    "Creations"
+   ],
+   "year": "Since 2020",
+   "chips": [
+    "Full restorations",
+    "Custom body & paint",
+    "Classic & custom service"
+   ],
+   "say": "Local business spotlight: Epic Auto Creations in Marion, Iowa. Full restorations, custom body and paint, and classic car service, all under one roof."
+  },
+  {
+   "id": "owner",
+   "kind": "winner",
+   "label": "Meet the Owner",
+   "clip": {
+    "file": "craig.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "stamp": "Meet the owner",
+   "name": "Craig Johnson",
+   "nameCue": "Craig",
+   "where": "Owner & founder · Epic Auto Creations",
+   "points": [
+    {
+     "t": "Kirkwood Automotive Program graduate",
+     "cue": "studied"
+    },
+    {
+     "t": "25 years in local collision centers",
+     "cue": "25"
+    },
+    {
+     "t": "National awards for his custom builds",
+     "cue": "national"
+    },
+    {
+     "t": "Opened his own shop in 2020",
+     "cue": "in 2020"
+    }
+   ],
+   "say": "Meet the owner, Craig Johnson. He grew up in his dad's shop, studied automotive at Kirkwood, and spent 25 years in local collision centers, perfecting classic and custom cars on nights and weekends. His custom creations have earned numerous national awards. In 2020, he opened Epic Auto Creations."
+  },
+  {
+   "id": "crew",
+   "kind": "footage",
+   "label": "The Crew",
+   "side": true,
+   "panelWidth": 860,
+   "clip": {
+    "file": "shop-tour.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "kicker": "On the shop floor",
+   "title": "The crew",
+   "bullets": [
+    {
+     "t": "Brad Johnson · U.S. Army veteran & parts hunter",
+     "cue": "Brad"
+    },
+    {
+     "t": "Noah Porter · Paint work",
+     "cue": "Noah"
+    },
+    {
+     "t": "Mary Johnson · Books & office",
+     "cue": "Mary"
+    }
+   ],
+   "say": "He's got a great crew, too. Brad Johnson, a U.S. Army veteran who ran his own custom car shop, tracks down the hard-to-find parts. Noah Porter chases that flawless paint finish. And Mary Johnson keeps the books and the office running smoothly."
+  },
+  {
+   "id": "stages",
+   "kind": "steps",
+   "label": "Full Restoration",
+   "tall": true,
+   "title": "Full restoration",
+   "sub": "Service 1 · 1958 Chevy El Camino",
+   "steps": [
+    {
+     "image": "el-camino-1-shell.jpg",
+     "name": "Stripped shell",
+     "focus": "bare"
+    },
+    {
+     "image": "el-camino-2-primer.jpg",
+     "name": "In primer",
+     "focus": "primed"
+    },
+    {
+     "image": "el-camino-3-paint.jpg",
+     "name": "Custom blue paint",
+     "focus": "painted"
+    },
+    {
+     "image": "el-camino-4-trim.jpg",
+     "name": "Paint & trim",
+     "focus": "dressed"
+    }
+   ],
+   "say": "First up, full restorations. This 1958 Chevy El Camino was taken down to a bare shell, primed, painted a custom blue, and dressed back up in its trim."
+  },
+  {
+   "id": "reveal",
+   "kind": "footage",
+   "label": "Full Restoration",
+   "side": true,
+   "panelWidth": 900,
+   "clip": {
+    "file": "el-camino.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "imgPos": "50% 50%",
+   "kicker": "1958 Chevy El Camino",
+   "title": "From frame to finish",
+   "bullets": [
+    {
+     "t": "Complete teardown",
+     "cue": "teardown"
+    },
+    {
+     "t": "Frame & metal repair",
+     "cue": "frame"
+    },
+    {
+     "t": "Body & paint",
+     "cue": "body"
+    },
+    {
+     "t": "Suspension & drivetrain",
+     "cue": "suspension"
+    },
+    {
+     "t": "Wiring & final assembly",
+     "cue": "wiring"
+    }
+   ],
+   "say": "And here it is with the paint and trim on. A full restoration covers the teardown, frame and metal repair, body and paint, suspension and drivetrain, wiring, and final assembly."
+  },
+  {
+   "id": "bodypaint",
+   "kind": "footage",
+   "label": "Custom Body & Paint",
+   "side": true,
+   "panelWidth": 900,
+   "clip": {
+    "file": "laser-rust.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "imgPos": "50% 50%",
+   "kicker": "Service 2",
+   "title": "Custom body & paint",
+   "bullets": [
+    {
+     "t": "Laser rust removal",
+     "cue": "laser"
+    },
+    {
+     "t": "Metal fabrication",
+     "cue": "fabricate"
+    },
+    {
+     "t": "Panel replacement & alignment",
+     "cue": "replace"
+    },
+    {
+     "t": "Color changes & custom paint",
+     "cue": "color"
+    }
+   ],
+   "say": "Next, custom body and paint. And yes, that's a laser, taking rust off bare metal. They also fabricate metal, replace and align panels, and handle color changes and custom paint."
+  },
+  {
+   "id": "beforeafter",
+   "kind": "beforeafter",
+   "label": "Before & After",
+   "title": "Before & after",
+   "pairs": [
+    {
+     "before": "cobra-before.jpg",
+     "after": "cobra-after.jpg",
+     "label": "Vintage AC Cobra",
+     "cue": "road"
+    },
+    {
+     "before": "trans-am-before.jpg",
+     "after": "trans-am-after.jpg",
+     "label": "Pontiac Trans Am",
+     "cue": "looking"
+    }
+   ],
+   "say": "This AC Cobra went from the paint booth to road ready. And this Pontiac Trans Am went from the lift to looking like this."
+  },
+  {
+   "id": "mechanical",
+   "kind": "factors",
+   "label": "Classic & Custom Service",
+   "cols": 3,
+   "title": "Classic & custom service",
+   "sub": "Service 3 · Mechanical & performance work",
+   "cards": [
+    {
+     "name": "Engines",
+     "desc": "Rebuilds, swaps & crate engines",
+     "image": "svc-engine.jpg",
+     "focus": "engine"
+    },
+    {
+     "name": "Transmissions",
+     "desc": "Rebuilds & upgrades",
+     "image": "svc-transmission.jpg",
+     "focus": "transmission"
+    },
+    {
+     "name": "Suspension & brakes",
+     "desc": "Upgrades, air ride & custom setups",
+     "image": "svc-suspension.jpg",
+     "focus": "suspension"
+    },
+    {
+     "name": "Fuel systems",
+     "desc": "Restoration & fuel injection",
+     "image": "svc-fuel.jpg",
+     "focus": "fuel"
+    },
+    {
+     "name": "Wiring & A/C",
+     "desc": "Complete wiring & A/C installs",
+     "image": "svc-wiring.jpg",
+     "focus": "wiring"
+    },
+    {
+     "name": "Custom exhaust",
+     "desc": "Exhaust systems & headers",
+     "image": "svc-exhaust.jpg",
+     "focus": "exhaust"
+    }
+   ],
+   "say": "And classic and custom service: engine rebuilds, swaps and crate engines, transmissions, suspension, brakes and air ride, fuel injection, wiring and air conditioning, and custom exhaust."
+  },
+  {
+   "id": "lamborghini",
+   "kind": "footage",
+   "label": "Exotics, Too",
+   "clip": {
+    "file": "lamborghini.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "kicker": "Exotics, too",
+   "title": "Lamborghini",
+   "say": "And it's not just classics. This Lamborghini came through the shop, and left looking like this.",
+   "hold": 1.5
+  },
+  {
+   "id": "projects",
+   "kind": "steps",
+   "label": "Their Projects",
+   "plain": true,
+   "title": "More from the shop",
+   "steps": [
+    {
+     "image": "wall-impala.jpg",
+     "name": "1964 Chevy Impala",
+     "focus": "1964"
+    },
+    {
+     "image": "wall-gto.jpg",
+     "name": "1967 Pontiac GTO",
+     "focus": "1967"
+    },
+    {
+     "image": "wall-mustang-1970.jpg",
+     "name": "1970 Mustang",
+     "focus": "1970"
+    },
+    {
+     "image": "wall-blazer.jpg",
+     "name": "1976 Chevy Blazer",
+     "focus": "1976"
+    },
+    {
+     "image": "wall-chevelle.jpg",
+     "name": "Chevy Chevelle",
+     "focus": "Chevelle"
+    },
+    {
+     "image": "wall-hot-rod.jpg",
+     "name": "Custom hot rod",
+     "focus": "flamed"
+    },
+    {
+     "image": "wall-trans-am.jpg",
+     "name": "Pontiac Trans Am",
+     "focus": "hot"
+    },
+    {
+     "image": "wall-mustang-1990.jpg",
+     "name": "1990 Mustang Convertible",
+     "focus": "rod"
+    },
+    {
+     "image": "wall-camaro.jpg",
+     "name": "1999 Chevy Camaro",
+     "focus": "in"
+    },
+    {
+     "image": "wall-firebird.jpg",
+     "name": "1973 Firebird · In progress",
+     "focus": "1973"
+    }
+   ],
+   "say": "There's plenty more, too: a 1964 Impala, a 1967 GTO, a 1970 Mustang, a 1976 Blazer, a Chevelle, a flamed hot rod, and in the shop right now, a 1973 Pontiac Firebird."
+  },
+  {
+   "id": "why",
+   "kind": "stats",
+   "label": "Why Epic",
+   "title": "Why car owners call Epic",
+   "tvPx": 92,
+   "tiles": [
+    {
+     "v": "30+",
+     "n": "Years of experience",
+     "s": "Classic, exotic & custom",
+     "cue": "30"
+    },
+    {
+     "v": "1-on-1",
+     "n": "Personal service",
+     "s": "On every build",
+     "cue": "one"
+    },
+    {
+     "v": "Licensed",
+     "n": "& insured",
+     "s": "Shop on 2nd St in Marion",
+     "cue": "licensed"
+    }
+   ],
+   "note": "Serving Marion · Cedar Rapids · Iowa City · Eastern Iowa",
+   "noteCue": "serving",
+   "say": "You get more than 30 years of specialized experience, one-on-one service on every build, and a shop that's licensed and insured, serving Marion, Cedar Rapids, Iowa City and all of Eastern Iowa."
+  },
+  {
+   "id": "cta",
+   "kind": "cta",
+   "label": "Call Epic Auto Creations",
+   "image": "trans-am-front.jpg",
+   "imgPos": "50% 50%",
+   "logo": "epic-logo.png",
+   "name": "Epic Auto Creations",
+   "phone": "(319) 360-2861",
+   "phoneCue": "(319)",
+   "address": "2nd St, Marion, Iowa",
+   "hours": "Mon–Fri 8 AM–5 PM",
+   "url": "epicautocreations.com",
+   "urlCue": "epicauto",
+   "tip": "Swing by the shop to see the current projects.",
+   "verdict": [
+    "Vibe check",
+    "Passed"
+   ],
+   "verdictCue": "pas",
+   "say": "Got a dream build in mind? Call (319) 360-2861, or visit EpicAutoCreations.com. Epic Auto Creations? Vibe check: passed."
+  }
+ ],
+ "reel": [
+  {
+   "id": "r-hook",
+   "kind": "footage",
+   "label": "Local Spotlight",
+   "clip": {
+    "file": "hero-vert.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "kicker": "Marion, Iowa",
+   "title": "Epic Auto Creations",
+   "chips": [
+    "Restorations",
+    "Body & paint",
+    "Custom service"
+   ],
+   "say": "If you love cars, you need to know this shop: Epic Auto Creations in Marion, Iowa."
+  },
+  {
+   "id": "r-owner",
+   "kind": "winner",
+   "label": "Meet the Owner",
+   "clip": {
+    "file": "craig.mp4",
+    "fps": 30,
+    "rate": 1.85,
+    "hold": true
+   },
+   "imgPos": "50% 0%",
+   "stamp": "Meet the owner",
+   "name": "Craig Johnson",
+   "nameCue": "Craig",
+   "where": "Owner & founder",
+   "points": [
+    {
+     "t": "25 years in collision centers",
+     "cue": "25"
+    },
+    {
+     "t": "National awards for his custom builds",
+     "cue": "national"
+    },
+    {
+     "t": "Opened his own shop in 2020",
+     "cue": "in 2020"
+    }
+   ],
+   "say": "Owner Craig Johnson spent 25 years in local collision centers and earned national awards for his custom cars. In 2020, he opened his own shop."
+  },
+  {
+   "id": "r-restoration",
+   "kind": "footage",
+   "label": "Full Restoration",
+   "side": true,
+   "clip": {
+    "file": "el-camino-vert.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "kicker": "Full restoration",
+   "title": "1958 El Camino",
+   "say": "They do full restorations, like this 1958 El Camino, from a bare shell to custom blue."
+  },
+  {
+   "id": "r-laser",
+   "kind": "footage",
+   "label": "Custom Body & Paint",
+   "side": true,
+   "clip": {
+    "file": "laser-rust-vert.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "kicker": "Custom body & paint",
+   "title": "Laser rust removal",
+   "say": "Custom body and paint. And yes, that's a laser, taking off rust."
+  },
+  {
+   "id": "r-mechanical",
+   "kind": "factors",
+   "label": "Classic & Custom Service",
+   "cols": 2,
+   "title": "Classic & custom service",
+   "cards": [
+    {
+     "name": "Engines",
+     "desc": "Rebuilds & engine swaps",
+     "image": "svc-engine.jpg",
+     "focus": "engine"
+    },
+    {
+     "name": "Transmissions",
+     "desc": "Rebuilds & upgrades",
+     "image": "svc-transmission.jpg",
+     "focus": "transmission"
+    },
+    {
+     "name": "Suspension",
+     "desc": "Brakes, air ride & more",
+     "image": "svc-suspension.jpg",
+     "focus": "suspension"
+    },
+    {
+     "name": "Fuel systems",
+     "desc": "Fuel injection conversions",
+     "image": "svc-fuel.jpg",
+     "focus": "fuel"
+    },
+    {
+     "name": "Wiring & A/C",
+     "desc": "Complete installs",
+     "image": "svc-wiring.jpg",
+     "focus": "wiring"
+    },
+    {
+     "name": "Exhaust",
+     "desc": "Custom systems & headers",
+     "image": "svc-exhaust.jpg",
+     "focus": "exhaust"
+    }
+   ],
+   "say": "Plus engine swaps, transmissions, suspension, fuel injection, wiring and custom exhaust."
+  },
+  {
+   "id": "r-lamborghini",
+   "kind": "footage",
+   "label": "Exotics, Too",
+   "side": true,
+   "clip": {
+    "file": "lamborghini-vert.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "kicker": "Exotics, too",
+   "title": "Lamborghini",
+   "say": "And they work on exotics, too, like this Lamborghini.",
+   "hold": 0.6
+  },
+  {
+   "id": "r-cta",
+   "kind": "cta",
+   "label": "Call Epic Auto Creations",
+   "image": "trans-am-front.jpg",
+   "imgPos": "50% 60%",
+   "logo": "epic-logo.png",
+   "name": "Epic Auto Creations",
+   "phone": "(319) 360-2861",
+   "phoneCue": "(319)",
+   "address": "2nd St, Marion, Iowa",
+   "hours": "Mon–Fri 8 AM–5 PM",
+   "url": "epicautocreations.com",
+   "urlCue": "vibe",
+   "tip": "Follow Local Vibe Check for more.",
+   "verdict": [
+    "Vibe check",
+    "Passed"
+   ],
+   "verdictCue": "pas",
+   "say": "Got a dream build? Call (319) 360-2861. Epic Auto Creations? Vibe check: passed."
+  }
+ ],
+ "thumbs": {
+  "layout": "passed",
+  "image": "craig-johnson.jpg",
+  "landscapePos": "0% 0%",
+  "reelPos": "0% 0%",
+  "logo": "epic-logo.png",
+  "logoBg": "#000",
+  "place": [
+   "Marion, Iowa",
+   "since 2020"
+  ],
+  "name": "Epic Auto Creations",
+  "tagline": "Custom Cars & Restoration",
+  "alts": [
+   {
+    "id": "lamborghini",
+    "landscapeImage": [
+     "lamborghini-front.jpg",
+     "lamborghini-rear.jpg"
+    ],
+    "landscapePos": [
+     "30% 88%",
+     "0% 50%"
+    ]
+   }
+  ]
+ }
+}
