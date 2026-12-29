@@ -1,0 +1,902 @@
+{
+ "voice": "en-US-AndrewNeural",
+ "rate": "+6%",
+ "header": "Los Angeles · 5 Best Toy Stores",
+ "music": "playful",
+ "captionFlow": "even",
+ "captionKeep": [
+  "toy store",
+  "toy stores",
+  "neighborhood toy shop",
+  "puzzle shop",
+  "gift wrapping",
+  "Toyz in the Box",
+  "grow up in"
+ ],
+ "theme": "theme.css",
+ "source": "Store details from the shops' own pages, MomsLA and the Palisadian-Post. Video: Palisades Village and Rick Caruso on Facebook.",
+ "sourceKinds": [
+  "map"
+ ],
+ "landscape": [
+  {
+   "id": "hook",
+   "kind": "title",
+   "label": "Los Angeles",
+   "kicker": "Local Vibe Check · Top 5",
+   "title": [
+    "5 Best",
+    {
+     "blocks": "TOY",
+     "after": "Stores"
+    }
+   ],
+   "titlePx": 146,
+   "year": "Los Angeles",
+   "chips": [
+    "Classic toys",
+    "Collectibles",
+    "Puzzles",
+    "Gifts"
+   ],
+   "clip": {
+    "file": "hook.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "tok": [
+    0.94,
+    1.1,
+    1.26
+   ],
+   "say": "Want a toy store that still feels like magic? Here are the five best in Los Angeles, counting down to a little shop that was lost in the Palisades Fire, and just came home."
+  },
+  {
+   "id": "n5",
+   "kind": "rank",
+   "n": 5,
+   "label": "#5 · Tom's Toys",
+   "tok": [
+    0.5,
+    0.74
+   ],
+   "photos": [
+    {
+     "image": "toms-beverly-hills.jpg",
+     "pos": "50% 35%"
+    },
+    {
+     "image": "toms-montrose.jpg",
+     "pos": "78% 50%",
+     "cue": "Montrose"
+    },
+    {
+     "image": "toms-gift-wrap.jpg",
+     "pos": "42% 50%",
+     "cue": "gift"
+    }
+   ],
+   "logo": "toms-logo.jpg",
+   "logoBg": "#0b25c5",
+   "name": "Tom's Toys",
+   "nameCue": "Tom's",
+   "where": "Beverly Hills & Montrose",
+   "points": [
+    {
+     "t": "Your neighborhood toy shop",
+     "cue": "neighborhood"
+    },
+    {
+     "t": "Toys for every age",
+     "cue": "every"
+    },
+    {
+     "t": "Free gift wrapping",
+     "cue": "gift"
+    }
+   ],
+   "address": [
+    "437 N Beverly Dr, Beverly Hills",
+    "2281 Honolulu Ave, Montrose"
+   ],
+   "addressAt": 0.45,
+   "say": "Number five: Tom's Toys, with shops in Beverly Hills and Montrose. They call themselves your neighborhood toy shop, with toys for every age, and gift wrapping is always free."
+  },
+  {
+   "id": "n4",
+   "kind": "rank",
+   "n": 4,
+   "label": "#4 · Puzzle Zoo",
+   "tok": [
+    0.5,
+    0.74
+   ],
+   "clip": {
+    "file": "puzzle.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "logo": "puzzle-zoo-logo.png",
+   "logoBg": "#fff",
+   "name": "Puzzle Zoo",
+   "nameCue": "Puzzle",
+   "where": "Third Street Promenade, Santa Monica",
+   "points": [
+    {
+     "t": "A Promenade favorite for 30+ years",
+     "cue": "30"
+    },
+    {
+     "t": "Puzzles, board games & LEGO",
+     "cue": "board"
+    },
+    {
+     "t": "Action figures & collectibles",
+     "cue": "action"
+    }
+   ],
+   "address": [
+    "1411 Third Street Promenade",
+    "(310) 393-9201"
+   ],
+   "addressAt": 0.35,
+   "say": "Number four: Puzzle Zoo, on the Third Street Promenade in Santa Monica. It started out as a puzzle shop more than 30 years ago. Today it's aisle after aisle of puzzles, board games, LEGO, action figures and collectibles."
+  },
+  {
+   "id": "n3",
+   "kind": "rank",
+   "n": 3,
+   "label": "#3 · Toyz in the Box",
+   "tok": [
+    0.5,
+    0.74
+   ],
+   "tiles": [
+    {
+     "image": "toyz-onepiece.jpg",
+     "name": "Trading cards",
+     "focus": "trading",
+     "fit": "#f1f1f3"
+    },
+    {
+     "image": "toyz-yamcha.jpg",
+     "name": "Anime figures",
+     "focus": "anime"
+    },
+    {
+     "image": "toyz-panther.jpg",
+     "name": "Marvel Legends",
+     "focus": "Marvel",
+     "pos": "70% 50%"
+    },
+    {
+     "image": "toyz-gundam.jpg",
+     "name": "Gundam",
+     "focus": "Gundam",
+     "pos": "52% 50%"
+    },
+    {
+     "image": "toyz-hotwheels.jpg",
+     "name": "Hot Wheels",
+     "focus": "Hot",
+     "fit": "#fff"
+    },
+    {
+     "image": "toyz-funko.jpg",
+     "name": "Funko Pop",
+     "focus": "Funko"
+    }
+   ],
+   "logo": "toyz-logo.png",
+   "logoBg": "#10131a",
+   "name": "Toyz in the Box",
+   "nameCue": "Toyz",
+   "namePx": 96,
+   "where": "East Los Angeles",
+   "points": [
+    {
+     "t": "For serious collectors, since 2013",
+     "cue": "collectors"
+    },
+    {
+     "t": "Pre-orders at toyzinthebox.com",
+     "cue": "Funko"
+    },
+    {
+     "t": "Open daily, noon to 6",
+     "cue": "tip"
+    }
+   ],
+   "address": [
+    "732 S Atlantic Blvd, alley entrance",
+    "(323) 530-0545"
+   ],
+   "addressCue": "entrance",
+   "say": "Number three: Toyz in the Box, in East L.A. This one's for the serious collectors: anime figures, Marvel Legends, Gundam, Hot Wheels, Funko Pops and trading cards. Quick tip: the entrance is in the alley."
+  },
+  {
+   "id": "n2",
+   "kind": "rank",
+   "n": 2,
+   "label": "#2 · Kip's Toyland",
+   "tok": [
+    0.5,
+    0.74
+   ],
+   "photos": [
+    {
+     "image": "kips-storefront.jpg",
+     "pos": "50% 20%"
+    },
+    {
+     "image": "kips-family.jpg",
+     "pos": "50% 28%",
+     "cue": "family"
+    },
+    {
+     "image": "kips-window.jpg",
+     "zoomFrom": "50% 80%",
+     "cue": "classic"
+    }
+   ],
+   "name": "Kip's Toyland",
+   "nameCue": "Kip's",
+   "where": "Original Farmers Market, Fairfax",
+   "points": [
+    {
+     "t": "LA's oldest toy store, since 1945",
+     "cue": "in 1945"
+    },
+    {
+     "t": "Three generations, one family",
+     "cue": "generations"
+    },
+    {
+     "t": "Classic toys, nothing that plugs in",
+     "cue": "classic"
+    }
+   ],
+   "address": [
+    "6333 W 3rd St, Stall 720",
+    "(323) 939-8334"
+   ],
+   "addressCue": "Farmers",
+   "say": "Number two: Kip's Toyland, the oldest toy store in Los Angeles. Irvin Kipper opened it in 1945, after coming home from World War Two. Three generations later, it's at the Original Farmers Market, still in the family, and still selling classic toys that don't plug in."
+  },
+  {
+   "id": "n1",
+   "kind": "rank",
+   "n": 1,
+   "label": "#1 · Our top pick",
+   "tok": [
+    0.5,
+    0.74
+   ],
+   "clips": [
+    {
+     "file": "pick-awning.mp4",
+     "fps": 30,
+     "hold": true
+    },
+    {
+     "file": "pick-mural.mp4",
+     "fps": 30,
+     "hold": true
+    }
+   ],
+   "logo": "loomeys-logo.png",
+   "logoBg": "#fff",
+   "name": "Loomey's Toys",
+   "nameCue": "Loomey's",
+   "where": "Pacific Palisades & Laguna Beach",
+   "points": [
+    {
+     "t": "Owned by Amanda Rastegar",
+     "cue": "Amanda"
+    },
+    {
+     "t": "Named for her kids' nicknames",
+     "cue": "kids"
+    },
+    {
+     "t": "Find them on the mural's treehouses",
+     "cue": "Look"
+    }
+   ],
+   "say": "And our number one pick: Loomey's Toys, in Pacific Palisades and Laguna Beach. Owner Amanda Rastegar named it after her kids' nicknames. Look for them on the treehouses in the mural."
+  },
+  {
+   "id": "story",
+   "kind": "footage",
+   "side": true,
+   "panelWidth": 700,
+   "label": "The comeback",
+   "kicker": "Loomey's Toys",
+   "title": "The comeback",
+   "clip": {
+    "file": "story.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "bullets": [
+    {
+     "b": "2022",
+     "t": "First shop opens in the Palisades",
+     "cue": "first"
+    },
+    {
+     "b": "Jan 2025",
+     "t": "Lost in the Palisades Fire",
+     "cue": "January"
+    },
+    {
+     "b": "Apr 2025",
+     "t": "Second store: Laguna Beach",
+     "cue": "second"
+    },
+    {
+     "b": "Nov 2026",
+     "t": "Home again, at Palisades Village",
+     "cue": "November"
+    }
+   ],
+   "say": "She opened the first shop in the Palisades in 2022. In January 2025, the Palisades Fire destroyed it. She kept going, and opened a second store in Laguna Beach that April. Then in November 2026, Loomey's came home, to Palisades Village."
+  },
+  {
+   "id": "bite",
+   "kind": "footage",
+   "side": true,
+   "panelWidth": 760,
+   "captions": false,
+   "label": "In their words",
+   "kicker": "In their words",
+   "title": "“A core childhood memory”",
+   "clip": {
+    "file": "bite.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "bullets": [
+    "Amanda Rastegar, owner of Loomey's Toys",
+    "With Rick Caruso, developer of Palisades Village"
+   ],
+   "soundbite": {
+    "file": "bite.mp4",
+    "from": 0.35,
+    "to": 9.9
+   },
+   "say": "Every town needs a great toy store. They do. It's a core childhood memory to have a toy store to grow up in, so we're excited to play that role. And it's just a happy place. It is. Always has been."
+  },
+  {
+   "id": "inside",
+   "kind": "panels",
+   "label": "Inside the new shop",
+   "title": "Small shop, packed to the ceiling",
+   "note": "386 sq ft",
+   "noteCue": "386",
+   "panels": [
+    {
+     "clip": {
+      "file": "in-plush.mp4",
+      "fps": 30,
+      "hold": false
+     },
+     "label": "Stuffed animals",
+     "cue": "stuffed"
+    },
+    {
+     "clip": {
+      "file": "in-mice.mp4",
+      "fps": 30,
+      "hold": false
+     },
+     "label": "Maileg mice",
+     "cue": "dollhouse"
+    },
+    {
+     "clip": {
+      "file": "in-books.mp4",
+      "fps": 30,
+      "hold": false
+     },
+     "label": "Books & craft kits",
+     "cue": "books"
+    },
+    {
+     "clip": {
+      "file": "in-needoh.mp4",
+      "fps": 30,
+      "hold": false
+     },
+     "label": "NeeDoh squishies",
+     "cue": "Needohs"
+    }
+   ],
+   "say": "The new shop is only 386 square feet, but it's packed to the ceiling: stuffed animals, tiny dollhouse mice, picture books, craft kits, and a whole display of Needohs, all around a storybook mural."
+  },
+  {
+   "id": "extras",
+   "kind": "steps",
+   "tall": true,
+   "plain": true,
+   "label": "The extras",
+   "title": "The little extras",
+   "note": "Newborn to age 12",
+   "noteCue": "newborns",
+   "steps": [
+    {
+     "image": "loomeys-gift-wrap.jpg",
+     "name": "Free gift wrapping",
+     "focus": "wrap"
+    },
+    {
+     "image": "loomeys-team.jpg",
+     "name": "Help picking the right gift",
+     "focus": "help"
+    },
+    {
+     "image": "loomeys-bag.jpg",
+     "name": "Curbside pickup",
+     "focus": "curb"
+    }
+   ],
+   "say": "They'll wrap your gift for free, help you pick the right one, or bring your order out to the curb. And there's something for every kid, from newborns to twelve-year-olds."
+  },
+  {
+   "id": "map",
+   "kind": "map",
+   "label": "All five stores",
+   "kicker": "Save this map",
+   "title": "LA's 5 best toy stores",
+   "bounds": [
+    [
+     33.955,
+     -118.625
+    ],
+    [
+     34.255,
+     -118.07
+    ]
+   ],
+   "coast": [
+    [
+     34.037,
+     -118.625
+    ],
+    [
+     34.0385,
+     -118.585
+    ],
+    [
+     34.0385,
+     -118.555
+    ],
+    [
+     34.03,
+     -118.527
+    ],
+    [
+     34.018,
+     -118.507
+    ],
+    [
+     34.008,
+     -118.497
+    ],
+    [
+     33.995,
+     -118.482
+    ],
+    [
+     33.978,
+     -118.467
+    ],
+    [
+     33.955,
+     -118.45
+    ]
+   ],
+   "oceanLabel": "Pacific Ocean",
+   "pins": [
+    {
+     "name": "#5 Tom's Toys",
+     "note": "Montrose",
+     "lat": 34.206,
+     "lon": -118.229,
+     "cue": "Tom's",
+     "side": "left"
+    },
+    {
+     "name": "#5 Tom's Toys",
+     "note": "Beverly Hills",
+     "lat": 34.07,
+     "lon": -118.405,
+     "cue": "Tom's",
+     "side": "up"
+    },
+    {
+     "name": "#4 Puzzle Zoo",
+     "note": "Santa Monica",
+     "lat": 34.0157,
+     "lon": -118.4965,
+     "cue": "Puzzle",
+     "side": "right"
+    },
+    {
+     "name": "#3 Toyz in the Box",
+     "note": "East LA",
+     "lat": 34.024,
+     "lon": -118.155,
+     "cue": "Toyz",
+     "side": "left"
+    },
+    {
+     "name": "#2 Kip's Toyland",
+     "note": "Farmers Market",
+     "lat": 34.072,
+     "lon": -118.36,
+     "cue": "Kip's",
+     "side": "right"
+    },
+    {
+     "name": "#1 Loomey's Toys",
+     "note": "Palisades Village",
+     "lat": 34.048,
+     "lon": -118.527,
+     "cue": "Loomey's",
+     "side": "up",
+     "kind": "home"
+    },
+    {
+     "name": "#1 Loomey's Toys",
+     "note": "Laguna Beach, Orange County ↓",
+     "lat": 33.986,
+     "lon": -118.085,
+     "cue": "Loomey's",
+     "side": "left",
+     "kind": "off"
+    }
+   ],
+   "say": "So here's the full list: Tom's Toys, Puzzle Zoo, Toyz in the Box, Kip's Toyland, and Loomey's. Save it for your next birthday party."
+  },
+  {
+   "id": "cta",
+   "kind": "cta",
+   "label": "Visit Loomey's Toys",
+   "clip": {
+    "file": "cta.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "logo": "loomeys-logo.png",
+   "name": "Loomey's Toys",
+   "places": [
+    {
+     "name": "Palisades Village",
+     "lines": [
+      "15275 W Sunset Blvd, Pacific Palisades",
+      "(424) 272-9999 · Open daily"
+     ],
+     "cue": "Palisades"
+    },
+    {
+     "name": "Laguna Beach",
+     "lines": [
+      "381 Forest Ave #100A",
+      "(949) 715-8180 · Closed Wednesdays"
+     ],
+     "cue": "Forest"
+    }
+   ],
+   "url": "loomeystoys.com",
+   "urlCue": "online",
+   "tip": "Follow @loomeystoys for what's new.",
+   "verdict": [
+    "Vibe check",
+    "Passed"
+   ],
+   "verdictCue": "pas",
+   "hold": 2,
+   "say": "Visit Loomey's at Palisades Village, or on Forest Avenue in Laguna Beach, and find them online at loomeystoys.com. Loomey's Toys? Vibe check: passed."
+  }
+ ],
+ "reel": [
+  {
+   "id": "r-hook",
+   "kind": "title",
+   "open": true,
+   "label": "Los Angeles",
+   "kicker": "Local Vibe Check · Top 5",
+   "title": [
+    "5 Best",
+    {
+     "blocks": "TOY",
+     "after": "Stores"
+    }
+   ],
+   "titlePx": 154,
+   "year": "Los Angeles",
+   "chips": [],
+   "clip": {
+    "file": "hook-reel.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "tok": [
+    0.94,
+    1.1,
+    1.26
+   ],
+   "say": "The five best toy stores in L.A. Number one was lost in the Palisades Fire, and just came back."
+  },
+  {
+   "id": "r-n5",
+   "kind": "rank",
+   "n": 5,
+   "label": "#5",
+   "tok": [
+    0.5,
+    0.74
+   ],
+   "photos": [
+    {
+     "image": "toms-beverly-hills.jpg",
+     "pos": "50% 35%"
+    },
+    {
+     "image": "toms-gift-wrap.jpg",
+     "pos": "42% 50%",
+     "cue": "gift"
+    }
+   ],
+   "name": "Tom's Toys",
+   "nameCue": "Tom's",
+   "where": "Beverly Hills & Montrose",
+   "points": [
+    {
+     "t": "Toys for every age",
+     "cue": "Beverly"
+    },
+    {
+     "t": "Free gift wrapping",
+     "cue": "gift"
+    }
+   ],
+   "say": "Number five: Tom's Toys, in Beverly Hills and Montrose, with free gift wrapping."
+  },
+  {
+   "id": "r-n4",
+   "kind": "rank",
+   "n": 4,
+   "label": "#4",
+   "tok": [
+    0.5,
+    0.74
+   ],
+   "clip": {
+    "file": "r-puzzle.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "name": "Puzzle Zoo",
+   "nameCue": "Puzzle",
+   "where": "Third Street Promenade, Santa Monica",
+   "points": [
+    {
+     "t": "30+ years of puzzles & games",
+     "cue": "puzzles"
+    },
+    {
+     "t": "LEGO, figures & collectibles",
+     "cue": "Santa"
+    }
+   ],
+   "say": "Four: Puzzle Zoo. 30 years of puzzles and games on the Santa Monica Promenade."
+  },
+  {
+   "id": "r-n3",
+   "kind": "rank",
+   "n": 3,
+   "label": "#3",
+   "tok": [
+    0.5,
+    0.74
+   ],
+   "tiles": [
+    {
+     "image": "toyz-onepiece.jpg",
+     "name": "Trading cards",
+     "fit": "#f1f1f3"
+    },
+    {
+     "image": "toyz-yamcha.jpg",
+     "name": "Anime figures"
+    },
+    {
+     "image": "toyz-panther.jpg",
+     "name": "Marvel Legends",
+     "pos": "70% 50%"
+    },
+    {
+     "image": "toyz-gundam.jpg",
+     "name": "Gundam",
+     "pos": "52% 50%"
+    },
+    {
+     "image": "toyz-hotwheels.jpg",
+     "name": "Hot Wheels",
+     "fit": "#fff"
+    },
+    {
+     "image": "toyz-funko.jpg",
+     "name": "Funko Pop"
+    }
+   ],
+   "name": "Toyz in the Box",
+   "nameCue": "Toyz",
+   "where": "East Los Angeles",
+   "points": [
+    {
+     "t": "For serious collectors",
+     "cue": "serious"
+    },
+    {
+     "t": "Enter from the alley",
+     "cue": "collectors"
+    }
+   ],
+   "say": "Three: Toyz in the Box, in East L.A., for the serious collectors."
+  },
+  {
+   "id": "r-n2",
+   "kind": "rank",
+   "n": 2,
+   "label": "#2",
+   "tok": [
+    0.5,
+    0.74
+   ],
+   "photos": [
+    {
+     "image": "kips-storefront.jpg",
+     "pos": "0% 20%",
+     "zoomFrom": "100% 30%"
+    }
+   ],
+   "name": "Kip's Toyland",
+   "nameCue": "Kip's",
+   "where": "Original Farmers Market",
+   "points": [
+    {
+     "t": "LA's oldest toy store",
+     "cue": "oldest"
+    },
+    {
+     "t": "Family-run since 1945",
+     "cue": "since"
+    }
+   ],
+   "say": "Two: Kip's Toyland at the Farmers Market. L.A.'s oldest toy store, open since 1945."
+  },
+  {
+   "id": "r-n1",
+   "kind": "footage",
+   "n": 1,
+   "tok": [
+    0.5,
+    0.74
+   ],
+   "label": "#1",
+   "kicker": "Our top pick",
+   "title": "Loomey's Toys",
+   "clip": {
+    "file": "r-pick.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "say": "And number one: Loomey's Toys, in Pacific Palisades."
+  },
+  {
+   "id": "r-story",
+   "kind": "footage",
+   "label": "The comeback",
+   "kicker": "The comeback",
+   "title": "Lost in the fire. Home again.",
+   "clip": {
+    "file": "r-story.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "say": "The fire destroyed their first shop. In November, they came home, to Palisades Village."
+  },
+  {
+   "id": "r-bite",
+   "kind": "footage",
+   "side": true,
+   "captions": false,
+   "label": "In their words",
+   "clip": {
+    "file": "r-bite.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "soundbite": {
+    "file": "r-bite.mp4",
+    "from": 0.35,
+    "to": 5.45
+   },
+   "say": "Every town needs a great toy store. They do. It's a core childhood memory to have a toy store to grow up in."
+  },
+  {
+   "id": "r-inside",
+   "kind": "footage",
+   "label": "Inside",
+   "kicker": "Inside the new shop",
+   "title": "Packed to the ceiling",
+   "clip": {
+    "file": "r-inside.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "say": "It's tiny, it's packed to the ceiling, and gift wrapping is free."
+  },
+  {
+   "id": "r-cta",
+   "kind": "cta",
+   "label": "Visit Loomey's Toys",
+   "clip": {
+    "file": "r-cta.mp4",
+    "fps": 30,
+    "hold": true
+   },
+   "name": "Loomey's Toys",
+   "places": [
+    {
+     "name": "Palisades Village",
+     "lines": [
+      "15275 W Sunset Blvd, Pacific Palisades",
+      "(424) 272-9999 · Open daily"
+     ],
+     "at": 0.35
+    },
+    {
+     "name": "Laguna Beach",
+     "lines": [
+      "381 Forest Ave #100A",
+      "(949) 715-8180 · Closed Wednesdays"
+     ],
+     "cue": "Laguna"
+    }
+   ],
+   "url": "loomeystoys.com",
+   "urlCue": "too",
+   "tip": "Follow Local Vibe Check for more.",
+   "verdict": [
+    "Vibe check",
+    "Passed"
+   ],
+   "verdictCue": "pas",
+   "hold": 2,
+   "say": "There's one in Laguna Beach, too. Loomey's Toys? Vibe check: passed."
+  }
+ ],
+ "thumbs": {
+  "layout": "list",
+  "image": "thumb-plush.jpg",
+  "reelImage": "thumb-plush-reel.jpg",
+  "title": [
+   "5 Best",
+   {
+    "blocks": "TOY"
+   },
+   "Stores"
+  ],
+  "tag": "Los Angeles",
+  "alts": [
+   {
+    "id": "storefront",
+    "image": "thumb-storefront.jpg"
+   }
+  ]
+ }
+}

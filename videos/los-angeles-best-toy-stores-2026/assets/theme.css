@@ -1,0 +1,18 @@
+/* Toy-store countdown: the channel's navy, teal and orange on a light sky-to-cream background, with a faint sprinkle of toy outlines around the edges. */
+.stage { background: radial-gradient(60% 70% at 0% 0%, #dff3fb 0%, rgba(223, 243, 251, 0) 70%),
+                      radial-gradient(55% 70% at 100% 100%, #ffe6c4 0%, rgba(255, 230, 196, 0) 70%),
+                      linear-gradient(120deg, #f2faff 0%, #fffaf0 55%, #fff3e2 100%); }
+.stage::before { content: ""; position: absolute; inset: 0; opacity: .26; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='620' viewBox='0 0 760 620'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='7'%3E%3Cg transform='translate(92 96) rotate(-12)' stroke='%2319b3b8'%3E%3Crect x='-40' y='-40' width='80' height='80' rx='13'/%3E%3Cpath d='M-15 19L0 -21L15 19M-10 6H10'/%3E%3C/g%3E%3Cg transform='translate(300 74) rotate(10)' stroke='%23ff8e0a'%3E%3Cpath d='M0 -42L12 -13L43 -10L20 10L27 40L0 24L-27 40L-20 10L-43 -10L-12 -13Z'/%3E%3C/g%3E%3Cg transform='translate(520 116) rotate(18)' stroke='%231f74e6'%3E%3Cpath d='M-36 -36H-11A15 15 0 1 1 11 -36H36V-11A15 15 0 1 1 36 11V36H-36V11A15 15 0 1 0 -36 -11Z'/%3E%3C/g%3E%3Cg transform='translate(690 262)' stroke='%23ff5a5a'%3E%3Ccircle r='41'/%3E%3Cpath d='M-39 -12C-12 0 12 0 39 -12M-39 13C-12 25 12 25 39 13'/%3E%3C/g%3E%3Cg transform='translate(120 318) rotate(-6)' stroke='%23ffb400'%3E%3Cpath d='M-50 20H-56V2Q-56 -10 -44 -10H-30L-15 -34H20L35 -10H44Q57 -10 57 3V20H41M-26 20H15'/%3E%3Ccircle cx='-38' cy='22' r='12'/%3E%3Ccircle cx='28' cy='22' r='12'/%3E%3C/g%3E%3Cg transform='translate(346 292) rotate(28)' stroke='%2319b3b8'%3E%3Cpath d='M0 -52C23 -31 25 0 17 29H-17C-25 0 -23 -31 0 -52Z'/%3E%3Ccircle cy='-11' r='8'/%3E%3Cpath d='M-19 8L-35 31L-17 29M19 8L35 31L17 29M-7 40L0 54L7 40'/%3E%3C/g%3E%3Cg transform='translate(560 372) rotate(-16)' stroke='%23ff8e0a'%3E%3Crect x='-40' y='-40' width='80' height='80' rx='13'/%3E%3Cpath d='M-12 20V-20H4Q15 -20 15 -10T4 -1H-12M4 -1Q18 -1 18 10T4 20H-12'/%3E%3C/g%3E%3Cg transform='translate(214 520) rotate(8)' stroke='%23ff5a5a'%3E%3Cpath d='M-44 -8H44L10 34H-10ZM0 -8V-40M-10 34L0 48L10 34M-30 -8Q0 -28 30 -8'/%3E%3C/g%3E%3Cg transform='translate(430 530) rotate(-14)' stroke='%23ffb400'%3E%3Cpath d='M0 -42L12 -13L43 -10L20 10L27 40L0 24L-27 40L-20 10L-43 -10L-12 -13Z'/%3E%3C/g%3E%3Cg transform='translate(676 530) rotate(-20)' stroke='%2319b3b8'%3E%3Cpath d='M-36 -36H-11A15 15 0 1 1 11 -36H36V-11A15 15 0 1 0 36 11V36H-36V11A15 15 0 1 1 -36 -11Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 40px / 620px auto;
+  -webkit-mask-image: radial-gradient(62% 58% at 50% 50%, rgba(0, 0, 0, .28) 35%, #000 100%); mask-image: radial-gradient(62% 58% at 50% 50%, rgba(0, 0, 0, .28) 35%, #000 100%); }
+.reel .stage::before { background-size: 760px auto; }
+.dots { display: none; }
+
+/* This video's own touches: bigger "extras" cards, calmer map notes, compact link bar */
+.landscape .scene.steps { padding-top: 118px; padding-bottom: 164px; }
+.landscape .sgrid.tall { grid-template-columns: repeat(3, 470px); gap: 32px; }
+.landscape .sgrid.tall .step { height: 616px; border-width: 7px; border-radius: 26px; }
+.landscape .sgrid.tall .st { font-size: 30px; padding: 46px 22px 20px; }
+.landscape .steps .h2 { font-size: 78px; }
+.mlbl span { color: #0d8187; font-size: 18px; }
+.mpin.home .mlbl span { color: #7fe3dc; }
+.landscape .cta .url { display: inline-block; padding: 14px 30px 15px; font-size: 30px; }
