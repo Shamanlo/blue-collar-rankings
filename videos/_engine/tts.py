@@ -1,6 +1,6 @@
 """Generate voiceover per scene and record word timings.
 
-    python3 _engine/tts.py <project> [landscape] [reel]
+    python3 _engine/tts.py <project> [landscape] [reel] [podcast]
 
 Voice comes from script.json. Default is Microsoft neural TTS via edge-tts ("voice", "rate").
 With "tts": "gemini" it uses Google Gemini TTS ("gemini": {"model", "voice", "style", "speed"})
@@ -195,6 +195,14 @@ def duration(path):
     return float(out)
 
 
+def scenes_of(spec, fmt):
+    """A format's scenes. "podcast" lists the video's scenes by id ("n5", or {"use": "hook", "lead": 1} to change a setting)
+    plus lines of its own ({"id", "say"})."""
+    video = {s["id"]: s for s in spec["landscape"]}
+    items = ({"use": s} if isinstance(s, str) else s for s in spec[fmt])
+    return [{**video.get(s.get("use"), {}), **s} for s in items]
+
+
 async def main(formats):
     spec = json.loads((HERE / "script.json").read_text())
     (OUT / "vo").mkdir(parents=True, exist_ok=True)
@@ -206,11 +214,11 @@ async def main(formats):
             async with gate:
                 await speak(s["say"], spec["voice"], spec["rate"], OUT / "vo" / f"{s['id']}.mp3")
 
-        await asyncio.gather(*(record(s) for fmt in formats for s in spec[fmt] if not s.get("soundbite")))
+        await asyncio.gather(*(record(s) for fmt in formats for s in scenes_of(spec, fmt) if not s.get("soundbite")))
     for fmt in formats:
         t = 0.0
         scenes = []
-        for s in spec[fmt]:
+        for s in scenes_of(spec, fmt):
             mp3 = OUT / "vo" / f"{s['id']}.mp3"
             wav = OUT / "vo" / f"{s['id']}.wav"
             if s.get("soundbite"):
@@ -221,9 +229,10 @@ async def main(formats):
                 words = await speak(s["say"], spec["voice"], spec["rate"], mp3)
                 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(mp3), "-ar", "48000", "-ac", "1", str(wav)], check=True)
             speech = duration(wav)
-            dur = round(LEAD + speech + TAIL + s.get("hold", 0), 3)
+            lead = LEAD + s.get("lead", 0)  # "lead": extra seconds of music before the first word
+            dur = round(lead + speech + TAIL + s.get("hold", 0), 3)
             scenes.append({"id": s["id"], "start": round(t, 3), "dur": dur, "audio": str(wav.relative_to(HERE)),
-                           "words": [[round(LEAD + w, 3), txt] for w, txt in words]})
+                           "words": [[round(lead + w, 3), txt] for w, txt in words]})
             print(f"{fmt:9} {s['id']:12} {dur:6.2f}s")
             t += dur
         timings[fmt] = scenes

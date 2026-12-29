@@ -3,7 +3,7 @@
 // "layout": "passed" is the business spotlight style: a navy panel with the "Vibe check: PASSED" badge, logo, place
 // and name beside a full-height photo. "layout": "list" is the same panel for countdowns: a big headline (letters can sit
 // on toy blocks), the city on an orange tag and a "Vibe check: passed" stamp on the photo. Without "layout" you get the
-// price-guide style. "alts" adds more YouTube options.
+// price-guide style. "alts" adds more YouTube options. A "list" project with a "podcast" also gets a square cover (3000x3000).
 import { createRequire } from "node:module";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -159,7 +159,8 @@ const listCss = `
 .lstamp { position: absolute; display: flex; align-items: center; background: #fff; border: solid #19b3b8; outline: solid #ff8e0a; transform: rotate(-6deg); box-shadow: 0 16px 40px rgba(3, 14, 30, .5); color: #0b2545; }
 .lstamp div { font: 800 1em/1 "Poppins"; text-transform: uppercase; letter-spacing: .02em; }
 .lstamp b { display: block; font: 400 2.7em/.95 "Anton"; color: #19b3b8; margin-top: .12em; }`;
-const listTitle = (x, y, px) => `<div class="lh" style="left:${x}px;top:${y}px;font-size:${px}px">${T.title.map((l) => l.blocks ? `<div class="lblocks">${[...l.blocks].map((c) => `<span class="lblock"><b><span>${c}</span></b></span>`).join("")}</div>` : `<div>${l}</div>`).join("")}</div>`;
+const titlePart = (l) => l.blocks ? `<div class="lblocks">${[...l.blocks].map((c) => `<span class="lblock"><b><span>${c}</span></b></span>`).join("")}</div>` : `<div>${l}</div>`;
+const listTitle = (x, y, px) => `<div class="lh" style="left:${x}px;top:${y}px;font-size:${px}px">${T.title.map(titlePart).join("")}</div>`;
 const listStamp = (style, px) => `<div class="lstamp" style="${style};font-size:${px}px;gap:${px * 0.45}px;padding:${px * 0.5}px ${px * 0.9}px ${px * 0.5}px ${px * 0.65}px;border-radius:${px * 0.62}px;border-width:${px * 0.14}px;outline-width:${px * 0.14}px"><img src="${A("pin.svg")}" style="height:${px * 3.1}px"><div>Vibe check<b>Passed</b></div></div>`;
 const listLandscape = (T) => `<div class="pbg"></div>
 <div class="pphoto" style="left:560px;top:0;width:720px;height:720px"><img src="${P(T.landscapeImage || T.image)}" style="object-position:${T.landscapePos || "50% 50%"}"></div>
@@ -177,15 +178,29 @@ const listReel = (T) => `<div class="pbg"></div>
 ${listTitle(60, 178, T.reelTitlePx || 226)}
 <div class="ltag" style="right:62px;top:${T.reelTagY || 680}px;font-size:${T.reelTagPx || 82}px;line-height:1.04;text-align:center;padding:10px 24px 16px;border-radius:22px">${T.reelTag || T.tag.replace(" ", "<br>")}</div>
 ${listStamp("left:44px;bottom:236px", 42)}`;
+// Podcast cover: { squareImage, squarePos, squarePx: [first line, second line], squareTag, squareTagPx }
+const listSquare = (T) => {
+  const [a, b] = T.squarePx || [346, 227];
+  return `<div class="pbg"></div>
+<div class="pphoto" style="left:0;top:905px;width:1500px;height:595px"><img src="${P(T.squareImage || T.image)}" style="object-position:${T.squarePos || "50% 50%"}"></div>
+<svg class="edge" viewBox="0 0 1500 1500">${`<defs>${panelGrad}</defs>`}
+  <path d="M0 0H1500V992L0 936z" fill="#ff8e0a"/><path d="M0 0H1500V966L0 910z" fill="#17b8b8"/><path d="M0 0H1500V940L0 884z" fill="url(#pg)"/></svg>
+<div class="brand" style="left:70px;top:58px;color:#fff;gap:22px"><img src="${A("pin.svg")}" style="height:108px"><b style="font-size:88px">LOCAL VIBE CHECK</b></div>
+<div class="lh" style="left:68px;top:214px;font-size:${a}px">${titlePart(T.title[0])}</div>
+<div class="lh" style="left:68px;top:${214 + a + 26}px;font-size:${b}px;flex-direction:row;align-items:center;gap:.2em">${T.title.slice(1).map(titlePart).join("")}</div>
+<div class="ltag" style="right:70px;top:262px;font-size:${T.squareTagPx || 122}px;line-height:1.04;text-align:center;padding:14px 32px 22px;border-radius:30px">${T.squareTag || T.tag.replace(" ", "<br>")}</div>
+${listStamp("left:492px;bottom:50px", 42)}`;
+};
 
 const wideOf = list ? listLandscape : passedLandscape, tallOf = list ? listReel : passedReel;
 const jobs = [["thumbnail-youtube", 1280, 720, passed ? wideOf(T) : landscape], ["thumbnail-reel", 1080, 1920, passed ? tallOf(T) : reel],
-  ...(passed ? T.alts || [] : []).map((alt) => [`thumbnail-youtube-alt-${alt.id}`, 1280, 720, wideOf({ ...T, ...alt })])];
+  ...(passed ? T.alts || [] : []).map((alt) => [`thumbnail-youtube-alt-${alt.id}`, 1280, 720, wideOf({ ...T, ...alt })]),
+  ...(list && SPEC.podcast ? [["podcast-cover", 1500, 1500, listSquare(T), 2]] : [])];
 const browser = await chromium.launch();
-for (const [name, w, h, body] of jobs) {
+for (const [name, w, h, body, scale = 1] of jobs) {
   const file = path.join(OUT, `${name}.html`);
   writeFileSync(file, `<!doctype html><html><head><meta charset="utf-8"><style>:root{--w:${w}px;--h:${h}px}${css}${passed ? passedCss : ""}${list ? listCss : ""}</style></head><body>${body}</body></html>`);
-  const page = await browser.newPage({ viewport: { width: w, height: h } });
+  const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: scale });
   await page.goto("file://" + file);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: path.join(OUT, `${name}.jpg`), type: "jpeg", quality: 92 });

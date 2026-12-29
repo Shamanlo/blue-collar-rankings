@@ -880,6 +880,85 @@
    "say": "There's one in Laguna Beach, too. Loomey's Toys? Vibe check: passed."
   }
  ],
+ "podcast": [
+  {
+   "use": "hook",
+   "lead": 2
+  },
+  {
+   "id": "p-show",
+   "say": "This is Local Vibe Check, narrated by an AI voice."
+  },
+  {
+   "use": "n5",
+   "lead": 0.5,
+   "tok": [
+    0.3,
+    0.54
+   ]
+  },
+  {
+   "use": "n4",
+   "lead": 0.5,
+   "tok": [
+    0.3,
+    0.54
+   ]
+  },
+  {
+   "use": "n3",
+   "lead": 0.5,
+   "tok": [
+    0.3,
+    0.54
+   ]
+  },
+  {
+   "use": "n2",
+   "lead": 0.5,
+   "tok": [
+    0.3,
+    0.54
+   ]
+  },
+  {
+   "use": "n1",
+   "lead": 0.5,
+   "tok": [
+    0.3,
+    0.54
+   ]
+  },
+  "story",
+  {
+   "id": "p-guest",
+   "say": "Here she is with Rick Caruso, the developer of Palisades Village, a few months before opening day."
+  },
+  "bite",
+  "inside",
+  "extras",
+  "map",
+  {
+   "id": "p-notes",
+   "say": "Addresses and links for all five are in the show notes."
+  },
+  {
+   "use": "cta",
+   "hold": 3
+  }
+ ],
+ "podcastInfo": {
+  "title": "5 Best Toy Stores in Los Angeles",
+  "show": "Local Vibe Check",
+  "date": "2026",
+  "comment": "Five toy stores worth the trip in Los Angeles, counting down to Loomey's Toys, which was lost in the Palisades Fire and just came home. Narrated by an AI voice.",
+  "chapters": {
+   "hook": "No. 5 and 4: Tom's Toys, Puzzle Zoo",
+   "n3": "No. 3 and 2: Toyz in the Box, Kip's",
+   "n1": "No. 1: Loomey's Toys",
+   "inside": "Inside the new shop, how to visit"
+  }
+ },
  "thumbs": {
   "layout": "list",
   "image": "thumb-plush.jpg",
@@ -897,6 +976,8 @@
     "id": "storefront",
     "image": "thumb-storefront.jpg"
    }
-  ]
+  ],
+  "squareImage": "loomeys-opening-day.jpg",
+  "squarePos": "50% 0%"
  }
 }

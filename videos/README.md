@@ -118,6 +118,23 @@ phrase until the video ends. Give that scene `"hold": 2` so the sign-off stays u
 YouTube titles follow the channel format "Business Spotlight: <Business> | Local Vibe Check #<city>"
 (add " #shorts" for the reel).
 
+Podcast episodes (see `los-angeles-best-toy-stores-2026/script.json`), an audio version of the 16:9 video:
+
+- `"podcast"` lists the video's scenes by id, plus lines of its own: `"n5"`, `{"use": "hook", "lead": 2}` to change a setting
+  (`lead` is extra seconds of music before the first word) or `{"id": "p-show", "say": "..."}`. Say what the picture was
+  showing, such as who is speaking in an interview.
+- Keep the line that says the voice is AI, and repeat it in the show notes and the show's description: Apple Podcasts requires it.
+- `"podcastInfo"` has the `title`, `show`, `date`, `comment` and `chapters` ({scene id: title}). Spotify needs at least three
+  chapters, 30 seconds apart.
+- With a `"list"` thumbnail, `thumbs.mjs` also makes the square cover (`squareImage`, `squarePos`, `squarePx`, `squareTag`, `squareTagPx`).
+
+```sh
+python3 _engine/tts.py $P podcast
+python3 _engine/audio.py $P podcast
+node _engine/thumbs.mjs $P                 # out/podcast-cover.jpg
+python3 _engine/podcast.py $P              # out/$P-podcast.mp3; prints the chapter times
+```
+
 Business spotlight thumbnails: `"layout": "passed"` in `"thumbs"` gives the navy panel with the "Vibe check: PASSED" badge,
 teal and orange stripes, and the business's logo, place, name and one-line tagline beside a full-height photo (YouTube
 and reel cover). Fields: `image`, `logo`, `logoBg`, `place` (one or two lines), `name`, `tagline`; optional

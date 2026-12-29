@@ -1,12 +1,13 @@
 """Mix voiceover + a synthesized music bed + scene whooshes into {project}/out/{format}-mix.wav.
 
-    python3 _engine/audio.py <project> [landscape] [reel]
+    python3 _engine/audio.py <project> [landscape] [reel] [podcast]
 
 The music is generated here (no licensed tracks): soft keys, bass, light kick and shaker,
 ducked under the voice. "music": "news" in script.json switches to a calmer minor-key bed
 (D minor, i-VI-iv-V, pulsing keys, no shaker) for news stories. "music": "playful" is a toy-box
 bed (C major at 120 BPM: music-box melody, plucked chords, finger snaps) for family topics; cuts
 land on it every half second. A scene's "tok": [0.5, ...] adds a wooden block knock at those seconds.
+The podcast mix has no whooshes, and its music stays well under the voice, coming up only at the start and end.
 """
 import json
 import subprocess
@@ -178,22 +179,31 @@ def whoosh(rng, dur=0.45):
     return x * np.sin(np.pi * t) ** 2 * 0.06
 
 
+def scenes_of(spec, fmt):
+    """A format's scenes. "podcast" lists the video's scenes by id ("n5", or {"use": "hook", "lead": 1} to change a setting)
+    plus lines of its own ({"id", "say"})."""
+    video = {s["id"]: s for s in spec["landscape"]}
+    items = ({"use": s} if isinstance(s, str) else s for s in spec[fmt])
+    return [{**video.get(s.get("use"), {}), **s} for s in items]
+
+
 def main(fmt):
     timings = json.loads((OUT / "timings.json").read_text())[fmt]
     spec = json.loads((HERE / "script.json").read_text())
+    scenes = scenes_of(spec, fmt)
     total = timings[-1]["start"] + timings[-1]["dur"]
     rng = np.random.default_rng(7)
     vo = np.zeros(int(total * SR) + SR)
     fx = np.zeros_like(vo)
     for i, s in enumerate(timings):
         x = read_wav(HERE / s["audio"])
-        o = int((s["start"] + LEAD) * SR)
+        o = int((s["start"] + LEAD + scenes[i].get("lead", 0)) * SR)
         add(vo, o, x)
-        if i:
+        if i and fmt != "podcast":
             w = whoosh(rng)
             o = int(s["start"] * SR) - len(w) // 2
             add(fx, o, w)
-        for t in spec[fmt][i].get("tok", []):
+        for t in scenes[i].get("tok", []):
             add(fx, int((s["start"] + t) * SR), tok())
     vo = vo[: int(total * SR)]
     fx = fx[: int(total * SR)]
@@ -206,6 +216,10 @@ def main(fmt):
     idx = np.arange(len(env))
     env = (c[np.clip(idx + k // 2, 0, len(env))] - c[np.clip(idx - k // 2, 0, len(env))]) / k
     duck = 1 - 0.55 * np.clip(env / 0.03, 0, 1)
+    if fmt == "podcast":
+        talk = np.flatnonzero(np.abs(vo) > 0.01)
+        first, last = talk[0], talk[-1]
+        duck *= np.interp(idx, [first - 0.6 * SR, first, last, last + 0.8 * SR], [1, 0.4, 0.4, 1])
     fade = np.minimum(1, np.minimum(np.arange(len(vo)) / (1.0 * SR), (len(vo) - np.arange(len(vo))) / (2.5 * SR)))
     mus = m * (duck * fade)[:, None] * 0.9
     mix = mus + np.stack([vo, vo], 1) + np.stack([fx, fx], 1)

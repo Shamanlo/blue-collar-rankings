@@ -42,6 +42,8 @@ Outputs:
 - `out/los-angeles-best-toy-stores-2026.mp4` (2:28) and `out/los-angeles-best-toy-stores-2026-reel.mp4` (1:00)
 - `out/thumbnail-youtube.jpg`, `out/thumbnail-youtube-alt-storefront.jpg`, `out/thumbnail-reel.jpg`
 - `out/los-angeles-best-toy-stores-2026.srt`, `out/los-angeles-best-toy-stores-2026-reel.srt`
+- `podcast.md`: podcast title and show notes; `out/los-angeles-best-toy-stores-2026-podcast.mp3` (2:48) and `out/podcast-cover.jpg`
 
 Rebuild (from `videos/`): `P=los-angeles-best-toy-stores-2026`, then `tts.py`, `audio.py`,
-`render.mjs $P landscape`, `render.mjs $P reel`, `thumbs.mjs`, `srt.py` as in `../README.md`.
+`render.mjs $P landscape`, `render.mjs $P reel`, `thumbs.mjs`, `srt.py` as in `../README.md`. The podcast has its own steps
+there ("Podcast episodes").
