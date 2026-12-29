@@ -36,7 +36,7 @@ When only the ending changed, `--from 110` re-renders from about that second on 
 ## Scene kinds
 
 `title`, `define`, `list`, `bars`, `ranges`, `price`, `mini`, `stats`, `deposit`, `table`, `reviews`,
-`factors`, `steps`, `quote`, `winner`, `hunts`, `chat`, `versus`, `footage`, `beforeafter`, `site`, `story`, `map`, `cta`. See the two existing `script.json`
+`factors`, `steps`, `quote`, `winner`, `hunts`, `chat`, `versus`, `footage`, `beforeafter`, `site`, `story`, `map`, `rank`, `panels`, `cta`. See the existing `script.json`
 files for the fields each one takes. `data-cue`-style fields (`cue`, `priceCue`, `urlCue`,
 `nameCue`) time an element to the first spoken word that starts with that text.
 
@@ -90,6 +90,25 @@ News series (Local Vibe Check News, see `los-angeles-holiday-break-ins-news-2026
 - Thumbnail extras in `"thumbs"`: `tag2` replaces the year chip, `photoTag` puts a small label on the photo
   (use "Dramatization" for staged footage), `reelNote` adds one line under the reel tag (`reelNotePx`, `reelTagPx`).
   `landscapeImage` gives the YouTube thumbnail its own photo (the reel cover keeps `image`).
+
+Countdown lists (see `los-angeles-best-toy-stores-2026/script.json`):
+- `rank`: one pick. `n` is the number on a toy block over the picture; the picture side is `photos`
+  (`[{"image", "pos", "cue"}]`, each slides over the last one on its word), `tiles` (six product shots,
+  `{"image", "name", "focus"}`, that light up on their words), one `clip`, or `clips` (vertical clips side by side; the reel
+  shows the first). Beside it: `logo` (`logoBg`), `name`, `where`, cue-timed `points` and an `address` card (two lines,
+  `addressCue`). `stamp` adds a small pill such as "Our top pick". `footage` also takes `n`.
+- `panels` (landscape): up to four vertical clips running side by side under a `title`, each `{"clip", "label", "cue"}`.
+  A `note` (`noteCue`) adds an orange pill beside the title; `steps` takes it too.
+- A title line can be `{"blocks": "TOY", "after": "Stores"}`: the letters drop in on toy blocks. `"open": true` on the
+  title scene shows the title and photo from the very first frame (good for reels, where apps use it as the preview).
+- `footage` bullets can carry a date label for a timeline: `{"b": "2022", "t": "First shop opens", "cue": "2022"}`.
+- `cta` takes `places` (`[{"name", "lines", "cue"}]`, or `"at"` in seconds) instead of `phone` and `hours` for a business with two locations.
+- `map` pins with `"kind": "off"` are plain labels for places outside the map.
+- `"captionFlow": "even"` in script.json splits captions into even lines without one-word leftovers or cut names;
+  `"captionKeep": ["toy store"]` lists other phrases to keep on one line.
+- `"music": "playful"` is a toy-box bed at 120 BPM, and a scene's `"tok": [0.94, 1.1]` adds a block knock at those seconds.
+- Thumbnails: `"layout": "list"` with `image`, `reelImage`, `title` lines (blocks work here too), `tag` for the city and `alts`.
+- In titles and descriptions write ranks as "No. 1", so YouTube doesn't read "#1" as a hashtag.
 
 Business spotlights end on the series sign-off: give the `cta` scene `"verdict": ["Vibe check", "Passed"]`
 and `"verdictCue": "pas"` and end the narration with "Vibe check: passed." A stamp in Local Vibe

@@ -1,7 +1,9 @@
 // Render YouTube (1280x720) and Reel/Shorts (1080x1920) thumbnails into {project}/out/.
 //   node _engine/thumbs.mjs <project>      (settings come from script.json "thumbs")
 // "layout": "passed" is the business spotlight style: a navy panel with the "Vibe check: PASSED" badge, logo, place
-// and name beside a full-height photo. Without it you get the price-guide style. "alts" adds more YouTube options.
+// and name beside a full-height photo. "layout": "list" is the same panel for countdowns: a big headline (letters can sit
+// on toy blocks), the city on an orange tag and a "Vibe check: passed" stamp on the photo. Without "layout" you get the
+// price-guide style. "alts" adds more YouTube options.
 import { createRequire } from "node:module";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -17,7 +19,8 @@ const rel = (p) => path.relative(OUT, p).split(path.sep).join("/");
 const A = (f) => rel(path.join(ENGINE, "assets", f));
 const SPEC = JSON.parse(readFileSync(path.join(PROJECT, "script.json"), "utf8"));
 const P = (f) => rel(path.join(path.resolve(PROJECT, SPEC.assetsDir || "assets"), f));
-const passed = T.layout === "passed";
+const list = T.layout === "list";
+const passed = T.layout === "passed" || list;
 const lines = passed ? "" : T.lines.join("<br>");
 const stamp = ([big, small], bigPx, smallPx) =>
   `<div style="font:400 ${bigPx}px/1 Anton">${big}</div><div style="font:800 ${smallPx}px/1.1 Poppins;letter-spacing:.06em">${small.join("<br>")}</div>`;
@@ -141,12 +144,47 @@ ${badge(64, 376, 930, 220, 160)}
 <div class="pt" style="left:308px;top:740px;font-size:${T.reelTaglinePx || 49}px;color:#31d6c5;letter-spacing:-.01em">${T.tagline}</div>
 <div class="pplace" style="left:308px;top:808px;gap:14px;font-size:40px">${placePin(48)}<span>${T.place.join(" ")}</span></div>`;
 
-const jobs = [["thumbnail-youtube", 1280, 720, passed ? passedLandscape(T) : landscape], ["thumbnail-reel", 1080, 1920, passed ? passedReel(T) : reel],
-  ...(passed ? T.alts || [] : []).map((alt) => [`thumbnail-youtube-alt-${alt.id}`, 1280, 720, passedLandscape({ ...T, ...alt })])];
+// ---- "list" layout: { image, landscapePos, reelImage, reelPos, title: ["5 Best", {"blocks": "TOY"}, "Stores"], tag, reelTag }
+const listCss = `
+.lh { position: absolute; display: flex; flex-direction: column; align-items: flex-start; color: #fff; font: 400 1px/.98 "Anton"; text-transform: uppercase; letter-spacing: .005em; }
+.lh > div { position: relative; z-index: 1; }
+.lh > .lblocks { display: flex; gap: .07em; padding: .05em 0 .13em; z-index: 0; }
+.lblock { --bc: #19b3b8; --bd: #0d8187; display: grid; place-items: center; width: .98em; height: .98em; border-radius: .17em; background: var(--bc); transform: rotate(-4deg);
+  box-shadow: 0 .085em 0 var(--bd), 0 .2em .34em rgba(3, 14, 30, .5); }
+.lblock b { display: grid; place-items: center; width: .76em; height: .76em; border-radius: .1em; background: #fffdf6; color: var(--bc); font-weight: 400; line-height: 1; box-shadow: inset 0 .03em .06em rgba(11, 37, 69, .25); }
+.lblock b span { font-size: .64em; }
+.lblock:nth-child(2) { --bc: #ff8e0a; --bd: #c96a00; transform: rotate(3deg); }
+.lblock:nth-child(3) { --bc: #1f74e6; --bd: #1452a8; transform: rotate(-3deg); }
+.ltag { position: absolute; font: 400 1px/1 "Anton"; color: #fff; background: #ff8e0a; white-space: nowrap; text-transform: uppercase; letter-spacing: .01em; }
+.lstamp { position: absolute; display: flex; align-items: center; background: #fff; border: solid #19b3b8; outline: solid #ff8e0a; transform: rotate(-6deg); box-shadow: 0 16px 40px rgba(3, 14, 30, .5); color: #0b2545; }
+.lstamp div { font: 800 1em/1 "Poppins"; text-transform: uppercase; letter-spacing: .02em; }
+.lstamp b { display: block; font: 400 2.7em/.95 "Anton"; color: #19b3b8; margin-top: .12em; }`;
+const listTitle = (x, y, px) => `<div class="lh" style="left:${x}px;top:${y}px;font-size:${px}px">${T.title.map((l) => l.blocks ? `<div class="lblocks">${[...l.blocks].map((c) => `<span class="lblock"><b><span>${c}</span></b></span>`).join("")}</div>` : `<div>${l}</div>`).join("")}</div>`;
+const listStamp = (style, px) => `<div class="lstamp" style="${style};font-size:${px}px;gap:${px * 0.45}px;padding:${px * 0.5}px ${px * 0.9}px ${px * 0.5}px ${px * 0.65}px;border-radius:${px * 0.62}px;border-width:${px * 0.14}px;outline-width:${px * 0.14}px"><img src="${A("pin.svg")}" style="height:${px * 3.1}px"><div>Vibe check<b>Passed</b></div></div>`;
+const listLandscape = (T) => `<div class="pbg"></div>
+<div class="pphoto" style="left:560px;top:0;width:720px;height:720px"><img src="${P(T.landscapeImage || T.image)}" style="object-position:${T.landscapePos || "50% 50%"}"></div>
+<svg class="edge" viewBox="0 0 1280 720">${`<defs>${panelGrad}</defs>`}
+  <path d="M0 0H636L589 720H0z" fill="#ff8e0a"/><path d="M0 0H620L573 720H0z" fill="#17b8b8"/><path d="M0 0H604L557 720H0z" fill="url(#pg)"/></svg>
+<div class="brand" style="left:40px;top:30px;color:#fff;gap:11px"><img src="${A("pin.svg")}" style="height:46px"><b style="font-size:37px">LOCAL VIBE CHECK</b></div>
+${listTitle(38, 96, T.titlePx || 160)}
+<div class="ltag" style="left:40px;top:${T.tagY || 610}px;font-size:${T.tagPx || 62}px;padding:10px 22px 14px;border-radius:14px">${T.tag}</div>
+${listStamp("right:34px;bottom:34px", 32)}`;
+const listReel = (T) => `<div class="pbg"></div>
+<div class="pphoto" style="left:0;top:930px;width:1080px;height:990px"><img src="${P(T.reelImage || T.image)}" style="object-position:${T.reelPos || "50% 50%"}"></div>
+<svg class="edge" viewBox="0 0 1080 1920">${`<defs>${panelGrad}</defs>`}
+  <path d="M0 0H1080V1027L0 975z" fill="#ff8e0a"/><path d="M0 0H1080V1003L0 951z" fill="#17b8b8"/><path d="M0 0H1080V979L0 927z" fill="url(#pg)"/></svg>
+<div class="brand" style="left:62px;top:72px;color:#fff;gap:18px"><img src="${A("pin.svg")}" style="height:78px"><b style="font-size:62px">LOCAL VIBE CHECK</b></div>
+${listTitle(60, 178, T.reelTitlePx || 226)}
+<div class="ltag" style="right:62px;top:${T.reelTagY || 680}px;font-size:${T.reelTagPx || 82}px;line-height:1.04;text-align:center;padding:10px 24px 16px;border-radius:22px">${T.reelTag || T.tag.replace(" ", "<br>")}</div>
+${listStamp("left:44px;bottom:236px", 42)}`;
+
+const wideOf = list ? listLandscape : passedLandscape, tallOf = list ? listReel : passedReel;
+const jobs = [["thumbnail-youtube", 1280, 720, passed ? wideOf(T) : landscape], ["thumbnail-reel", 1080, 1920, passed ? tallOf(T) : reel],
+  ...(passed ? T.alts || [] : []).map((alt) => [`thumbnail-youtube-alt-${alt.id}`, 1280, 720, wideOf({ ...T, ...alt })])];
 const browser = await chromium.launch();
 for (const [name, w, h, body] of jobs) {
   const file = path.join(OUT, `${name}.html`);
-  writeFileSync(file, `<!doctype html><html><head><meta charset="utf-8"><style>:root{--w:${w}px;--h:${h}px}${css}${passed ? passedCss : ""}</style></head><body>${body}</body></html>`);
+  writeFileSync(file, `<!doctype html><html><head><meta charset="utf-8"><style>:root{--w:${w}px;--h:${h}px}${css}${passed ? passedCss : ""}${list ? listCss : ""}</style></head><body>${body}</body></html>`);
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   await page.goto("file://" + file);
   await page.evaluate(() => document.fonts.ready);

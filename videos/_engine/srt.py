@@ -35,6 +35,15 @@ MAX_CHARS, MAX_SECS = 42, 4.0
 # A line shouldn't end on these words (or a number), and reads well when the next one starts with a link word.
 HANGING = set("a an the and or of in on at to for from by with his her their its is are was this these custom more".split())
 LINKS = set("and or but who that which from with in on for to like into when where while".split())
+# Phrases listed in script.json's "captionKeep" (["toy store"]) stay on one line.
+KEEP = {(a, b) for p in SPEC.get("captionKeep", []) for a, b in zip(p.lower().split(), p.lower().split()[1:])}
+
+
+def done(word, nxt=""):
+    """Does this word end a sentence? "U.S." never does; another abbreviation does when a capital follows ("in L.A. This one...")."""
+    if not word.endswith((".", "?", "!")):
+        return False
+    return not re.fullmatch(r"([A-Za-z]\.)+", word) or (word != "U.S." and nxt[:1].isupper())
 
 
 def stamp(t):
@@ -47,22 +56,23 @@ def stamp(t):
 
 def breaks(words, end):
     """Pick the line breaks for one scene: sentences first, then commas, then before a link word."""
-    done = lambda w: w.endswith((".", "?", "!")) and not re.fullmatch(r"([A-Za-z]\.)+", w)  # "U.S." isn't an ending
     n = len(words)
+    ends = [done(words[i][1], words[i + 1][1] if i + 1 < n else "") for i in range(n)]
     best = [(0.0, 0)] + [(float("inf"), 0)] * n
     for a in range(n):
         for b in range(a + 1, n + 1):
             text = " ".join(w for _, w in words[a:b])
-            if b - a > 1 and (done(words[b - 2][1]) or len(text) > MAX_CHARS):
+            if b - a > 1 and (ends[b - 2] or len(text) > MAX_CHARS):
                 break
             last, nxt = words[b - 1][1], words[b][1] if b < n else ""
-            stop = not nxt or done(last)
+            stop = not nxt or ends[b - 1]
             secs = (words[b][0] if nxt else min(end, words[-1][0] + 0.6)) - words[a][0]
             cost = 1 + 3 * max(0, secs - MAX_SECS)
             if not stop:
-                cost += 0.2 if last.endswith((",", ":")) else 0.6 if norm(nxt) in LINKS else 1
+                cost += 0.2 if last.endswith((",", ":")) else 0.6 if norm(nxt) in LINKS and nxt[-1].isalnum() else 1
                 cost += 0.8 * (norm(last) in HANGING or norm(last).isdigit()) + 0.3 * nxt.endswith(",")
-            if not (stop and (a == 0 or done(words[a - 1][1]))):  # part of a longer sentence: avoid very short lines
+                cost += (norm(last), norm(nxt)) in KEEP
+            if not (stop and (a == 0 or ends[a - 1])):  # part of a longer sentence: avoid very short lines
                 cost += max(0, 18 - len(text)) / 6
             if best[a][0] + cost < best[b][0]:
                 best[b] = (best[a][0] + cost, a)

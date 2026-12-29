@@ -4,7 +4,9 @@
 
 The music is generated here (no licensed tracks): soft keys, bass, light kick and shaker,
 ducked under the voice. "music": "news" in script.json switches to a calmer minor-key bed
-(D minor, i-VI-iv-V, pulsing keys, no shaker) for news stories.
+(D minor, i-VI-iv-V, pulsing keys, no shaker) for news stories. "music": "playful" is a toy-box
+bed (C major at 120 BPM: music-box melody, plucked chords, finger snaps) for family topics; cuts
+land on it every half second. A scene's "tok": [0.5, ...] adds a wooden block knock at those seconds.
 """
 import json
 import subprocess
@@ -53,7 +55,62 @@ def add(buf, o, x):
         buf[o:e] += x[:e - o]
 
 
+def playful(total, rng):
+    """Toy-box bed: C - Am - F - G, then C - Am - Dm - G, 2 s a bar."""
+    n = int(total * SR) + SR
+    left, right = np.zeros(n), np.zeros(n)
+    beat = 0.5
+
+    def put(x, t, pan=0.5):
+        add(left, int(t * SR), x * (1 - pan) * 2)
+        add(right, int(t * SR), x * pan * 2)
+
+    def bell(midi, dur=1.3):  # music box: a struck bar, so the upper partials are not whole multiples
+        t = np.arange(int(dur * SR)) / SR
+        x = sum(a * np.sin(2 * np.pi * hz(midi) * r * t) * np.exp(-t * d) for r, a, d in ((1, 1, 3.2), (2.76, .28, 7), (5.4, .1, 14)))
+        return x * np.minimum(1, t / 0.003)
+
+    def pluck(midi, decay=8.0, dur=0.5):
+        return tone(hz(midi), dur, decay=decay, harmonics=(1, .5, .28, .14, .07))
+
+    chords = [(60, 64, 67), (57, 60, 64), (57, 60, 65), (59, 62, 67), (60, 64, 67), (57, 60, 64), (57, 62, 65), (59, 62, 67)]
+    roots = [(48, 43), (45, 52), (41, 48), (43, 50), (48, 43), (45, 52), (50, 45), (43, 47)]
+    # Melody in eighth notes, one string of eight per bar ("." = rest).
+    tune = ["76 . 79 . 84 . 79 .", "76 . 81 . 84 . 81 .", "77 . 81 . 84 . 81 77", "74 . 79 . 83 . 86 .",
+            "84 83 84 . 79 . 76 .", "81 80 81 . 76 . 72 .", "74 . 77 . 81 . 86 .", "83 . 81 . 79 . . ."]
+    snap_env = np.exp(-np.arange(int(0.09 * SR)) / SR * 55)
+    t, i = 0.0, 0
+    while t < total:
+        k = i % 8
+        for j, note in enumerate(tune[k].split()):
+            if note != ".":
+                put(bell(int(note)) * (0.062 if j % 4 == 0 else 0.048), t + j * beat / 2, 0.5 + 0.22 * np.sin(j + i))
+        for b in range(4):
+            tb = t + b * beat
+            if b % 2 == 0:  # bass and a soft kick on 1 and 3
+                put(tone(hz(roots[k][b // 2]), beat * 1.5, decay=3.4, harmonics=(1, .55, .22, .08)) * 0.15, tb)
+                kt = np.arange(int(0.2 * SR)) / SR
+                put(np.sin(2 * np.pi * (52 + 70 * np.exp(-kt * 34)) * kt) * np.exp(-kt * 17) * 0.17, tb)
+            else:           # plucked chord and a finger snap on 2 and 4
+                for m, pan in zip(chords[k], (0.3, 0.5, 0.7)):
+                    put(pluck(m) * 0.055, tb, pan)
+                sn = np.diff(rng.standard_normal(len(snap_env)), prepend=0) * snap_env
+                put(np.convolve(sn, np.ones(3) / 3, mode="same") * 0.075, tb, 0.58)
+            put(np.diff(rng.standard_normal(int(0.035 * SR)), prepend=0) * np.exp(-np.arange(int(0.035 * SR)) / SR * 95) * 0.014, tb + beat / 2, 0.36)
+        t += beat * 4
+        i += 1
+    return np.stack([left, right], 1)[: int(total * SR)]
+
+
+def tok():
+    """A wooden block landing."""
+    t = np.arange(int(0.13 * SR)) / SR
+    return (np.sin(2 * np.pi * 760 * t) * np.exp(-t * 55) + 0.6 * np.sin(2 * np.pi * 1290 * t) * np.exp(-t * 85) + 0.3 * np.sin(2 * np.pi * 310 * t) * np.exp(-t * 40)) * np.minimum(1, t / 0.0015) * 0.13
+
+
 def music(total, rng, mood="bright"):
+    if mood == "playful":
+        return playful(total, rng)
     n = int(total * SR) + SR
     left = np.zeros(n)
     right = np.zeros(n)
@@ -123,6 +180,7 @@ def whoosh(rng, dur=0.45):
 
 def main(fmt):
     timings = json.loads((OUT / "timings.json").read_text())[fmt]
+    spec = json.loads((HERE / "script.json").read_text())
     total = timings[-1]["start"] + timings[-1]["dur"]
     rng = np.random.default_rng(7)
     vo = np.zeros(int(total * SR) + SR)
@@ -135,9 +193,11 @@ def main(fmt):
             w = whoosh(rng)
             o = int(s["start"] * SR) - len(w) // 2
             add(fx, o, w)
+        for t in spec[fmt][i].get("tok", []):
+            add(fx, int((s["start"] + t) * SR), tok())
     vo = vo[: int(total * SR)]
     fx = fx[: int(total * SR)]
-    mood = json.loads((HERE / "script.json").read_text()).get("music", "bright")
+    mood = spec.get("music", "bright")
     m = music(total, rng, mood)
     # duck the music under the voice (smoothed envelope)
     env = np.abs(vo)

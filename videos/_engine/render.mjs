@@ -52,7 +52,46 @@ function punctuate(words, say) {
   });
 }
 
+// "captionFlow": "even" (script.json): each phrase is split into lines of similar length. A line is not one leftover word,
+// does not end on a small word such as "the", does not cut a name ("Beverly | Hills") or a phrase listed in "captionKeep"
+// (["toy store", "gift wrapping"]), and likes to start on "in", "of"...
+const LINK = new Set("a an the in on at of to for from with and or but so that it's is was her his their your our this as than by more".split(" "));
+const OPENER = new Set("in on at of to for from with and or but as than by is was are that".split(" "));
+const KEEP = new Set((spec.captionKeep || []).flatMap((p) => p.toLowerCase().split(" ").map((x, i, w) => w[i - 1] + " " + x).slice(1)));
+function evenChunks(words) {
+  const maxWords = format === "reel" ? 4 : 5, maxChars = format === "reel" ? 22 : 30, out = [];
+  let phrase = [];
+  const flush = () => {
+    const n = phrase.length, best = [0], from = [0], w = phrase.map((x) => x.w), cap = (t) => /^[A-Z]/.test(t);
+    for (let j = 1; j <= n; j++) {
+      best[j] = Infinity;
+      for (let i = Math.max(0, j - maxWords); i < j; i++) {
+        const len = w.slice(i, j).join(" ").length;
+        let cost = best[i] + 0.6 + 0.3 * ((len - maxChars * 0.6) / (maxChars * 0.6)) ** 2;
+        if (j - i > 1 && len > maxChars) cost += 50;
+        if (j - i === 1 && len < 9) cost += 1.5;
+        if (j < n) cost += (LINK.has(w[j - 1].toLowerCase()) ? 0.8 : 0) + (cap(w[j - 1]) && cap(w[j]) ? 1.2 : 0) + (KEEP.has(`${w[j - 1]} ${w[j]}`.toLowerCase()) ? 1 : 0) - (OPENER.has(w[j]) ? 0.35 : 0);
+        if (cost < best[j]) { best[j] = cost; from[j] = i; }
+      }
+    }
+    const lines = [];
+    for (let j = n; j > 0; j = from[j]) lines.unshift(phrase.slice(from[j], j));
+    out.push(...lines);
+    phrase = [];
+  };
+  words.forEach((x, i) => {
+    const next = words[i + 1];
+    phrase.push(x);
+    if (x.end === "," && next && next.w.length < 4 && /[.?!]/.test(next.end)) return; // "in Laguna Beach, too."
+    // An abbreviation such as "L.A." also ends its phrase when the next word starts a sentence.
+    if (/[.,?!:;]/.test(x.end) || (/\.$/.test(x.w) && x.w !== "U.S." && /^[A-Z]/.test(next?.w || ""))) flush();
+  });
+  flush();
+  return out;
+}
+
 function chunks(words) {
+  if (spec.captionFlow === "even") return evenChunks(words);
   const out = [];
   let cur = [];
   for (const w of words) {
@@ -129,16 +168,24 @@ const icons = {
 // One counting price figure: thousands ("$45K") by default, whole dollars with "dollars".
 const priceSpan = (s, v, lag) => `<span data-count="${v}"${s.dollars ? "" : ' data-fmt="k"'} data-cd="${(s.priceAt ?? 0.8) + lag}">${s.dollars ? money(v) : kfmt(v)}</span>`;
 
+// Toy blocks: one letter or number each, dropping in one after another.
+const blocks = (t, d, gap = 0.16) => [...String(t)].map((c, i) => `<span class="a drop block b${i % 5}" style="--d:${(d + i * gap).toFixed(2)}"><b>${esc(c)}</b></span>`).join("");
+// A title line can be {"blocks": "TOY", "after": "Stores"}: letters on blocks, then the rest of the line.
+const titleLine = (l, d, open) => l.blocks ? `<div class="tline">${blocks(l.blocks, d)}<span ${a("left", open ? -1 : d + 0.35)}>${esc(l.after || "")}</span></div>` : `<div ${a("left", open ? -1 : d)}>${esc(l)}</div>`;
+// A list line: a check mark, or a bold label such as a year ({"b": "2022", "t": "First shop opens", "cue": "opened"}).
+const bullet = (p, at) => `<li class="a left${p.b ? " tl" : ""}"${cueAttr(p.cue)} data-at="${p.cue ? "" : at}" style="--d:2">${p.b ? `<b>${esc(p.b)}</b>` : "<i></i>"}${esc(p.t || p)}</li>`;
+
 const build = {
+  // "open": true: the very first frame already shows the title and the photo, because apps use it as the preview.
   title: (s) => `
     <div class="col">
-      <div ${a("up kicker", 0.15)}>${esc(s.kicker)}</div>
-      <div class="h1"${s.titlePx ? ` style="font-size:${s.titlePx}px"` : ""}>${s.title.map((l, i) => `<div ${a("left", 0.3 + i * 0.25)}>${esc(l)}</div>`).join("")}</div>
+      <div ${a("up kicker", s.open ? -1 : 0.15)}>${esc(s.kicker)}</div>
+      <div class="h1"${s.titlePx ? ` style="font-size:${s.titlePx}px"` : ""}>${s.title.map((l, i) => titleLine(l, 0.3 + i * 0.25, s.open)).join("")}</div>
       <div ${a("wipe bar-accent", 0.9)}></div>
       <div class="center"><span ${a("pop year", 1.2)}>${esc(s.year)}</span></div>
       <div class="chips">${s.chips.map((c, i) => `<span ${a("pop chip", 1.6 + i * 0.12)}>${esc(c)}</span>`).join("")}</div>
     </div>
-    <div class="photowrap">${photo(s, "right", 0.2)}<img class="a pop pinbig" style="--d:1" src="${pinSvg}"></div>`,
+    <div class="photowrap">${photo(s, "right", s.open ? -1 : 0.2)}<img class="a pop pinbig" style="--d:1" src="${pinSvg}"></div>`,
 
   list: (s) => `
     <div ${a("up h2", 0.1)}>${esc(s.title)}</div>
@@ -255,7 +302,7 @@ const build = {
 
   // Step or factors cards with "focus" (instead of "cue") all show at once, dimmed, and light up on that word.
   steps: (s) => `
-    <div ${a("up h2", 0.1)}>${esc(s.title)}</div>
+    ${s.note ? `<div class="phead">` : ""}<div ${a("up h2", 0.1)}>${esc(s.title)}</div>${s.note ? `<div class="a pop pnote"${cueAttr(s.noteCue)} style="--d:1">${esc(s.note)}</div></div>` : ""}
     ${s.sub ? `<div ${a("up subline", 0.3)}>${esc(s.sub)}</div>` : ""}
     <div class="sgrid${s.tall ? " tall" : ""}">${s.steps.map((st, i) => `
       <div class="a pop step"${cueAttr(st.cue)} style="--d:${st.focus ? 0.35 + i * 0.07 : 0.6 + i * 0.3}">
@@ -312,6 +359,34 @@ const build = {
     </div>
     ${photo(s, "right", 0.3, s.logo ? `<div class="a up ivologo" style="--d:1.2;background:${s.logoBg || "#111"}"><img src="${img(s.logo)}"></div>` : "")}`,
 
+  // Countdown pick: a number block on the photo, then the name, cue-timed points and an address card. The picture side is
+  // "photos" [{"image", "pos", "cue"}] (each slides over the last one on its word), "tiles" [{"image", "name", "focus"}]
+  // (a 3 x 2 wall of product shots that light up on their words), one "clip", or "clips" (vertical clips side by side; the reel shows the first).
+  rank: (s) => {
+    const still = (p) => `<img class="kb" src="${img(p.image)}" style="object-position:${p.pos || "50% 50%"}${p.zoomFrom ? `;transform-origin:${p.zoomFrom}` : ""}">`;
+    const media = s.tiles ? `<div class="rtiles">${s.tiles.map((t, i) => `<div class="a pop rtile" style="--d:${(0.3 + i * 0.09).toFixed(2)}"><img src="${img(t.image)}" style="object-position:${t.pos || "50% 50%"}${t.fit ? `;object-fit:contain;background:${t.fit}` : ""}">${
+        t.focus ? `<i class="a fadeout dim"${cueAttr(t.focus)} style="--d:2"></i>` : ""}<span class="a pop tlbl"${cueAttr(t.focus)} style="--d:${1 + i * 0.3}">${esc(t.name)}</span></div>`).join("")}</div>`
+      : s.clips ? `<div class="rclips">${(format === "reel" ? s.clips.slice(0, 1) : s.clips).map((c, i) => `<div class="a up photo" style="--d:${0.1 + i * 0.15}">${clipEl(c, ` style="object-position:${c.pos || "50% 50%"}"`)}</div>`).join("")}</div>`
+      : s.clip ? photo(s) : `<div ${a("left photo", 0.1)}>${s.photos.map((p, i) => (i ? `<div class="a slide rlayer"${cueAttr(p.cue)} style="--d:${p.at ?? i * 3}">${still(p)}</div>` : still(p))).join("")}</div>`;
+    const nameCue = esc(s.nameCue || firstWord(s.name));
+    return `
+    <div class="rmedia">${media}<span class="a drop block rnum n${esc(s.n)}" style="--d:.12"><b>${esc(s.n)}</b></span></div>
+    <div class="col">
+      ${s.stamp ? `<div ${a("pop stamp", 0.5)}><img src="${pinSvg}">${esc(s.stamp)}</div>` : ""}
+      ${s.logo ? `<div class="a up rlogo" style="--d:.35;background:${s.logoBg || "#fff"}"><img src="${img(s.logo)}"></div>` : ""}
+      <div class="a up wname" data-cue="${nameCue}" style="--d:1${s.namePx ? `;font-size:${s.namePx}px` : ""}">${esc(s.name)}</div>
+      <div class="a up where" data-cue="${nameCue}" style="--d:1.2">${esc(s.where)}</div>
+      <div ${a("wipe bar-accent", 0.9, "width:360px")}></div>
+      <ul class="points">${s.points.map((p, i) => bullet(p, 0.3 + (i * 0.6) / s.points.length)).join("")}</ul>
+      ${s.address ? `<div class="a up raddr"${cueAttr(s.addressCue)} data-at="${s.addressCue ? "" : s.addressAt ?? 0.5}" style="--d:3"><img src="${pinSvg}"><div>${s.address.map((l) => `<span>${esc(l)}</span>`).join("")}</div></div>` : ""}
+    </div>`;
+  },
+
+  // Vertical clips side by side under a title, all running at once; each label pops in on its word (landscape; the reel uses "footage").
+  panels: (s) => `
+    <div class="phead"><div ${a("up h2", 0.1)}>${esc(s.title)}</div>${s.note ? `<div class="a pop pnote"${cueAttr(s.noteCue)} style="--d:1">${esc(s.note)}</div>` : ""}</div>
+    <div class="vpanels">${s.panels.map((p, i) => `<div class="a up vpanel" style="--d:${(0.15 + i * 0.12).toFixed(2)}">${clipEl(p.clip, ` style="object-position:${p.pos || "50% 50%"}"`)}<span class="a pop vlbl"${cueAttr(p.cue)} style="--d:${1 + i * 0.5}">${esc(p.label)}</span></div>`).join("")}</div>`,
+
   hunts: (s) => `
     <div ${a("up h2", 0.1, `font-size:${format === "reel" ? 84 : 72}px`)}>${esc(s.title)}</div>
     <div class="cards">${s.cards.map((c, i) => `
@@ -347,7 +422,7 @@ const build = {
     const X = (lo) => ((lo - lo0) / (lo1 - lo0)) * 100, Y = (la) => ((la1 - la) / (la1 - la0)) * 100;
     const ocean = s.coast ? `<svg class="ocean" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 ${Y(s.coast[0][0]).toFixed(2)} ${s.coast.map(([la, lo]) => `L${X(lo).toFixed(2)} ${Y(la).toFixed(2)}`).join(" ")} L${X(s.coast.at(-1)[1]).toFixed(2)} 100 L0 100Z"/></svg>${s.oceanLabel ? `<span class="oceanlbl">${esc(s.oceanLabel)}</span>` : ""}` : "";
     const pins = s.pins.map((p, i) => `<div class="a pop mpin ${p.side || "right"}${p.kind ? " " + p.kind : ""}"${cueAttr(p.cue)} style="left:${X(p.lon).toFixed(2)}%;top:${Y(p.lat).toFixed(2)}%;--d:${p.at ?? 0.8 + i * 0.35}">
-        ${p.kind === "ref" ? "<i></i>" : `<img src="${pinSvg}">`}<div class="mlbl"><b>${esc(p.name)}</b>${p.note ? `<span>${esc(p.note)}</span>` : ""}</div></div>`).join("");
+        ${p.kind === "ref" ? "<i></i>" : p.kind === "off" ? "" : `<img src="${pinSvg}">`}<div class="mlbl"><b>${esc(p.name)}</b>${p.note ? `<span>${esc(p.note)}</span>` : ""}</div></div>`).join("");
     return `
     <div class="col">
       ${s.kicker ? `<div ${a("up kicker", 0.1)}>${esc(s.kicker)}</div>` : ""}
@@ -400,7 +475,7 @@ const build = {
   // "panelWidth" (px) widens that side panel, e.g. for cars or rooms.
   footage: (s) => {
     const wide = s.side && s.panelWidth && format === "landscape" ? `;width:${s.panelWidth}px` : "";
-    const panel = `<div class="fwrap a fade${s.side ? " vert" : ""}" style="--d:0${wide}">${clipEl(s.clip, ` style="object-position:${s.imgPos || "50% 50%"}"`)}
+    const panel = `<div class="fwrap a fade${s.side ? " vert" : ""}" style="--d:0${wide}">${clipEl(s.clip, ` style="object-position:${s.imgPos || "50% 50%"}"`)}${s.n ? `<span class="a drop block rnum n${esc(s.n)}" style="--d:.12"><b>${esc(s.n)}</b></span>` : ""}
       ${s.title && !(s.side && format === "landscape") ? `<div class="fshade"></div><div class="ftag">
         ${s.kicker ? `<div class="a up fkick" style="--d:.3">${esc(s.kicker)}</div>` : ""}
         <div class="a up ftitle" style="--d:.5">${esc(s.title)}</div>
@@ -411,7 +486,7 @@ const build = {
         ${s.kicker ? `<div ${a("up kicker", 0.1)}>${esc(s.kicker)}</div>` : ""}
         <div ${a("up h2", 0.2)}>${esc(s.title)}</div>
         <div ${a("wipe bar-accent", 0.5, "width:420px")}></div>
-        <ul class="points">${(s.bullets || []).map((p, i) => `<li class="a left"${cueAttr(p.cue)} data-at="${p.cue ? "" : 0.2 + (i * 0.6) / s.bullets.length}" style="--d:2"><i></i>${esc(p.t || p)}</li>`).join("")}</ul>
+        <ul class="points">${(s.bullets || []).map((p, i) => bullet(p, 0.2 + (i * 0.6) / s.bullets.length)).join("")}</ul>
       </div>${panel}`;
   },
 
@@ -421,9 +496,9 @@ const build = {
       <div ${a("up contact", 0.3)}>
         ${s.logo ? `<img class="clogo" src="${img(s.logo)}">` : ""}
         <div class="cname">${esc(s.name)}</div>
-        <div class="a pop phone" data-cue="${esc(s.phoneCue || firstWord(s.phone))}" style="--d:1">${esc(s.phone)}</div>
+        ${s.places ? `<div class="places">${s.places.map((p, i) => `<div class="a up place"${cueAttr(p.cue)} style="--d:${p.at ?? 1 + i}"><b>${esc(p.name)}</b>${p.lines.map((l) => `<span>${esc(l)}</span>`).join("")}</div>`).join("")}</div>` : `<div class="a pop phone" data-cue="${esc(s.phoneCue || firstWord(s.phone))}" style="--d:1">${esc(s.phone)}</div>
         <div class="cline">${esc(s.address)}</div>
-        <div class="cline">${esc(s.hours)}</div>
+        <div class="cline">${esc(s.hours)}</div>`}
         <div class="a up url"${cueAttr(s.urlCue)} style="--d:2">${esc(s.url).replace("\n", "<br>")}</div>
       </div>
       <div class="a up tip" style="--d:.6"><img src="${pinSvg}">${esc(s.tip)}</div>
@@ -438,7 +513,7 @@ function html() {
   const sceneHtml = scenes.map((s) => {
     const words = punctuate(s.words, s.say);
     const src = s.source ?? sourceKinds.has(s.kind);
-    return `<section class="scene ${s.kind}${s.captions === false ? " nocap" : ""}" data-start="${s.start}" data-dur="${s.dur}" data-words="${esc(JSON.stringify(words))}" data-label="${esc(s.label)}" data-source="${src ? 1 : 0}">${build[s.kind](s)}</section>`;
+    return `<section class="scene ${s.kind}${s.captions === false ? " nocap" : ""}" data-start="${s.start}" data-dur="${s.dur}" data-words="${esc(JSON.stringify(words))}" data-label="${esc(s.label)}" data-source="${src ? 1 : 0}"${s.open ? " data-open" : ""}>${build[s.kind](s)}</section>`;
   }).join("\n");
   const caps = scenes.filter((s) => s.captions !== false).flatMap(sceneCaptions);
   const wave = `<svg viewBox="0 0 1200 300" preserveAspectRatio="none">
@@ -493,7 +568,7 @@ function html() {
       const st = +sc.dataset.start, du = +sc.dataset.dur, lt = t - st;
       const vis = lt >= 0 && lt < du + 0.35;
       if (lt >= 0 && lt < du) active = sc;
-      const op = !vis ? 0 : Math.min(1, lt / 0.35);
+      const op = !vis ? 0 : 'open' in sc.dataset ? 1 : Math.min(1, lt / 0.35);
       sc.style.opacity = op;
       sc.style.zIndex = i + 1;
       sc.style.transform = vis ? 'scale(' + (1.02 - 0.02 * Math.min(1, lt / 0.5)) + ')' : '';
